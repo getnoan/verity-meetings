@@ -159,14 +159,10 @@ export function createNoanCrm({ api = live, verityId = agentIdentityId(), timeZo
     // still running, and the remember() below may never land. The queue then
     // retries against a row that still shows no task and files a second one.
     //
-    // So on a retry ONLY - attempts > 0 - look the externalId up first. The
-    // scan pages the whole board (NOAN has no externalId filter: the query is
-    // silently ignored and the entire board comes back), which is why the happy
-    // path does not pay for it. fresh: true because this runs in a long-lived
-    // server.
+    // So on a retry ONLY - attempts > 0 - look the externalId up first.
     const externalId = `booking:${row.id}`;
     if ((row.attempts || 0) > 0) {
-      const already = await api.findTaskByExternalIdFresh(externalId);
+      const already = await api.findTaskByExternalId(externalId);
       if (already) {
         // Found the one an abandoned attempt created. Record the id that was
         // lost and stop: tags, contacts and assignees were all set on that pass,

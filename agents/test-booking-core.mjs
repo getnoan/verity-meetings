@@ -97,9 +97,9 @@ function fakeNoan() {
       db.tasks.set(t.id, t);
       return { task: { id: t.id } };
     },
-    // The real helper reads the board uncached. Modelled rather than stubbed
-    // away, because booking's retry path after a timeout IS this lookup.
-    async findTaskByExternalIdFresh(externalId) {
+    // Modelled rather than stubbed away, because booking's retry path after a
+    // timeout IS this lookup.
+    async findTaskByExternalId(externalId) {
       return [...db.tasks.values()].find(t => t.externalId === externalId) || null;
     },
     async noanPut(path, body) {

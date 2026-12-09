@@ -6,8 +6,8 @@
  *   GET   /me
  *   GET   /facts?block_id=<id>            → { meta, links, items:[{id,blockId,blockSlug,content,createdAt}] }
  *         (`block_slug=` is deprecated; call() sends a slug as its id, see block-id.mjs)
- *   GET   /contacts?q=<query>             → { ..., items:[Contact] }  ← matches name, alias and
- *                                            website, never email: for an address use findContactByEmail()
+ *   GET   /contacts?q=<query>             → { ..., items:[Contact] }  ← substring search on searchText. It
+ *                                            finds some addresses and a miss proves nothing: for an address use findContactByEmail()
  *   GET   /blocks ?slug/title             → { ..., items:[BlockListItem] }
  *   GET   /tasks ?status&completed        → { ..., items:[Task] }
  *   POST  /tasks                          → create
@@ -203,6 +203,27 @@ export const noanPost  = (p, b)     => call("POST", p, b);
 export const noanPatch = (p, b)     => call("PATCH", p, b);
 export const noanPut   = (p, b)     => call("PUT", p, b);
 
+const MCP_URL = BASE.replace(/\/v1$/, "/mcp");
+
+/** Call one tool on the API's MCP server, for the few that have no REST route.
+ *  Returns the tool's structured result, or { error } with the tool's own message. */
+export async function noanMcpTool(name, args) {
+  const res = await fetch(MCP_URL, {
+    method: "POST",
+    headers: { ...headers(), Accept: "application/json, text/event-stream" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
+  });
+  const text = await res.text();
+  if (!res.ok) throw tag(new Error(`NOAN MCP ${name} → ${res.status} ${text.slice(0, 200)}`), res.status);
+  // The server answers as an event stream: one `data:` line holds the JSON-RPC reply.
+  const json = text.split("\n").find(l => l.startsWith("data:"))?.slice(5) ?? text;
+  const reply = JSON.parse(json);
+  if (reply.error) throw tag(new Error(`NOAN MCP ${name} → ${reply.error.message}`), null);
+  const r = reply.result;
+  if (r.isError) return { error: r.content?.map(c => c.text).join("\n") || `${name} failed` };
+  return r.structuredContent ?? JSON.parse(r.content[0].text);
+}
+
 /** The same path with one query param replaced and, optionally, others dropped
  *  (page/per_page are the two we rewrite). Every OTHER param must survive, see sweepOnce. */
 const withParam = (path, key, value, { drop = [] } = {}) => {
@@ -258,13 +279,13 @@ const withPerPage = (path, n) => withParam(path, "per_page", n, { drop: ["page"]
 /** Read every page of a list endpoint — the query filter included, on every page
  *  (see sweepOnce: the API's own next link loses it).
  *
- *  Two defects this works around, both in GET /contacts and both silent (a known pagination bug in the API):
+ *  Guards against two silent pagination defects. GET /contacts now sorts with an id tiebreak,
+ *  but other list endpoints aren't proven, so the guards stay:
  *
- *  1. THE ROWS ARE NOT UNIQUE. Pagination runs over a non-deterministic sort with no
- *     tiebreaker, so a single pass returns some rows twice and never returns others.
- *     Rows are deduped by id.
+ *  1. ROWS MAY NOT BE UNIQUE. Paginating a sort with no tiebreaker can return some rows
+ *     twice and never return others. Rows are deduped by id.
  *
- *  2. A DIFFERENT FEW PERCENT IS MISSED AT EACH PAGE SIZE. A union across page sizes
+ *  2. EACH PAGE SIZE CAN MISS A DIFFERENT FEW PERCENT. A union across page sizes
  *     recovers most of it, but not all.
  *
  *  The extra passes only run when the first one comes up short against the server's own
@@ -534,10 +555,10 @@ export function isAgentIdentity({ id = null, role = null } = {}) {
   return !!id && agentIdentityIds().includes(id);
 }
 
-/** Creating stacks and blocks is a ROLE permission in NOAN (fact.update.stacks), held
- *  only by owner and executive. The agent (role bot) and every other role get
- *  403 MissingPermission on POST /stacks and POST /stacks/{id}/blocks whatever the
- *  key's scopes, so say that rather than echo the 403. A 403 with another code
+/** Creating stacks and blocks needs two things in NOAN: the key's fact:write scope,
+ *  and a role holding fact.update.stacks (owner, executive, and the agent, role bot). Missing either is
+ *  403 MissingPermission on POST /stacks and POST /stacks/{id}/blocks, and the
+ *  code can't tell which, so name both rather than echo the 403. A 403 with another code
  *  (ResourceNotAllowed: a managed stack) is a different refusal. Reads both error
  *  shapes: this module's e.noan and a plain client's e.status + e.body. */
 export function isStructureRoleRefusal(e) {
@@ -549,7 +570,7 @@ export function isStructureRoleRefusal(e) {
 /** What to tell the person when isStructureRoleRefusal(e). `what` names the
  *  stack or block, e.g. `the "Brand" stack`. */
 export function structureRoleMessage(what) {
-  return `NOAN refused to create ${what}: only a person with the owner or executive role can create stacks and blocks, whatever the key's settings. Ask one to create it in the NOAN app, then try again.`;
+  return `NOAN refused to create ${what}: that needs a fact:write key owned by the agent or an owner/executive. Fix the key in NOAN settings, or have an owner create it in the NOAN app, then try again.`;
 }
 
 /** Who the key belongs to, for code that acts on GET /me's identity.
@@ -599,13 +620,32 @@ export function taskTriggers(task, tagName) {
   return !task?.completed && taskHasTag(task, tagName) && taskAssignedToVerity(task);
 }
 
+/** Tasks carrying a tag, filtered by the API (`GET /tasks?tag_id=`) rather than
+ *  by reading a whole column and filtering here. Fewer pages under the
+ *  200/min limit, and noanGetAll rebuilds each page URL so the filter holds
+ *  past page one.
+ *
+ *  Callers keep their own predicate (taskTriggers / taskHasTag): this narrows
+ *  the read, it does not decide what triggers. If the tag id cannot be
+ *  resolved (tag renamed, or a key that reads no tags), it falls back to the
+ *  unfiltered read, so a poll degrades to slower rather than to silently empty.
+ */
+export async function tasksTagged(tagName, { status = null, getAll = noanGetAll, tagId = findTagId, log = console.warn } = {}) {
+  const qs = new URLSearchParams({ per_page: "100" });
+  if (status) qs.set("status", status);
+  let id = null, why = "no tag by that name";
+  try { id = await tagId(tagName); }
+  catch (e) { why = `lookup failed: ${e.message}`; }
+  if (id) qs.set("tag_id", id);
+  else log(`  warn: tag "${tagName}" unresolved (${why}) - reading tasks unfiltered`);
+  return getAll(`/tasks?${qs}`);
+}
+
 /* ---------------- task idempotency ---------------- */
 
 /** Every task, fetched at most ONCE per process and deduped by id.
  *
- *  The API does not enforce externalId uniqueness, so "have I already filed
- *  this?" is an explicit lookup — and a board of any size is several pages, so a
- *  caller that checks per item would re-page the whole board every time.
+ *  For a caller that filters the whole board itself.
  *
  *  Deduped because noanGetAll does not: paginated task fetches have been
  *  observed returning the same row twice (the board sweep dedupes for the
@@ -626,62 +666,53 @@ export async function allTasksOnce() {   // per PROCESS RUN — never invalidate
  *  sees it without another fetch.
  *
  *  Takes the externalId rather than trusting the create response to echo it:
- *  without it the cached row would never match findTaskByExternalId. */
+ *  without it the cached row would never match a search by externalId. */
 export function rememberTask(task, externalId = null) {
   if (!_taskCache || !task?.id) return;
   _taskCache.push(task.externalId ? task : { ...task, externalId });
 }
 
-/** Existing task carrying this externalId, or null. */
-export async function findTaskByExternalId(ext) {
-  return (await allTasksOnce()).find(t => t.externalId === ext) || null;
+async function tasksByExternalId(ext) {
+  const qs = new URLSearchParams({ external_id: ext, per_page: "100" });
+  return (await noanGetAll(`/tasks?${qs}`)).filter(t => t.externalId === ext);
 }
 
-/** Like findTaskByExternalId, but ignoring allTasksOnce's per-process cache.
- *
- *  For a LONG-LIVED service: that cache is
- *  never invalidated, so in a process that has been up for hours it answers from
- *  a snapshot taken at startup - which is exactly the wrong answer for "did a
- *  previous attempt already file this?".
- *
- *  It pages the whole board, because GET /tasks?externalId=... ignores the
- *  parameter and returns the entire board at HTTP 200. Do not call it on a
- *  happy path, only where a retry is already known to be in progress. */
-export async function findTaskByExternalIdFresh(externalId) {
-  return (await noanGetAll(`/tasks?per_page=100`)).find(t => t.externalId === externalId) || null;
+/** Existing task carrying this externalId, or null. The match is exact and
+ *  covers done tasks. Several tasks can share one externalId, and this returns
+ *  the first the API lists. */
+export async function findTaskByExternalId(ext) {
+  return (await tasksByExternalId(ext))[0] || null;
+}
+
+/** The open task carrying this externalId, or null. A closed task and the one
+ *  filed when its finding came back share an externalId. */
+export async function findOpenTaskByExternalId(ext) {
+  return (await tasksByExternalId(ext)).find(t => !t.completed && t.status !== "done") || null;
 }
 
 /**
  * Create a task only if one with this externalId is not already there.
  *
- * An externalId alone does not dedupe: NOAN does not enforce its uniqueness,
- * and GET /tasks?externalId=... silently returns the WHOLE board. The key only
- * works with a lookup, and the only lookup is paging the board.
+ * An externalId alone does not dedupe: NOAN does not enforce its uniqueness.
+ * The key only works with a lookup, and this reads GET /tasks?external_id=...
+ * before it writes.
  *
  * Use this where a create can genuinely be retried for the same logical event -
  * a cron that may run twice, an HTTP handler a client may call again, a queue
  * item whose work was abandoned mid-flight. Do NOT reach for it reflexively: a
  * create already guarded by a state ledger, or one whose externalId is a label
  * rather than an identity (social posts carry social:<date>:<pillar> and there
- * are up to ten a day, by design), does not need it and pays a board scan for
+ * are up to ten a day, by design), does not need it and pays a request for
  * nothing.
- *
- * `fresh` decides which board it reads. The default uses allTasksOnce's
- * per-process cache, which is right for a cron worker that starts, runs and
- * exits. A LONG-LIVED service must pass fresh: true - that cache is never
- * invalidated, so an hours-old snapshot would miss exactly the task the retry
- * is looking for.
  *
  * @returns {{task: object, created: boolean, id: string}} - `created: false`
  *          means one was already there and nothing was written.
  */
-export async function createTaskOnce(body, { fresh = false, log = () => {} } = {}) {
+export async function createTaskOnce(body, { log = () => {} } = {}) {
   const externalId = body?.externalId;
   if (!externalId) throw new Error("createTaskOnce needs an externalId - without one there is nothing to dedupe on");
 
-  const existing = fresh
-    ? await findTaskByExternalIdFresh(externalId)
-    : await findTaskByExternalId(externalId);
+  const existing = await findTaskByExternalId(externalId);
   if (existing) {
     log(`  task ${externalId} already exists (${existing.id}) - not creating a second`);
     return { task: existing, created: false, id: existing.id };
@@ -799,10 +830,10 @@ const agentName = () => defaultAgentName();
 
 /** One task by id, or null. There is no GET /tasks/{id}: page the status
  *  lists, in-progress first (where a worker's own task usually is), then
- *  backlog, then done. Each list is swept whole, so a task past the first
+ *  backlog, then no status, then done. Each list is swept whole, so a task past the first
  *  page of `done` is still found. */
 export async function findTaskById(taskId) {
-  for (const st of ["in-progress", "backlog", "done"]) {
+  for (const st of ["in-progress", "backlog", "null", "done"]) {
     const rows = await noanGetAll(`/tasks?per_page=100&status=${st}`);
     const hit = rows.find(t => t.id === taskId);
     if (hit) return hit;
@@ -855,7 +886,7 @@ export async function appendTaskNote(taskId, text, { author = agentName() } = {}
   if (!task) throw new Error(`task ${taskId} not found`);
   const prior = task.details || "";
   const r = await appendTaskDetails(task, text, { author });
-  const verify = await noanGetAll(`/tasks?per_page=100&status=${task.status || "backlog"}`);
+  const verify = await noanGetAll(`/tasks?per_page=100&status=${task.status || "null"}`);
   const after = verify.find(t => t.id === taskId);
   if (after && prior && !(after.details || "").includes(prior.slice(0, 120))) {
     throw new Error(`task ${taskId} description verify failed — the brief's head is missing after append`);
@@ -991,7 +1022,8 @@ export async function unassignVerity(task) {
 /* ---------------- parking a task for a human ----------------
  *
  * "Parked" is the fleet's hand-back state: the task carries `needs-human`,
- * the agent is off the assignees, and re-assigning it is the retry.
+ * has no status (the board's Needs Human column), the agent is off the
+ * assignees, and re-assigning it is the retry.
  *
  * parkForHuman() is the one place the park is written (a test upstream fails
  * CI on a raw needs-human write elsewhere) and it ALWAYS leaves a human on
@@ -1026,19 +1058,42 @@ export const PARK_TAG = "needs-human";
 
 export const PARK_LANES = ["cs", "sales", "eng"];
 
-/** The inverse of the tag half of parkForHuman: drop needs-human from a task
- *  that is being worked again (a human re-assigned the agent, or a comment
- *  re-armed it). PUT replaces the set, so the remainder is written from the
+/** The inverse of parkForHuman's tag and status writes: move a task with no
+ *  status to backlog and drop needs-human from a task that is being worked
+ *  again (a human re-assigned the agent, or a comment re-armed it). PUT replaces the set, so the remainder is written from the
  *  task object in hand — pass one from this poll's list read, the only view
  *  of the current set (there is no GET /tasks/{id}). No-op when the tag is
  *  not there. Mutates task.tags to match, so a later merge in the same poll
  *  does not re-add it from a stale copy. Returns true when a PUT was made. */
 export async function unparkTask(task) {
   if (!taskHasTag(task, PARK_TAG)) return false;
+  if (!task.status) {
+    await noanPatch(`/tasks/${task.id}`, { status: "backlog" });
+    task.status = "backlog";
+  }
   const keep = (task.tags || []).filter(t => String(t.name || "").toLowerCase() !== PARK_TAG);
   await noanPut(`/tasks/${task.id}/tags`, { tagIds: keep.map(t => t.id) });
   task.tags = keep;
   return true;
+}
+
+/** A task an agent starts work on leaves the Needs Human column and loses its needs-human tag. */
+export async function claimTask(task, { log = console.log } = {}) {
+  try { await unparkTask(task); } catch (e) { log(`  warn: could not clear needs-human on ${task.id}: ${e.message}`); }
+  await noanPatch(`/tasks/${task.id}`, { status: "in-progress" });
+}
+
+/** The board shows a needs-human task with no status in its Needs Human column. */
+export function inNeedsHumanColumn(task) {
+  return !task?.status && taskHasTag(task, PARK_TAG);
+}
+
+export async function parkedTasks({ getAll = noanGetAll } = {}) {
+  return (await tasksTagged(PARK_TAG, { status: "null", getAll })).filter(inNeedsHumanColumn);
+}
+
+export async function backlogAndParked({ getAll = noanGetAll } = {}) {
+  return [...await getAll(`/tasks?status=backlog&per_page=100`), ...await parkedTasks({ getAll })];
 }
 
 function parseIdList(v) {
@@ -1121,8 +1176,9 @@ export function resolveParkAssignees({ lane, agent, requesterEmail = null, assig
 }
 
 /**
- * Park `task` for a human. Merges `needs-human` onto its tags, optionally
- * moves it to `status`, then writes the assignee set ONCE: the humans already
+ * Park `task` for a human. Merges `needs-human` onto its tags, clears its
+ * status so the board shows it in the Needs Human column, then writes the
+ * assignee set ONCE: the humans already
  * on it, minus every agent identity when `unassign` is true, plus the human
  * resolved above. Pass a task object from a list read or a create — PUT
  * replaces the set and there is no GET /tasks/{id}, so `task.tags` and
@@ -1137,14 +1193,19 @@ export function resolveParkAssignees({ lane, agent, requesterEmail = null, assig
  * also needs its lane tag ("customer success") must not make two merge
  * calls from a stale `tags: []`, because the second would drop the first.
  *
- * Returns { tagged, status, assigned: [ids], source, errors: [] }. Never
- * throws. `dryRun` resolves and logs, writes nothing.
+ * A non-empty `reason` is also posted on the task as a comment, with `detail`
+ * (a rejected draft, say) below it. Pass `comment: false` when the caller
+ * already explains the park on the task, or the task was just created with the
+ * reason in its description.
+ *
+ * Returns { tagged, moved, assigned: [ids], commented, source, errors: [] }.
+ * Never throws. `dryRun` resolves and logs, writes nothing.
  */
 export async function parkForHuman(task, {
-  lane = null, agent = null, reason = "", requesterEmail = null, assignees = null,
-  unassign = true, status = "backlog", extraTags = [], dryRun = false, log = console.log,
+  lane = null, agent = null, reason = "", detail = "", comment = true, requesterEmail = null, assignees = null,
+  unassign = true, extraTags = [], dryRun = false, log = console.log,
 } = {}) {
-  const out = { tagged: false, status: null, assigned: [], source: "none", notifiedSlack: false, errors: [] };
+  const out = { tagged: false, moved: false, assigned: [], commented: false, source: "none", notifiedSlack: false, errors: [] };
   if (!task?.id) { out.errors.push("no task id"); return out; }
   const who = resolveParkAssignees({ lane, agent, requesterEmail, assignees });
   out.source = who.source;
@@ -1153,22 +1214,15 @@ export async function parkForHuman(task, {
   }
   const label = `${agent || lane || "park"}`;
   if (dryRun) {
-    log(`  dry-run: would park ${task.id} needs-human${status || !task.status ? ` → ${status || "backlog"}` : ""}, ${unassign ? `${defaultAgentName()} unassigned, ` : ""}assign ${who.ids.join(",") || "nobody"} (${who.source})${reason ? ` — ${String(reason).slice(0, 120)}` : ""}`);
+    log(`  dry-run: would park ${task.id} needs-human → Needs Human column, ${unassign ? `${defaultAgentName()} unassigned, ` : ""}assign ${who.ids.join(",") || "nobody"} (${who.source})${reason ? ` — ${String(reason).slice(0, 120)}` : ""}`);
     return out;
   }
   try { await addTaskTags(task, PARK_TAG, ...extraTags); out.tagged = true; }
   catch (e) { out.errors.push(`tag: ${e.message}`); log(`  warn: [${label}] could not tag needs-human on ${task.id}: ${e.message}`); }
-  /* `status: null` from a caller means "leave it where it is" - a wound-down
-   * in-progress task should stay in-progress, not slide back to backlog.
-   *
-   * But a park is waiting on a human, and a task with no status means
-   * waiting on nobody. So parking a task that is in no column puts it in
-   * backlog, or the park is invisible to every ?status= query, including the
-   * board sweep that finds neglected parks. */
-  const wanted = status || (task.status ? null : "backlog");
-  if (wanted) {
-    try { await noanPatch(`/tasks/${task.id}`, { status: wanted }); out.status = wanted; }
-    catch (e) { out.errors.push(`status: ${e.message}`); log(`  warn: [${label}] could not move ${task.id} to ${wanted}: ${e.message}`); }
+  // A task with no status and no needs-human tag is read by no worker, so the move waits for the tag.
+  if (out.tagged && task.status !== null) {
+    try { await noanPatch(`/tasks/${task.id}`, { status: null }); out.moved = true; task.status = null; }
+    catch (e) { out.errors.push(`status: ${e.message}`); log(`  warn: [${label}] could not move ${task.id} to the Needs Human column: ${e.message}`); }
   }
   const verity = new Set(verityIds());
   const keep = (task.assignees || []).map(a => a.id).filter(id => id && (!unassign || !verity.has(id)));
@@ -1177,6 +1231,11 @@ export async function parkForHuman(task, {
     await noanPut(`/tasks/${task.id}/assignees`, { assigneeIds: next });
     out.assigned = next;
   } catch (e) { out.errors.push(`assignees: ${e.message}`); log(`  warn: [${label}] could not write assignees on ${task.id}: ${e.message}`); }
+  if (comment && String(reason).trim()) {
+    const body = `Needs a human: ${String(reason).trim()}${String(detail).trim() ? `\n\n${String(detail).trim()}` : ""}`;
+    try { await postTaskComment(task.id, body); out.commented = true; }
+    catch (e) { out.errors.push(`comment: ${e.message}`); log(`  warn: [${label}] could not comment the park reason on ${task.id}: ${e.message}`); }
+  }
   /* A task born in a Slack thread is answered IN that thread, whichever lane
    * parks it. It lives here because every park goes through parkForHuman.
    *
@@ -1269,15 +1328,16 @@ export function taskContactId(task) {
 }
 
 /* ---------------- contacts by email ----------------
- * GET /contacts?q= matches name, alias and website, never `email`. An email
- * search can return 0 items for a contact that exists, and a 200-with-nothing
- * reads exactly like "no such contact". It only hits when the address
- * fuzzy-matches one of those fields, so it looks like it works.
+ * GET /contacts?email= is the lookup: an exact, case-insensitive filter.
+ *
+ * GET /contacts?q= is a substring search on the stored searchText. It finds some
+ * addresses and misses others (cause not traced), and a 200-with-nothing reads
+ * exactly like "no such contact", so a miss proves nothing.
  *
  * A missed lookup creates a duplicate contact, and anything derived from it
- * (the website chat's `isSubscriber`) is wrong too. So: try `q=` first because
- * it is one cheap request, then fall back to an exact email match over the
- * full list.
+ * (the website chat's `isSubscriber`) is wrong too. So: ask the filter first. If
+ * that cannot be trusted, try `q=` because it is one cheap request, then fall back
+ * to an exact email match over the full list.
  *
  * A fallback sweep can still MISS — noanGetAll warns when its read is a floor
  * rather than a census — so this makes duplicates rare, not impossible.
@@ -1303,13 +1363,11 @@ const CONTACT_SWEEP_ROUNDS = 2;
 
 /** Contacts the list endpoint CANNOT return, by id. Supplied by the deployment, EMPTY by default.
  *
- *  The API's pagination bug (reported to the platform): `GET /contacts` paginates on a non-unique
- *  sort key with no tiebreaker, so rows inside a large tie group can be returned twice or never.
- *  Where a project has big tie clusters — many contacts created on one exact timestamp — a union
- *  sweep across page sizes tops out below the total `meta.totalItems` reports, missing the same
- *  rows every run. They are ordinary, live records; they just cannot be reached by listing.
+ *  A list sort with no tiebreaker can return rows inside a large tie group (many contacts created
+ *  on one exact timestamp) twice or never, and a union sweep across page sizes then tops out below
+ *  `meta.totalItems`, missing the same rows every run.
  *
- *  They all resolve fine by id. So the miss path reads them directly, and the dedupe stops being
+ *  Those rows still resolve by id. So the miss path reads them directly, and the dedupe is not
  *  blind to the addresses most at risk of being duplicated — there is no DELETE /contacts, so
  *  each of those duplicates would be permanent.
  *
@@ -1319,9 +1377,8 @@ const CONTACT_SWEEP_ROUNDS = 2;
  *  Set NOAN_UNREACHABLE_CONTACT_IDS (comma or whitespace separated) where a project needs it.
  *  Ids, not emails, deliberately: an id carries no personal data.
  *
- *  STOP SETTING THIS when the platform's pagination fix lands — a tiebreaker in the ORDER BY makes
- *  every row reachable and this becomes dead weight that silently rots as the board grows. It is a
- *  floor, not a fix: rows can fall into the gap at any time and nothing here will know. */
+ *  STOP SETTING THIS now that the tiebreak has landed: it was a floor, not a fix, and with every
+ *  row reachable it is dead weight that silently rots as the board grows. */
 const UNREACHABLE_CONTACT_IDS = (process.env.NOAN_UNREACHABLE_CONTACT_IDS || "")
   .split(/[\s,]+/).map(s => s.trim()).filter(Boolean);
 
@@ -1352,8 +1409,7 @@ async function reportedContactTotal() {
 /** Union sweep with a round count, cached. noanGetAll already unions page sizes 100/75/50/25 in
  *  one pass each, but it never RETRIES a size and it cannot tell the caller whether it succeeded
  *  — it warns to the console and returns the short list. Repeating the whole cycle is the only
- *  lever on a row that four passes happened to drop, since the loss is random rather than a
- *  fixed set of unreachable rows. */
+ *  lever on a row that four passes happened to drop, should a sweep ever come up short again. */
 async function contactSnapshot({ rounds = 1 } = {}) {
   const byId = new Map();
   if (Date.now() - _contactsByEmailCache.at <= CONTACTS_CACHE_MS) {
@@ -1361,9 +1417,9 @@ async function contactSnapshot({ rounds = 1 } = {}) {
   }
   let reportedTotal = _contactsByEmailCache.reportedTotal;
 
-  // CONVERGED, not "reached meta.totalItems": the list endpoint cannot return every row (a known
-  // API pagination bug), so that test never passes. A full extra pass that finds nobody new means
-  // we have everything the API is willing to give.
+  // CONVERGED, not "reached meta.totalItems". This sweep only runs when the email filter cannot
+  // be trusted, and it must not depend on one read matching one count. A full extra pass that
+  // finds nobody new means we have everything the API is willing to give.
   let converged = false;
   for (let round = 0; round < rounds; round++) {
     const before = byId.size;
@@ -1378,8 +1434,8 @@ async function contactSnapshot({ rounds = 1 } = {}) {
     list,
     reportedTotal,
     converged,
-    // What the API admits exists but will not hand over. Reported so a caller can say so out
-    // loud instead of quietly treating the gap as absence.
+    // What the API counts but this sweep did not read. Reported so a caller can say so out loud
+    // instead of quietly treating a gap as absence.
     unreadable: typeof reportedTotal === "number" ? Math.max(0, reportedTotal - list.length) : null,
   };
 }
@@ -1403,15 +1459,14 @@ async function contactsByEmailFilter(needle) {
  *  `{ contact, complete, seen, reportedTotal, unreadable }`. A hit is always `complete: true` —
  *  a record we READ is real however short the sweep was. A miss is trustworthy when the sweep
  *  CONVERGED: a full extra pass that found nobody new means we have everything the API is
- *  willing to hand over, which is the most any client can establish (a known API pagination bug).
+ *  willing to hand over, which is the most any client can establish.
  *
- *  It is deliberately NOT "we saw every row meta.totalItems claims": the list endpoint drops rows
- *  inside large tie groups, so that test never passes and every miss would stay untrusted.
+ *  It is deliberately NOT "we saw every row meta.totalItems claims": if the list ever comes up
+ *  short, a gate on the count would leave every miss untrusted.
  *
  *  The API's exact email filter answers first, in one request (contactsByEmailFilter). The sweep
  *  below runs only when that filter cannot be trusted, and its miss path is expensive on purpose:
- *  an established contact can be absent from several consecutive union sweeps, and there is no
- *  DELETE /contacts, so a duplicate is permanent. Any ids in NOAN_UNREACHABLE_CONTACT_IDS are read
+ *  there is no DELETE /contacts, so a duplicate is permanent. Any ids in NOAN_UNREACHABLE_CONTACT_IDS are read
  *  directly before a create. The sweep took 33 s for a new address at about 1,160 contacts, past
  *  what a website visitor's request survives. */
 export async function lookupContactByEmail(email) {
@@ -1422,8 +1477,8 @@ export async function lookupContactByEmail(email) {
   const filtered = await contactsByEmailFilter(needle);
   if (filtered) return { contact: match(filtered), complete: true, seen: null, reportedTotal: null, unreadable: 0 };
 
-  // `q=` never matches an address on this API, but it is one cheap request and it does hit when
-  // the local part or domain happens to appear in a name, alias or website. Kept as a fast path.
+  // `q=` searches searchText and finds some addresses but not all, so only a hit means anything:
+  // a miss proves nothing. It is one cheap request, so it is kept as a fast path.
   const viaQ = await noanGet(`/contacts?q=${encodeURIComponent(needle)}&per_page=50`)
     .then(r => match(r?.items || []))
     .catch(() => null);
@@ -1480,10 +1535,10 @@ function rememberContact(contact) {
 
 /** One contact by id: the full record, memos and tags included, or null if no such contact.
  *
- *  Use this whenever you hold an id. `GET /contacts?q=<id>` never matches (q searches name,
- *  alias and website), and scanning one list page misses every contact past the first 100,
- *  which is most of them. The follow-up worker did both until 2026-10-30, so a task carrying
- *  a valid Contact ID fell back to a bare email and the reach check refused it.
+ *  Use this whenever you hold an id. `GET /contacts?q=<id>` is the wrong tool (q searches
+ *  searchText, which is built from a contact's details and not its id, and a miss proves nothing),
+ *  and scanning one list page misses every contact past the first 100,
+ *  which is most of them.
  *
  *  The response nests under `contact`. A 404 is null; anything else throws, so an outage
  *  is not mistaken for a missing contact. */
@@ -1550,8 +1605,8 @@ export async function findOrCreateContactByEmail(email, { name, website, tagIds,
   // A miss we cannot trust must not become a create. Creating is irreversible — the API has no
   // DELETE on contacts — so the asymmetry is total: refusing costs a retry, creating costs a
   // permanent duplicate on a record that may already carry memos, tasks and an open case.
-  // "Cannot trust" means the read never SETTLED, not "fewer rows than meta.totalItems": the list
-  // endpoint makes that permanently true, and a guard that always fires files no contact ever.
+  // "Cannot trust" means the read never SETTLED, not "fewer rows than meta.totalItems": if the list
+  // ever comes up short again, a guard on the count would fire on every create and file no contact.
   if (!complete && !allowIncompleteSweep) {
     const e = new Error(
       `refusing to create a contact for ${needle}: two full sweeps were still returning new rows ` +
@@ -1703,7 +1758,7 @@ export function taskDueNow(task, now = new Date()) {
  * that are due now. Oldest dueDate first so overdue tasks can't starve behind the cap.
  */
 export async function listBacklogTasks({ tagName = "follow-up", limit = 3 } = {}) {
-  const all = await noanGetAll(`/tasks?status=backlog&per_page=100`);
+  const all = await backlogAndParked();
   const triggered = all.filter(t => taskTriggers(t, tagName));   // taskTriggers also drops completed tasks
   const due = triggered.filter(t => taskDueNow(t));
   const waiting = triggered.length - due.length;

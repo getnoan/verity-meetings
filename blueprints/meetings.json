@@ -1,0 +1,71 @@
+{
+  "key": "meetings",
+  "version": 1,
+  "name": "Meetings agent",
+  "summary": "Runs the company's booking pages: shows each host's open times, books, moves and cancels meetings on their calendar, and records each booking against the guest's contact.",
+  "spec": {
+    "purpose": "Let anyone book a meeting with the right person at a time they're free, and record each booking so the team knows who is coming and why.",
+    "profile": {
+      "triggers": [
+        { "kind": "event", "adapter": "pages", "access": "anyone" }
+      ],
+      "audience": "external",
+      "runtime": ["service"]
+    },
+    "adapters": [
+      {
+        "id": "noan",
+        "service": "noan",
+        "kind": "api",
+        "operations": [
+          { "op": "read facts", "class": "read" },
+          { "op": "find or create contact", "class": "record" },
+          { "op": "write memo", "class": "record" },
+          { "op": "create task", "class": "record" }
+        ]
+      },
+      {
+        "id": "pages",
+        "kind": "booking-pages",
+        "delivery": "webhook",
+        "operations": [
+          { "op": "show open times", "class": "read" },
+          { "op": "take a booking, a reschedule or a cancel", "class": "record" }
+        ]
+      },
+      {
+        "id": "calendar",
+        "service": "google-workspace",
+        "kind": "api",
+        "credential": { "kind": "service-account", "grants": ["https://www.googleapis.com/auth/calendar"] },
+        "operations": [
+          { "op": "read free/busy", "class": "read" },
+          { "op": "create, move or cancel an event, with the guest invited", "class": "record" }
+        ]
+      }
+    ],
+    "needs": [
+      { "subtype": "Process/booking", "level": "required", "focus": "each kind of meeting, who hosts it and what the guest is asked" },
+      { "subtype": "Organization/contact-and-hours", "level": "required", "focus": "the contact line a guest sees when booking is paused" },
+      { "subtype": "Policy/privacy", "level": "required", "focus": "the link under the booking form" }
+    ],
+    "network": {
+      "writes": { "memos": ["Customer/meetings"], "contacts": "always" }
+    },
+    "state": { "store": "Postgres, such as Supabase", "holds": "each booking and its manage link, until the meeting is over" },
+    "host": { "name": "render-web-service", "kind": "web-service", "plan": "starter" },
+    "custom": {
+      "future_bookings_per_guest": 3,
+      "bookings_per_ip_per_hour": 10,
+      "changes_per_ip_per_hour": 30
+    }
+  },
+  "templates": {
+    "config": "meetings.config.md",
+    "fills": {
+      "agent_name": "The name the person gives the agent, such as Kettlewell Meetings",
+      "company": "The company's name, as guests know it",
+      "spec": "The confirmed agent spec, as JSON"
+    }
+  }
+}

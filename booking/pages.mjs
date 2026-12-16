@@ -564,6 +564,7 @@ function bookFlow() {
       el("label", { for: "email" }, "Email", el("input", { id: "email", name: "email", type: "email", required: true, maxlength: "254", autocomplete: "email" })),
       fields,
       briefSwitch(slot),
+      type.privacyUrl ? el("p", { class: "muted" }, "How your details are used: ", el("a", { href: type.privacyUrl, rel: "noopener", target: "_blank", text: "privacy policy" }), ".") : null,
       el("div", { class: "hp", "aria-hidden": "true" }, el("label", { for: "website_url" }, "Leave this empty", el("input", { id: "website_url", name: "website_url", tabindex: "-1", autocomplete: "off" }))),
       errBox, submit);
     put(flow, form);

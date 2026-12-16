@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getnoan.com/schemas/agent-spec.json",
+  "title": "Agent spec",
+  "description": "One agent, as the person wants it. A blueprint's spec is this with some fields filled in. Anything the schema doesn't cover goes in custom.",
+  "type": "object",
+  "required": ["name", "purpose", "owner", "profile", "adapters", "needs"],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": { "type": "integer", "minimum": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1, "description": "One sentence: what it does, for whom." },
+    "owner": { "type": "string", "minLength": 1, "description": "A member's email. The fallback for hand-offs unless handoff.fallback says otherwise." },
+    "blueprint": { "type": ["string", "null"], "description": "The blueprint key, or null for a custom spec." },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "triggers": { "type": "array", "items": { "$ref": "#/$defs/trigger" } },
+        "audience": { "enum": ["internal", "external", "public"] },
+        "runtime": { "type": "array", "items": { "enum": ["worker", "service", "platform"] } }
+      }
+    },
+    "adapters": { "type": "array", "items": { "$ref": "#/$defs/adapter" } },
+    "needs": { "type": "array", "items": { "$ref": "#/$defs/need" } },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reads": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fields": { "$ref": "#/$defs/strings" },
+            "tags": { "$ref": "#/$defs/strings" },
+            "memos": { "$ref": "#/$defs/strings" }
+          }
+        },
+        "writes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "memos": { "$ref": "#/$defs/strings" },
+            "tags": { "$ref": "#/$defs/strings" },
+            "contacts": { "enum": ["never", "on-verified-email", "always"] }
+          }
+        },
+        "identity_links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["adapter", "match"],
+            "additionalProperties": false,
+            "properties": {
+              "adapter": { "type": "string", "description": "An adapter id in this spec." },
+              "match": { "enum": ["email", "phone", "platform-id"] },
+              "record": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fallback": { "type": "string", "description": "A member's email." },
+        "routing": {
+          "type": "object",
+          "description": "Each name in the hand-off rules fact, to a member's email, an agent tag or a Slack channel.",
+          "additionalProperties": { "type": "string" }
+        },
+        "max_agent_hops": { "type": "integer", "minimum": 0 },
+        "in_platform": { "type": "string", "description": "platform runtime: how a person takes over inside that platform." }
+      }
+    },
+    "disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "render": {
+          "type": "object",
+          "description": "Per surface: an email's last line, a widget's label and first message, a voice agent's first words.",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "autonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "review_window": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "acts": { "type": "integer", "minimum": 0 },
+            "days": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "budget_per_day_usd": { "type": "number", "minimum": 0, "description": "The most it should cost a day across every platform. The person sets it as a spend limit at each paid provider, which is the hard cap; a service also meters it." },
+        "tasks_per_cycle": { "type": "integer", "minimum": 0 },
+        "exchanges_per_case": { "type": "integer", "minimum": 0 },
+        "turns_per_sender_per_day": { "type": "integer", "minimum": 0 },
+        "sends_per_day": { "type": "integer", "minimum": 0 },
+        "sessions_concurrent": { "type": "integer", "minimum": 0 },
+        "turns_per_visitor_per_day": { "type": "integer", "minimum": 0 },
+        "allowed_origins": { "$ref": "#/$defs/strings" }
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "store": { "type": "string", "description": "none, or a service and account." },
+        "holds": { "type": "string" },
+        "retention_days": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "A host in rules.json's hosts, or any other, which is allowed and untested." },
+        "kind": { "enum": ["cron", "web-service", "background-worker"] },
+        "plan": { "type": "string" },
+        "region": { "type": "string" }
+      }
+    },
+    "repo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": { "type": "string" },
+        "owner": { "type": "string", "description": "The business's organization on that provider, not someone's personal account." },
+        "visibility": { "enum": ["private", "public"] }
+      }
+    },
+    "test": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "recipients": { "$ref": "#/$defs/strings" },
+        "extra": { "$ref": "#/$defs/strings", "description": "Tests in the person's words." }
+      }
+    },
+    "custom": { "type": "object", "description": "Carried into the Config and ignored by the validator." }
+  },
+  "$defs": {
+    "strings": { "type": "array", "items": { "type": "string" } },
+    "trigger": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["task", "schedule", "event", "conversation"] },
+        "every": { "type": "string", "description": "schedule: how often, such as 10m, 1d or mon-fri 09:00." },
+        "timezone": { "type": "string" },
+        "adapter": { "type": "string", "description": "event: the adapter id that delivers it." },
+        "surface": { "enum": ["chat-widget", "voice-widget", "slack", "platform"] },
+        "access": { "enum": ["anyone", "known-contacts"] },
+        "access_tag": { "type": "string" },
+        "verify": { "enum": ["one-time-code", "none"] }
+      }
+    },
+    "adapter": {
+      "type": "object",
+      "required": ["id", "kind", "operations"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "service": { "type": "string", "description": "Any platform: noan, stripe, google-workspace." },
+        "kind": { "type": "string", "description": "Any kind: api, email-in, email-out, voice-widget." },
+        "delivery": { "enum": ["poll", "webhook", "stream"] },
+        "every": { "type": "string", "description": "poll: how often." },
+        "test_mode": { "enum": ["native", "dry-run"] },
+        "credential": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["oauth", "api-key", "restricted-key", "service-account", "bot-token", "signing-secret"] },
+            "grants": {
+              "type": ["array", "object"],
+              "description": "Exact scopes, or permissions by resource.",
+              "items": { "type": "string" },
+              "additionalProperties": { "type": "string" }
+            },
+            "account": { "type": "string", "description": "The business's account on that platform." },
+            "renews": { "type": "string" }
+          }
+        },
+        "operations": { "type": "array", "items": { "$ref": "#/$defs/operation" } },
+        "verify": { "type": "string", "description": "How the agent checks who it is dealing with before an account-specific operation." },
+        "to_board": { "$ref": "#/$defs/strings", "description": "Fields that may be copied onto NOAN tasks and notes." }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "required": ["op", "class"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "type": "string", "minLength": 1 },
+        "class": { "enum": ["read", "record", "message", "publish", "money", "irreversible", "compute", "facts"] },
+        "initiates": { "type": "boolean", "description": "message: true when the agent writes first rather than replies." },
+        "autonomy": { "enum": ["ask-each-time", "review-first", "within-rules"] },
+        "cap": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "per_item": { "type": "number", "minimum": 0 },
+            "per_day": { "type": "number", "minimum": 0 },
+            "currency": { "type": "string" }
+          }
+        }
+      }
+    },
+    "need": {
+      "type": "object",
+      "required": ["subtype", "level"],
+      "additionalProperties": false,
+      "properties": {
+        "subtype": { "type": "string", "description": "A key in the fact vocabulary." },
+        "level": { "enum": ["required", "recommended"] },
+        "focus": { "type": "string" },
+        "filled": {
+          "type": "object",
+          "description": "Raises the vocabulary's floor for this need, never lowers it.",
+          "additionalProperties": false,
+          "properties": {
+            "min_items": { "type": "integer", "minimum": 0 },
+            "min_chars": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

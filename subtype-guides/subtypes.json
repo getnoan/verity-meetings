@@ -1,0 +1,2269 @@
+{
+  "source": "AGENT-BLUEPRINTS-SUBTYPES.md",
+  "counts": {
+    "total": 124,
+    "vocabulary": 124,
+    "candidates": 0
+  },
+  "fields": {
+    "Purpose": "`instruction`: tells an agent how to act; it follows it and never repeats it. `information`: what's true about the business; an agent can use it and say it",
+    "Shape": "`text`, `list`, `qa-list`, `rules`, `link` or `contact`. What makes \"filled\" checkable",
+    "Filled": "The floor, measured across every fact with that subtype. Below it the need reads `thin`",
+    "Expires": "Only true until a date. Each fact must state a valid-until or review date; past it, the fact reads as stale",
+    "Stack": "The default stack a new block goes into, created when first needed. Stacks only organize; who can read a fact is decided by team locks and the stacks an agent's key selects",
+    "Read by": "The agents that read it (codes below)",
+    "Scope": "Contact subtypes only, from the Contact subtypes table: what a contact holds one fact per, or none for one fact per contact",
+    "Builds on": "Contact subtypes only, from the Contact subtypes table: the contact's own fields the fact sits beside and never repeats",
+    "Applies to": "Derived from Stack, not a column. `contact`: the fact is held on one contact as a contact fact, never in a block, and its Stack reads *the contact's block*. `fact`: every other subtype"
+  },
+  "readers": {
+    "CS": {
+      "agent": "Customer service (support email, website assistant)",
+      "status": "live"
+    },
+    "WEB": {
+      "agent": "Website",
+      "status": "live"
+    },
+    "MEET": {
+      "agent": "Meetings widget",
+      "status": "live"
+    },
+    "OUT": {
+      "agent": "Outreach",
+      "status": "live"
+    },
+    "CONTENT": {
+      "agent": "Content",
+      "status": "live"
+    },
+    "HIRE": {
+      "agent": "Recruiting",
+      "status": "not yet"
+    },
+    "EVENTS": {
+      "agent": "Events",
+      "status": "not yet"
+    },
+    "SALES": {
+      "agent": "Sales assistant",
+      "status": "not yet"
+    },
+    "TEAM": {
+      "agent": "Internal assistant (team questions, onboarding, implementation)",
+      "status": "partly: our fleet's internal agents"
+    },
+    "INV": {
+      "agent": "Investor relations",
+      "status": "live in our fleet"
+    },
+    "RESULTS": {
+      "agent": "Results reporting (earnings releases, trading updates, results call remarks)",
+      "status": "demonstration workspace"
+    }
+  },
+  "defaultStacks": {
+    "Company": "Who the company is and how to reach it",
+    "Products and Services": "What the company sells and how a customer buys it",
+    "Customer Policies": "The rules customers are held to and protected by",
+    "Customer Proof": "Evidence that the company delivers, cleared for public use",
+    "Brand": "How the company sounds and what it stands for",
+    "Agent Rules": "What agents may and may not do",
+    "Target Market": "Who the company sells to and how to win them",
+    "People and HR": "How the team is organized and the rules staff follow",
+    "Operations": "How work gets done and the tools it runs on",
+    "Strategy": "Where the company is going and how it measures progress",
+    "Investors": "Who owns and funds the company",
+    "Financial Results": "Each period's reported figures and what is published with them. Lock it at team level: before release they are material non-public information",
+    "<agent name> Agent": "One per deployed agent: its Config and Playbook"
+  },
+  "aliases": {
+    "Policy/delivery": "Policy/shipping",
+    "Process/delivery-process": "Process/customer-journey",
+    "Policy/returns-and-refunds": "Policy/refunds-and-cancellations",
+    "Policy/cancellations": "Policy/refunds-and-cancellations",
+    "Policy/words": "Policy/language",
+    "Customer/pains": "Customer/problems",
+    "Person/who-knows-what": "Person/team",
+    "Organization/brand-identity": [
+      "Organization/brand-assets",
+      "Policy/visual-style"
+    ],
+    "Knowledge/help-articles": "Product/manual",
+    "Organization/social-profiles": "Organization/web-and-social",
+    "Knowledge/research": null
+  },
+  "subtypes": [
+    {
+      "key": "Organization/overview",
+      "type": "Organization",
+      "name": "overview",
+      "status": "vocabulary",
+      "definition": "What the company does, and for whom, in a paragraph, naming its main offerings. A list of everything it sells, a line each, is still `overview`; detail on one is `offerings`",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "200 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "CS",
+        "WEB",
+        "MEET",
+        "OUT",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Organization/story",
+      "type": "Organization",
+      "name": "story",
+      "status": "vocabulary",
+      "definition": "How and why the company started",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "300 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "WEB",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Organization/contact-and-hours",
+      "type": "Organization",
+      "name": "contact-and-hours",
+      "status": "vocabulary",
+      "definition": "How customers reach a person, and when. One fact per location or channel",
+      "purpose": "information",
+      "shape": "contact",
+      "filled": "1 way to reach a person",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "CS",
+        "WEB",
+        "MEET"
+      ]
+    },
+    {
+      "key": "Organization/locations",
+      "type": "Organization",
+      "name": "locations",
+      "status": "vocabulary",
+      "definition": "Where the company operates, and the area it serves customers in",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "CS",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Organization/mission-and-values",
+      "type": "Organization",
+      "name": "mission-and-values",
+      "status": "vocabulary",
+      "definition": "Why the company exists and the principles it stands for. No product claims",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "WEB",
+        "CONTENT",
+        "HIRE"
+      ]
+    },
+    {
+      "key": "Organization/legal-entity",
+      "type": "Organization",
+      "name": "legal-entity",
+      "status": "vocabulary",
+      "definition": "Legal name, registration number and registered address",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "SALES",
+        "INV",
+        "CS"
+      ]
+    },
+    {
+      "key": "Organization/departments",
+      "type": "Organization",
+      "name": "departments",
+      "status": "vocabulary",
+      "definition": "The teams, and what each one owns",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "2 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "People and HR",
+      "readBy": [
+        "TEAM"
+      ]
+    },
+    {
+      "key": "Organization/ownership-and-backers",
+      "type": "Organization",
+      "name": "ownership-and-backers",
+      "status": "vocabulary",
+      "definition": "Who owns the company, and who has invested",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Investors",
+      "readBy": [
+        "INV"
+      ]
+    },
+    {
+      "key": "Organization/accreditations",
+      "type": "Organization",
+      "name": "accreditations",
+      "status": "vocabulary",
+      "definition": "Licenses, certifications and memberships held",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "WEB",
+        "SALES",
+        "CS"
+      ]
+    },
+    {
+      "key": "Organization/recognition",
+      "type": "Organization",
+      "name": "recognition",
+      "status": "vocabulary",
+      "definition": "Awards and press coverage",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "WEB",
+        "CONTENT",
+        "SALES"
+      ]
+    },
+    {
+      "key": "Organization/brand-assets",
+      "type": "Organization",
+      "name": "brand-assets",
+      "status": "vocabulary",
+      "definition": "Logos, images, fonts and other brand files, with where each lives",
+      "purpose": "information",
+      "shape": "link",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "WEB",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Organization/web-and-social",
+      "type": "Organization",
+      "name": "web-and-social",
+      "status": "vocabulary",
+      "definition": "The company's website, social accounts and marketplace listings",
+      "purpose": "information",
+      "shape": "link",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "WEB",
+        "CONTENT",
+        "OUT"
+      ]
+    },
+    {
+      "key": "Organization/partners",
+      "type": "Organization",
+      "name": "partners",
+      "status": "vocabulary",
+      "definition": "Organizations the company publicly works with",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "WEB",
+        "CONTENT",
+        "SALES"
+      ]
+    },
+    {
+      "key": "Organization/suppliers",
+      "type": "Organization",
+      "name": "suppliers",
+      "status": "vocabulary",
+      "definition": "Who supplies the company, and with what",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Operations",
+      "readBy": [
+        "TEAM"
+      ]
+    },
+    {
+      "key": "Person/team",
+      "type": "Person",
+      "name": "team",
+      "status": "vocabulary",
+      "definition": "Who's on the team, what each person does, and what each knows most about",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "2 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "WEB",
+        "CS",
+        "MEET",
+        "TEAM"
+      ]
+    },
+    {
+      "key": "Person/leadership",
+      "type": "Person",
+      "name": "leadership",
+      "status": "vocabulary",
+      "definition": "Founders, executives, board and advisors, with a short bio each",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "150 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "INV",
+        "WEB",
+        "SALES"
+      ]
+    },
+    {
+      "key": "Person/spokespeople",
+      "type": "Person",
+      "name": "spokespeople",
+      "status": "vocabulary",
+      "definition": "Who may speak for the company, and on what",
+      "purpose": "instruction",
+      "shape": "rules",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Brand",
+      "readBy": [
+        "CONTENT",
+        "EVENTS"
+      ]
+    },
+    {
+      "key": "Person/open-roles",
+      "type": "Person",
+      "name": "open-roles",
+      "status": "vocabulary",
+      "definition": "Roles being hired for",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "HIRE",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Person/channels",
+      "type": "Person",
+      "name": "channels",
+      "status": "vocabulary",
+      "definition": "One contact's addresses and what each is for: the logins they sign in with and the addresses they pay under, where they differ from the contact's email, phone, LinkedIn and website. One fact per contact. How customers reach the company is `Organization/contact-and-hours`",
+      "purpose": "information",
+      "shape": "contact",
+      "filled": "1 item",
+      "expires": true,
+      "appliesTo": "contact",
+      "defaultStack": "*the contact's block*",
+      "readBy": [
+        "CS",
+        "OUT",
+        "TEAM"
+      ],
+      "scope": null,
+      "buildsOn": [
+        "email",
+        "phoneNumber",
+        "linkedin",
+        "website"
+      ]
+    },
+    {
+      "key": "Person/identity",
+      "type": "Person",
+      "name": "identity",
+      "status": "vocabulary",
+      "definition": "Who one contact is beyond their name: how they want to be addressed, the languages they use, where they are based. One fact per contact",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": true,
+      "appliesTo": "contact",
+      "defaultStack": "*the contact's block*",
+      "readBy": [
+        "CS",
+        "OUT",
+        "TEAM"
+      ],
+      "scope": null,
+      "buildsOn": [
+        "name",
+        "alias"
+      ]
+    },
+    {
+      "key": "Person/roles",
+      "type": "Person",
+      "name": "roles",
+      "status": "vocabulary",
+      "definition": "One contact's role at one employer: what they do, who they report to and what they decide. One fact per employer. The company's own people are `Person/team`",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": true,
+      "appliesTo": "contact",
+      "defaultStack": "*the contact's block*",
+      "readBy": [
+        "OUT",
+        "SALES",
+        "TEAM"
+      ],
+      "scope": "employer",
+      "buildsOn": [
+        "companyRoles.role",
+        "companyRoles.joinedAt",
+        "companyRoles.leftAt"
+      ]
+    },
+    {
+      "key": "Person/situation",
+      "type": "Person",
+      "name": "situation",
+      "status": "vocabulary",
+      "definition": "One change in a contact's circumstances and the date it takes effect: a new job starting, a move, an event they are going to, a priority with an end date. One fact per change",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "60 chars",
+      "expires": true,
+      "appliesTo": "contact",
+      "defaultStack": "*the contact's block*",
+      "readBy": [
+        "OUT",
+        "SALES",
+        "CS"
+      ],
+      "scope": "change",
+      "buildsOn": []
+    },
+    {
+      "key": "Person/relationship",
+      "type": "Person",
+      "name": "relationship",
+      "status": "vocabulary",
+      "definition": "How a contact came to the company and how the team knows them: the kind of source (campaign, form, event, introducer, inbound, existing network), which one, and what they have done together since. One fact per contact",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "60 chars",
+      "expires": false,
+      "appliesTo": "contact",
+      "defaultStack": "*the contact's block*",
+      "readBy": [
+        "OUT",
+        "SALES"
+      ],
+      "scope": null,
+      "buildsOn": []
+    },
+    {
+      "key": "Customer/target-customer",
+      "type": "Customer",
+      "name": "target-customer",
+      "status": "vocabulary",
+      "definition": "The ideal customer: one profile, even when it lists several traits (size, role, need, location)",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "150 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Target Market",
+      "readBy": [
+        "OUT",
+        "CONTENT",
+        "WEB",
+        "MEET"
+      ]
+    },
+    {
+      "key": "Customer/segments",
+      "type": "Customer",
+      "name": "segments",
+      "status": "vocabulary",
+      "definition": "Two or more groups of customers that the fact says differ, and how: in need, offer or approach. A list of customer types with no difference drawn between them is `target-customer`",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "2 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Target Market",
+      "readBy": [
+        "OUT",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Customer/quotes",
+      "type": "Customer",
+      "name": "quotes",
+      "status": "vocabulary",
+      "definition": "What named customers have said",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Proof",
+      "readBy": [
+        "WEB",
+        "OUT",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Customer/objections",
+      "type": "Customer",
+      "name": "objections",
+      "status": "vocabulary",
+      "definition": "What people push back on, and the answer to each",
+      "purpose": "information",
+      "shape": "qa-list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Target Market",
+      "readBy": [
+        "OUT",
+        "CS"
+      ]
+    },
+    {
+      "key": "Customer/buying-process",
+      "type": "Customer",
+      "name": "buying-process",
+      "status": "vocabulary",
+      "definition": "The buyer's side: who decides to buy, what triggers it, and how long it takes",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "200 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Target Market",
+      "readBy": [
+        "OUT",
+        "SALES"
+      ]
+    },
+    {
+      "key": "Customer/problems",
+      "type": "Customer",
+      "name": "problems",
+      "status": "vocabulary",
+      "definition": "The problem a customer is trying to solve when they find you",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Target Market",
+      "readBy": [
+        "OUT",
+        "CONTENT",
+        "SALES"
+      ]
+    },
+    {
+      "key": "Customer/case-studies",
+      "type": "Customer",
+      "name": "case-studies",
+      "status": "vocabulary",
+      "definition": "One customer's situation, what you did and the result. Draws on `customer-results` and `quotes`",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "300 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Proof",
+      "readBy": [
+        "WEB",
+        "SALES",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Customer/named-customers",
+      "type": "Customer",
+      "name": "named-customers",
+      "status": "vocabulary",
+      "definition": "Customers you can name in public",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Proof",
+      "readBy": [
+        "WEB",
+        "SALES",
+        "OUT"
+      ]
+    },
+    {
+      "key": "Product/offerings",
+      "type": "Product",
+      "name": "offerings",
+      "status": "vocabulary",
+      "definition": "One product or service in depth: what it is, who it's for, and the range it comes in. A one-line mention in a list of everything the company sells is `overview`",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "150 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "CS",
+        "WEB",
+        "MEET",
+        "OUT",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Product/how-it-works",
+      "type": "Product",
+      "name": "how-it-works",
+      "status": "vocabulary",
+      "definition": "What the customer gets and how it reaches them, in one paragraph. The ordered stages are `customer-journey`",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "200 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "CS",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Product/faqs",
+      "type": "Product",
+      "name": "faqs",
+      "status": "vocabulary",
+      "definition": "The standing questions customers ask, each with its answer",
+      "purpose": "information",
+      "shape": "qa-list",
+      "filled": "5 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "CS",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Product/known-issues",
+      "type": "Product",
+      "name": "known-issues",
+      "status": "vocabulary",
+      "definition": "Current faults customers hit, each with its fix or workaround, until it's fixed",
+      "purpose": "information",
+      "shape": "qa-list",
+      "filled": "1 item",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "CS"
+      ]
+    },
+    {
+      "key": "Product/features",
+      "type": "Product",
+      "name": "features",
+      "status": "vocabulary",
+      "definition": "What an offering can do or includes, and why it matters: capabilities, specs, ingredients, sizes",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "WEB",
+        "SALES",
+        "OUT",
+        "CS"
+      ]
+    },
+    {
+      "key": "Product/use-cases",
+      "type": "Product",
+      "name": "use-cases",
+      "status": "vocabulary",
+      "definition": "What customers use the offering for, each with who and the outcome",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "2 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "WEB",
+        "OUT",
+        "CONTENT",
+        "SALES"
+      ]
+    },
+    {
+      "key": "Product/manual",
+      "type": "Product",
+      "name": "manual",
+      "status": "vocabulary",
+      "definition": "How one part of the product works and how to use it, step by step",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "300 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "CS",
+        "TEAM"
+      ]
+    },
+    {
+      "key": "Product/integrations",
+      "type": "Product",
+      "name": "integrations",
+      "status": "vocabulary",
+      "definition": "What it connects to",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "SALES",
+        "CS",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Product/requirements",
+      "type": "Product",
+      "name": "requirements",
+      "status": "vocabulary",
+      "definition": "What a customer needs before they can use it",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "CS",
+        "SALES"
+      ]
+    },
+    {
+      "key": "Product/limitations",
+      "type": "Product",
+      "name": "limitations",
+      "status": "vocabulary",
+      "definition": "What it doesn't do by design, that people expect it to",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "2 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "CS",
+        "SALES"
+      ]
+    },
+    {
+      "key": "Product/roadmap",
+      "type": "Product",
+      "name": "roadmap",
+      "status": "vocabulary",
+      "definition": "What's coming that can be said publicly",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "SALES",
+        "CS",
+        "INV"
+      ]
+    },
+    {
+      "key": "Product/changelog",
+      "type": "Product",
+      "name": "changelog",
+      "status": "vocabulary",
+      "definition": "What changed, and when",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "CONTENT",
+        "CS"
+      ]
+    },
+    {
+      "key": "Commercial/pricing",
+      "type": "Commercial",
+      "name": "pricing",
+      "status": "vocabulary",
+      "definition": "What an offering costs. One fact per plan or price list",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "CS",
+        "WEB",
+        "OUT",
+        "MEET"
+      ]
+    },
+    {
+      "key": "Commercial/payment-terms",
+      "type": "Commercial",
+      "name": "payment-terms",
+      "status": "vocabulary",
+      "definition": "When and how customers pay: methods, insurers, financing",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "80 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "CS"
+      ]
+    },
+    {
+      "key": "Commercial/offers",
+      "type": "Commercial",
+      "name": "offers",
+      "status": "vocabulary",
+      "definition": "Promotions and standing programs: what's offered, who qualifies, and until when (or ongoing)",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "OUT",
+        "WEB",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Commercial/discount-rules",
+      "type": "Commercial",
+      "name": "discount-rules",
+      "status": "vocabulary",
+      "definition": "Who may give a discount, and up to how much",
+      "purpose": "instruction",
+      "shape": "rules",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Target Market",
+      "readBy": [
+        "OUT",
+        "SALES",
+        "CS"
+      ]
+    },
+    {
+      "key": "Commercial/contract-terms",
+      "type": "Commercial",
+      "name": "contract-terms",
+      "status": "vocabulary",
+      "definition": "Negotiated contract length, renewal and notice period. Self-serve cancelling is `refunds-and-cancellations`",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "100 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "SALES",
+        "CS"
+      ]
+    },
+    {
+      "key": "Commercial/partner-program",
+      "type": "Commercial",
+      "name": "partner-program",
+      "status": "vocabulary",
+      "definition": "How partners and resellers work with you, and what they earn",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "150 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "SALES",
+        "OUT"
+      ]
+    },
+    {
+      "key": "Commercial/business-model",
+      "type": "Commercial",
+      "name": "business-model",
+      "status": "vocabulary",
+      "definition": "How the company makes money: revenue streams, costs and margins",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "150 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Strategy",
+      "readBy": [
+        "INV",
+        "TEAM"
+      ]
+    },
+    {
+      "key": "Process/customer-journey",
+      "type": "Process",
+      "name": "customer-journey",
+      "status": "vocabulary",
+      "definition": "The stages a customer goes through, from buying to done, in order, with who acts at each and how long it takes",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "CS",
+        "WEB",
+        "MEET"
+      ]
+    },
+    {
+      "key": "Process/hand-off-rules",
+      "type": "Process",
+      "name": "hand-off-rules",
+      "status": "vocabulary",
+      "definition": "What goes to a person, to whom, and how fast",
+      "purpose": "instruction",
+      "shape": "rules",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Agent Rules",
+      "readBy": [
+        "CS",
+        "WEB",
+        "MEET"
+      ]
+    },
+    {
+      "key": "Process/booking",
+      "type": "Process",
+      "name": "booking",
+      "status": "vocabulary",
+      "definition": "How someone books, and what you need from them",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "1 link or 100 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "MEET",
+        "CS",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Process/quoting",
+      "type": "Process",
+      "name": "quoting",
+      "status": "vocabulary",
+      "definition": "How someone gets a quote, what you need, and how long it takes",
+      "purpose": "information",
+      "shape": "rules",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "SALES",
+        "CS",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Process/response-times",
+      "type": "Process",
+      "name": "response-times",
+      "status": "vocabulary",
+      "definition": "How fast you answer on each channel",
+      "purpose": "information",
+      "shape": "rules",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "CS"
+      ]
+    },
+    {
+      "key": "Process/sales-process",
+      "type": "Process",
+      "name": "sales-process",
+      "status": "vocabulary",
+      "definition": "The seller's side: the stages from first contact to signed",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Operations",
+      "readBy": [
+        "SALES"
+      ]
+    },
+    {
+      "key": "Process/approvals",
+      "type": "Process",
+      "name": "approvals",
+      "status": "vocabulary",
+      "definition": "Who approves what before it goes out or gets spent",
+      "purpose": "instruction",
+      "shape": "rules",
+      "filled": "2 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Agent Rules",
+      "readBy": [
+        "TEAM",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Process/employee-onboarding",
+      "type": "Process",
+      "name": "employee-onboarding",
+      "status": "vocabulary",
+      "definition": "What a new teammate does in their first weeks",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "People and HR",
+      "readBy": [
+        "TEAM"
+      ]
+    },
+    {
+      "key": "Process/hiring-process",
+      "type": "Process",
+      "name": "hiring-process",
+      "status": "vocabulary",
+      "definition": "The stages a candidate goes through",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "HIRE"
+      ]
+    },
+    {
+      "key": "Process/runbooks",
+      "type": "Process",
+      "name": "runbooks",
+      "status": "vocabulary",
+      "definition": "How the team does one recurring task, step by step",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Operations",
+      "readBy": [
+        "TEAM"
+      ]
+    },
+    {
+      "key": "Process/stage",
+      "type": "Process",
+      "name": "stage",
+      "status": "vocabulary",
+      "definition": "Where one contact is in a pipeline or program the company runs, since when, and who owns them on the company's side. One fact per pipeline or program. The stages every customer goes through are `Process/sales-process` or `Process/customer-journey`",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "40 chars",
+      "expires": false,
+      "appliesTo": "contact",
+      "defaultStack": "*the contact's block*",
+      "readBy": [
+        "OUT",
+        "SALES",
+        "TEAM"
+      ],
+      "scope": "pipeline",
+      "buildsOn": []
+    },
+    {
+      "key": "Policy/refunds-and-cancellations",
+      "type": "Policy",
+      "name": "refunds-and-cancellations",
+      "status": "vocabulary",
+      "definition": "How a customer cancels, returns something or gets money back, and what it costs them",
+      "purpose": "information",
+      "shape": "rules",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Policies",
+      "readBy": [
+        "CS",
+        "WEB",
+        "MEET"
+      ]
+    },
+    {
+      "key": "Policy/shipping",
+      "type": "Policy",
+      "name": "shipping",
+      "status": "vocabulary",
+      "definition": "How, where and how fast you deliver goods, and at what cost",
+      "purpose": "information",
+      "shape": "rules",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Policies",
+      "readBy": [
+        "CS",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Policy/privacy",
+      "type": "Policy",
+      "name": "privacy",
+      "status": "vocabulary",
+      "definition": "What personal data you collect, why, who you share it with and how long you keep it",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "200 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Policies",
+      "readBy": [
+        "CS",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Policy/terms-of-service",
+      "type": "Policy",
+      "name": "terms-of-service",
+      "status": "vocabulary",
+      "definition": "The self-serve terms a customer agrees to",
+      "purpose": "information",
+      "shape": "link",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Policies",
+      "readBy": [
+        "CS",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Policy/customer-rules",
+      "type": "Policy",
+      "name": "customer-rules",
+      "status": "vocabulary",
+      "definition": "Rules of conduct customers follow: house, member or site rules. Legal terms are `terms-of-service`",
+      "purpose": "information",
+      "shape": "rules",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Policies",
+      "readBy": [
+        "CS",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Policy/tone",
+      "type": "Policy",
+      "name": "tone",
+      "status": "vocabulary",
+      "definition": "How the company should sound: its voice and manner, not specific words",
+      "purpose": "instruction",
+      "shape": "text",
+      "filled": "150 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Brand",
+      "readBy": [
+        "CS",
+        "WEB",
+        "OUT",
+        "CONTENT",
+        "MEET"
+      ]
+    },
+    {
+      "key": "Policy/language",
+      "type": "Policy",
+      "name": "language",
+      "status": "vocabulary",
+      "definition": "Words and phrases you always use, and never use",
+      "purpose": "instruction",
+      "shape": "rules",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Brand",
+      "readBy": [
+        "CS",
+        "WEB",
+        "OUT",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Policy/security",
+      "type": "Policy",
+      "name": "security",
+      "status": "vocabulary",
+      "definition": "How customer data is protected",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "200 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Policies",
+      "readBy": [
+        "SALES",
+        "CS"
+      ]
+    },
+    {
+      "key": "Policy/warranty-and-guarantees",
+      "type": "Policy",
+      "name": "warranty-and-guarantees",
+      "status": "vocabulary",
+      "definition": "What you promise about the result, and what happens if you fall short",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "100 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Policies",
+      "readBy": [
+        "CS",
+        "SALES",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Policy/accessibility",
+      "type": "Policy",
+      "name": "accessibility",
+      "status": "vocabulary",
+      "definition": "How the product and premises are made usable for everyone",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "100 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Policies",
+      "readBy": [
+        "CS",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Policy/team-policies",
+      "type": "Policy",
+      "name": "team-policies",
+      "status": "vocabulary",
+      "definition": "Internal rules for one area of work (leave, expenses, remote)",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "100 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "People and HR",
+      "readBy": [
+        "TEAM"
+      ]
+    },
+    {
+      "key": "Policy/visual-style",
+      "type": "Policy",
+      "name": "visual-style",
+      "status": "vocabulary",
+      "definition": "How anything the company makes should look: the visual rules every surface follows",
+      "purpose": "instruction",
+      "shape": "rules",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Brand",
+      "readBy": [
+        "WEB",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Policy/consent",
+      "type": "Policy",
+      "name": "consent",
+      "status": "vocabulary",
+      "definition": "What one contact allows or refuses, from when, and how they said so: being emailed, the newsletter, being quoted, use of their logo, being recorded. One fact per permission. The company's own data rules are `Policy/privacy`",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "40 chars",
+      "expires": false,
+      "appliesTo": "contact",
+      "defaultStack": "*the contact's block*",
+      "readBy": [
+        "OUT",
+        "CONTENT",
+        "CS"
+      ],
+      "scope": "permission",
+      "buildsOn": []
+    },
+    {
+      "key": "Metric/customer-results",
+      "type": "Metric",
+      "name": "customer-results",
+      "status": "vocabulary",
+      "definition": "Results customers have had, each with what it measures. Numbers about the company are `headline-figures`",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "2 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Proof",
+      "readBy": [
+        "WEB",
+        "OUT",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Metric/headline-figures",
+      "type": "Metric",
+      "name": "headline-figures",
+      "status": "vocabulary",
+      "definition": "Company numbers you can say in public (customers, years, team size)",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "2 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "WEB",
+        "OUT",
+        "CONTENT",
+        "INV"
+      ]
+    },
+    {
+      "key": "Metric/metric-definitions",
+      "type": "Metric",
+      "name": "metric-definitions",
+      "status": "vocabulary",
+      "definition": "The numbers you track, and how each is calculated. No values",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Strategy",
+      "readBy": [
+        "INV",
+        "TEAM"
+      ]
+    },
+    {
+      "key": "Metric/metrics-series",
+      "type": "Metric",
+      "name": "metrics-series",
+      "status": "vocabulary",
+      "definition": "The key numbers, month by month, including channel performance",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Strategy",
+      "readBy": [
+        "INV"
+      ]
+    },
+    {
+      "key": "Metric/reviews-and-ratings",
+      "type": "Metric",
+      "name": "reviews-and-ratings",
+      "status": "vocabulary",
+      "definition": "Where you're rated, and the score",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Proof",
+      "readBy": [
+        "WEB",
+        "SALES"
+      ]
+    },
+    {
+      "key": "Metric/results-summary",
+      "type": "Metric",
+      "name": "results-summary",
+      "status": "vocabulary",
+      "definition": "A period's headline results, each with its comparison: the prior year, consensus, or the figure first reported",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "200 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Financial Results",
+      "readBy": [
+        "RESULTS",
+        "INV"
+      ]
+    },
+    {
+      "key": "Metric/income-statement",
+      "type": "Metric",
+      "name": "income-statement",
+      "status": "vocabulary",
+      "definition": "A period's income statement, with the same period a year earlier beside it",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "300 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Financial Results",
+      "readBy": [
+        "RESULTS"
+      ]
+    },
+    {
+      "key": "Metric/balance-sheet",
+      "type": "Metric",
+      "name": "balance-sheet",
+      "status": "vocabulary",
+      "definition": "Assets, liabilities and equity at a period's end, with the prior year end beside them",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "300 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Financial Results",
+      "readBy": [
+        "RESULTS"
+      ]
+    },
+    {
+      "key": "Metric/cash-flow-statement",
+      "type": "Metric",
+      "name": "cash-flow-statement",
+      "status": "vocabulary",
+      "definition": "A period's cash flows from operating, investing and financing activities, with the prior year beside them",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "300 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Financial Results",
+      "readBy": [
+        "RESULTS"
+      ]
+    },
+    {
+      "key": "Metric/non-gaap-reconciliation",
+      "type": "Metric",
+      "name": "non-gaap-reconciliation",
+      "status": "vocabulary",
+      "definition": "Each adjusted measure for a period, reconciled to the nearest GAAP or IFRS measure, with the prior year",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "200 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Financial Results",
+      "readBy": [
+        "RESULTS"
+      ]
+    },
+    {
+      "key": "Metric/revenue-breakdown",
+      "type": "Metric",
+      "name": "revenue-breakdown",
+      "status": "vocabulary",
+      "definition": "A period's revenue by stream, segment or region, with the prior year and the change",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "150 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Financial Results",
+      "readBy": [
+        "RESULTS",
+        "INV"
+      ]
+    },
+    {
+      "key": "Metric/operating-metrics",
+      "type": "Metric",
+      "name": "operating-metrics",
+      "status": "vocabulary",
+      "definition": "A period's operating numbers outside the statements (same-store sales, margins, unit counts, customers, headcount), each with its comparison",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "150 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Financial Results",
+      "readBy": [
+        "RESULTS",
+        "INV"
+      ]
+    },
+    {
+      "key": "Metric/results-history",
+      "type": "Metric",
+      "name": "results-history",
+      "status": "vocabulary",
+      "definition": "The headline results for each of the last several reporting periods, oldest first, with restated figures marked",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "150 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Financial Results",
+      "readBy": [
+        "RESULTS",
+        "INV"
+      ]
+    },
+    {
+      "key": "Strategy/positioning",
+      "type": "Strategy",
+      "name": "positioning",
+      "status": "vocabulary",
+      "definition": "Why a customer should choose you over what they would choose instead: a competitor, another kind of provider, or doing it themselves. The alternative must be named or plain from the claim (\"unlike agencies\", \"the only\"). The position you hold, not a recommendation for one",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "150 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Brand",
+      "readBy": [
+        "OUT",
+        "CONTENT",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Strategy/key-messages",
+      "type": "Strategy",
+      "name": "key-messages",
+      "status": "vocabulary",
+      "definition": "The points every piece of communication should get an audience to take away. Principles the company holds are `mission-and-values`",
+      "purpose": "instruction",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Brand",
+      "readBy": [
+        "OUT",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Strategy/content-pillars",
+      "type": "Strategy",
+      "name": "content-pillars",
+      "status": "vocabulary",
+      "definition": "The topics you publish about, and why",
+      "purpose": "instruction",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Brand",
+      "readBy": [
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Strategy/goals",
+      "type": "Strategy",
+      "name": "goals",
+      "status": "vocabulary",
+      "definition": "What the business is aiming for in a set period (this quarter, this year, the next few years): targets or priorities, with or without numbers. A lasting purpose with no period is `mission-and-values`",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Strategy",
+      "readBy": [
+        "TEAM",
+        "INV"
+      ]
+    },
+    {
+      "key": "Strategy/competitors",
+      "type": "Strategy",
+      "name": "competitors",
+      "status": "vocabulary",
+      "definition": "Who a competitor is, and how you differ",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "150 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Strategy",
+      "readBy": [
+        "SALES"
+      ]
+    },
+    {
+      "key": "Strategy/market",
+      "type": "Strategy",
+      "name": "market",
+      "status": "vocabulary",
+      "definition": "The market you compete in: its size, trends and how the category is shifting",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "200 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Strategy",
+      "readBy": [
+        "INV",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Strategy/channels",
+      "type": "Strategy",
+      "name": "channels",
+      "status": "vocabulary",
+      "definition": "Which channels you use to reach customers, in priority order",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "2 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Target Market",
+      "readBy": [
+        "OUT",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Strategy/fundraising-status",
+      "type": "Strategy",
+      "name": "fundraising-status",
+      "status": "vocabulary",
+      "definition": "Whether you're raising, how much, and on what terms",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "100 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Investors",
+      "readBy": [
+        "INV"
+      ]
+    },
+    {
+      "key": "Strategy/plans",
+      "type": "Strategy",
+      "name": "plans",
+      "status": "vocabulary",
+      "definition": "How you have decided to win one area of the business (paid ads, social, outbound, partnerships). Not a proposal or assessment under discussion, and never an agent's playbook",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "200 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Strategy",
+      "readBy": [
+        "TEAM",
+        "OUT",
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Strategy/investor-relations",
+      "type": "Strategy",
+      "name": "investor-relations",
+      "status": "vocabulary",
+      "definition": "Investor targets, what investors push back on and the answers, and the diligence pack",
+      "purpose": "information",
+      "shape": "qa-list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Investors",
+      "readBy": [
+        "INV"
+      ]
+    },
+    {
+      "key": "Strategy/budget",
+      "type": "Strategy",
+      "name": "budget",
+      "status": "vocabulary",
+      "definition": "How much is budgeted for each area and period, and how spending is decided",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Strategy",
+      "readBy": [
+        "TEAM",
+        "INV"
+      ]
+    },
+    {
+      "key": "Strategy/guidance",
+      "type": "Strategy",
+      "name": "guidance",
+      "status": "vocabulary",
+      "definition": "What the company has told the market it expects for the year or the next period, with each range and what it assumes",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "80 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Financial Results",
+      "readBy": [
+        "RESULTS",
+        "INV"
+      ]
+    },
+    {
+      "key": "Strategy/assessment",
+      "type": "Strategy",
+      "name": "assessment",
+      "status": "vocabulary",
+      "definition": "The company's judgment of one contact against a named offer or motion: fit or eligibility, tier or score, who judged it, against which fact, and when. One fact per motion. Acted on, never said to the person. Who the company sells to is `Customer/target-customer`",
+      "purpose": "instruction",
+      "shape": "text",
+      "filled": "60 chars",
+      "expires": true,
+      "appliesTo": "contact",
+      "defaultStack": "*the contact's block*",
+      "readBy": [
+        "OUT",
+        "SALES"
+      ],
+      "scope": "motion",
+      "buildsOn": []
+    },
+    {
+      "key": "Risk/regulated-claims",
+      "type": "Risk",
+      "name": "regulated-claims",
+      "status": "vocabulary",
+      "definition": "Claims the law or a regulator stops you making, or makes you qualify",
+      "purpose": "instruction",
+      "shape": "rules",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Agent Rules",
+      "readBy": [
+        "CONTENT",
+        "OUT",
+        "WEB",
+        "CS"
+      ]
+    },
+    {
+      "key": "Risk/regulations",
+      "type": "Risk",
+      "name": "regulations",
+      "status": "vocabulary",
+      "definition": "Regulations that apply to you, and what they require",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Customer Policies",
+      "readBy": [
+        "CS",
+        "SALES"
+      ]
+    },
+    {
+      "key": "Risk/sensitive-topics",
+      "type": "Risk",
+      "name": "sensitive-topics",
+      "status": "vocabulary",
+      "definition": "Topics an agent should never answer, and what to say instead",
+      "purpose": "instruction",
+      "shape": "rules",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Agent Rules",
+      "readBy": [
+        "CS",
+        "WEB",
+        "MEET"
+      ]
+    },
+    {
+      "key": "Risk/incidents",
+      "type": "Risk",
+      "name": "incidents",
+      "status": "vocabulary",
+      "definition": "When something goes wrong (outage, breach), who is told and what is said",
+      "purpose": "instruction",
+      "shape": "rules",
+      "filled": "2 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Agent Rules",
+      "readBy": [
+        "CS",
+        "TEAM"
+      ]
+    },
+    {
+      "key": "Risk/key-risks",
+      "type": "Risk",
+      "name": "key-risks",
+      "status": "vocabulary",
+      "definition": "What could hurt the business, and what you're doing about it",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "2 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Investors",
+      "readBy": [
+        "INV"
+      ]
+    },
+    {
+      "key": "Agent/disclosure",
+      "type": "Agent",
+      "name": "disclosure",
+      "status": "vocabulary",
+      "definition": "How and when an agent says it's an AI",
+      "purpose": "instruction",
+      "shape": "text",
+      "filled": "50 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Agent Rules",
+      "readBy": [
+        "CS",
+        "WEB",
+        "MEET",
+        "OUT"
+      ]
+    },
+    {
+      "key": "Agent/config",
+      "type": "Agent",
+      "name": "config",
+      "status": "vocabulary",
+      "definition": "How one agent behaves, and what it grounds on",
+      "purpose": "instruction",
+      "shape": "text",
+      "filled": "300 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "<agent name> Agent",
+      "readBy": [
+        "the agent it configures"
+      ]
+    },
+    {
+      "key": "Agent/playbook",
+      "type": "Agent",
+      "name": "playbook",
+      "status": "vocabulary",
+      "definition": "How one agent handles each situation it meets",
+      "purpose": "instruction",
+      "shape": "rules",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "<agent name> Agent",
+      "readBy": [
+        "the agent it configures"
+      ]
+    },
+    {
+      "key": "Agent/capabilities",
+      "type": "Agent",
+      "name": "capabilities",
+      "status": "vocabulary",
+      "definition": "What a teammate can ask the agents to do, and how",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Operations",
+      "readBy": [
+        "TEAM"
+      ]
+    },
+    {
+      "key": "Agent/allowed-actions",
+      "type": "Agent",
+      "name": "allowed-actions",
+      "status": "vocabulary",
+      "definition": "What any agent may do without a person signing off",
+      "purpose": "instruction",
+      "shape": "rules",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Agent Rules",
+      "readBy": [
+        "every agent"
+      ]
+    },
+    {
+      "key": "Event/upcoming-events",
+      "type": "Event",
+      "name": "upcoming-events",
+      "status": "vocabulary",
+      "definition": "One event: when, where, and how to sign up",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "80 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "EVENTS",
+        "WEB",
+        "CONTENT",
+        "OUT"
+      ]
+    },
+    {
+      "key": "Event/launches",
+      "type": "Event",
+      "name": "launches",
+      "status": "vocabulary",
+      "definition": "What you've announced you're launching, and when",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "80 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "CONTENT",
+        "OUT"
+      ]
+    },
+    {
+      "key": "Event/campaigns",
+      "type": "Event",
+      "name": "campaigns",
+      "status": "vocabulary",
+      "definition": "A running campaign, its dates and its message",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "80 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Brand",
+      "readBy": [
+        "CONTENT",
+        "OUT"
+      ]
+    },
+    {
+      "key": "Event/closures",
+      "type": "Event",
+      "name": "closures",
+      "status": "vocabulary",
+      "definition": "When you're closed or unavailable (holidays, planned downtime)",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "1 item",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "CS",
+        "WEB",
+        "MEET"
+      ]
+    },
+    {
+      "key": "Event/milestones",
+      "type": "Event",
+      "name": "milestones",
+      "status": "vocabulary",
+      "definition": "What happened when, in the company's history, as a dated list",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Company",
+      "readBy": [
+        "INV",
+        "CONTENT",
+        "WEB"
+      ]
+    },
+    {
+      "key": "Event/reporting-period",
+      "type": "Event",
+      "name": "reporting-period",
+      "status": "vocabulary",
+      "definition": "The period a results document reports: its end date, the kind of report, when it is released and when the results call is",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "80 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Financial Results",
+      "readBy": [
+        "RESULTS"
+      ]
+    },
+    {
+      "key": "Event/results-drivers",
+      "type": "Event",
+      "name": "results-drivers",
+      "status": "vocabulary",
+      "definition": "What caused each movement in a period's results, metric by metric, as management states it, including one-off items and their effect",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "200 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Financial Results",
+      "readBy": [
+        "RESULTS"
+      ]
+    },
+    {
+      "key": "Event/management-commentary",
+      "type": "Event",
+      "name": "management-commentary",
+      "status": "vocabulary",
+      "definition": "What named executives said about a period's results, quoted exactly with each speaker's name and title. Customers' words are `quotes`",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "100 chars",
+      "expires": true,
+      "appliesTo": "fact",
+      "defaultStack": "Financial Results",
+      "readBy": [
+        "RESULTS"
+      ]
+    },
+    {
+      "key": "Knowledge/glossary",
+      "type": "Knowledge",
+      "name": "glossary",
+      "status": "vocabulary",
+      "definition": "The terms you use, and what each means",
+      "purpose": "information",
+      "shape": "qa-list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Products and Services",
+      "readBy": [
+        "CS",
+        "CONTENT",
+        "TEAM"
+      ]
+    },
+    {
+      "key": "Knowledge/points-of-view",
+      "type": "Knowledge",
+      "name": "points-of-view",
+      "status": "vocabulary",
+      "definition": "What the company thinks about one question in its field, including findings it cites",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "200 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Brand",
+      "readBy": [
+        "CONTENT",
+        "OUT"
+      ]
+    },
+    {
+      "key": "Knowledge/trusted-sources",
+      "type": "Knowledge",
+      "name": "trusted-sources",
+      "status": "vocabulary",
+      "definition": "Outside sources agents should rely on and cite",
+      "purpose": "instruction",
+      "shape": "link",
+      "filled": "1 item",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Agent Rules",
+      "readBy": [
+        "CONTENT"
+      ]
+    },
+    {
+      "key": "Knowledge/templates",
+      "type": "Knowledge",
+      "name": "templates",
+      "status": "vocabulary",
+      "definition": "The shape one kind of document takes (article, newsletter, proposal, script)",
+      "purpose": "instruction",
+      "shape": "text",
+      "filled": "200 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Brand",
+      "readBy": [
+        "CONTENT",
+        "OUT",
+        "HIRE"
+      ]
+    },
+    {
+      "key": "Knowledge/architecture-and-tools",
+      "type": "Knowledge",
+      "name": "architecture-and-tools",
+      "status": "vocabulary",
+      "definition": "How the product is built, and the tools the company runs on",
+      "purpose": "information",
+      "shape": "list",
+      "filled": "3 items",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Operations",
+      "readBy": [
+        "TEAM",
+        "SALES"
+      ]
+    },
+    {
+      "key": "Knowledge/forward-looking-statements",
+      "type": "Knowledge",
+      "name": "forward-looking-statements",
+      "status": "vocabulary",
+      "definition": "The cautionary statement published with anything about the company's future results, and the other legal notices that go with its results",
+      "purpose": "information",
+      "shape": "text",
+      "filled": "300 chars",
+      "expires": false,
+      "appliesTo": "fact",
+      "defaultStack": "Financial Results",
+      "readBy": [
+        "RESULTS"
+      ]
+    }
+  ]
+}

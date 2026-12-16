@@ -29,21 +29,39 @@ Everything the service writes (contacts, booking tasks) is then the agent's. A p
 works too, but those writes are attributed to that person. Set `NOAN_EXPECT_BOT=1` and the
 service refuses every NOAN call made with any other key.
 
-Then let the agent seed the two facts and capture their block slugs:
+Then let the agent seed the three facts and capture their block ids:
 
 ```bash
 NOAN_AGENT_API_KEY=... node agents/seed-scheduling.mjs
 NOAN_AGENT_API_KEY=... node agents/seed-booking.mjs
+NOAN_AGENT_API_KEY=... node agents/seed-booking-config.mjs
 ```
 
-VERIFY: both print a `..._BLOCK_SLUG=` line — those are `SCHEDULE_CONFIG_BLOCK_SLUG` and
-`BOOKING_TYPES_BLOCK_SLUG`. They land in a custom "Booking Config" stack (created if you have
+VERIFY: they print `SCHEDULE_BLOCK_ID=`, `BOOKING_TYPES_BLOCK_ID=` and `BOOKING_CONFIG_BLOCK_ID=`
+lines (and the deprecated `..._BLOCK_SLUG=` ones). Put all of them in the deploy env. They land in a custom "Booking Config" stack (created if you have
 none; kept apart from any other agent's instructions, because these pages take public input). Re-running a seed never overwrites an existing fact.
 
 Then edit the Booking Types fact in the NOAN app: the starters use placeholder hosts
 (founder@example.com, teammate@example.com). Put your real hosts' emails in, and list the same
 addresses in `BOOKING_HOSTS` (comma-separated) — a type whose host is not listed is not served.
-The service re-reads both facts every 5 minutes.
+The service re-reads them every minute.
+
+**The Config's spec.** Edit the Meetings Agent Config in NOAN: set the spec's `owner` and
+`handoff.fallback` to your own email. With `BOOKING_CONFIG_BLOCK_ID` set, the service kit
+reads, every minute, the agent's On switch (NOAN's Agents page), the spec and the self-check
+over the facts the agent's key can read. It needs three of yours, wherever you keep them:
+how someone books (`Process/booking`), how to reach a person (`Organization/contact-and-hours`)
+and your privacy policy (`Policy/privacy`), plus hand-off rules and an AI disclosure fact, which
+every customer-facing agent needs. Give the key read access to the stacks that hold them.
+
+Closed means the pages say booking is paused, with the first email address in your contact fact;
+new bookings and moves stop, and a guest can still cancel. With `BOOKING_KIT_ENFORCE=1` (set in
+render.yaml) the kit decides; without it, it only logs what it would refuse. Open, the booking
+form links the first https address in your privacy fact.
+
+VERIFY: `node booking/try.mjs` books, moves and cancels a meeting against a fake calendar
+with no NOAN writes. With the agent's key and the three block ids in the env, it first prints
+`service kit: open`, or `closed (...)` with the reason, such as a fact the key can't read.
 
 ## 2. HUMAN — Google calendar credentials (the one genuinely fiddly step)
 
@@ -112,4 +130,4 @@ Calendly on your own domain, with availability and meeting types living in your 
 layer instead of a SaaS dashboard, reschedule/cancel links in every confirmation, and
 bookings landing as tasks in your workspace.
 
-Exported from getnoan/agents @ e8d5b6c1.
+Exported from getnoan/agents @ aa70ebe1.

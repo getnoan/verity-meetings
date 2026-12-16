@@ -832,4 +832,26 @@ blocked dates: christmas
   ok("a booking hands its guest to the company profiler after the task is filed");
 }
 
+{
+  const noan = fakeNoan();
+  const arrived = [];
+  const real = createNoanCrm({ api: noan.api, arrival: async (id, input) => { arrived.push([id, input]); return null; }, verityId: VERITY, timeZone: avail.timeZone });
+  const h = harness({ crmOverride: real });
+  assert.equal((await h.book(demo())).status, 201);
+  await new Promise(r => setTimeout(r, 20));
+  await h.core.sweep();
+  assert.equal(arrived.length, 1, "a guest the booking created records how they arrived");
+  assert.equal(arrived[0][1].form, "the NOAN Meetings booking page");
+  const again = fakeNoan();
+  const seenAgain = [];
+  const known = createNoanCrm({ api: again.api, arrival: async (id) => { seenAgain.push(id); return null; }, verityId: VERITY, timeZone: avail.timeZone });
+  await again.api.findOrCreateContactByEmail(demo().email.toLowerCase(), { name: "Known" });
+  const h2 = harness({ crmOverride: known });
+  assert.equal((await h2.book(demo())).status, 201);
+  await new Promise(r => setTimeout(r, 20));
+  await h2.core.sweep();
+  assert.equal(seenAgain.length, 0, "a guest already in NOAN keeps the relationship they have");
+  ok("a booking records a new guest's arrival as a relationship fact, and leaves a known guest's alone");
+}
+
 console.log("\nbooking core: all passed");

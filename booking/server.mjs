@@ -15,7 +15,12 @@
  * THE BRAIN IS FACTS. Availability is the Scheduling Agent Config (the same
  * fact the email scheduling lane reads, parsed by agents/slots.mjs); meeting
  * types are the Booking Types fact (agents/booking-types.mjs). Both are re-read
- * every 5 minutes; a failed read keeps the last good copy.
+ * every minute by block id (every 5 minutes by slug); a failed read keeps the
+ * last good copy.
+ *
+ * THE SERVICE KIT (service.mjs) gates every request once BOOKING_CONFIG_BLOCK_ID
+ * is set: the On switch, the Booking Agent Config's spec and the self-check, every
+ * minute. Closed stops new bookings and reschedules; a guest can still cancel.
  *
  * ONE INSTANCE. core.mjs serialises each booking's changes with an in-process
  * lock; run a single Render instance. The exclusion constraint still refuses
@@ -25,7 +30,8 @@
  * HUMAN_IDENTITIES when that is unset, so every booking task lands on a person.
  *
  * Env: BOOKING_ENABLED (absent → pages say booking is paused, APIs 503) ·
- *      BOOKING_PUBLIC_URL · BOOKING_TYPES_BLOCK_SLUG · SCHEDULE_CONFIG_BLOCK_SLUG ·
+ *      BOOKING_PUBLIC_URL · BOOKING_TYPES_BLOCK_ID or _SLUG · SCHEDULE_BLOCK_ID or SCHEDULE_CONFIG_BLOCK_SLUG ·
+ *      BOOKING_CONFIG_BLOCK_ID + BOOKING_KIT_ENFORCE + BOOKING_KIT_GRACE_SEC (the service kit) ·
  *      NOAN_AGENT_API_KEY (a key scoped to bookings) · SUPABASE_URL +
  *      SUPABASE_SERVICE_ROLE_KEY · GOOGLE_SA_JSON or /etc/secrets/google-service-account.json ·
  *      RESEND_API_KEY + MAIL_FROM (fallback confirmations) · BOOKING_HOSTS · BOOKING_FONT_ORIGIN ·
@@ -40,10 +46,13 @@ import { createMemoryStore } from "./store-memory.mjs";
 import { createFakeCalendar } from "./fake-calendar.mjs";
 import { renderHost, renderType, renderManage, renderMessage, setIconLinks, APP_CSS, APP_JS, FIELD_JS, FONT_FILES } from "./pages.mjs";
 import { readFileSync, readdirSync } from "node:fs";
+import { switchedOffNow } from "../agents/agent-switch.mjs";
+import { createBookingKit } from "./service.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const BODY_LIMIT = 64 * 1024;
 const CONFIG_TTL_MS = 5 * 60_000;
+const CONFIG_BY_ID_TTL_MS = 60_000;
 const SWEEP_MS = 10 * 60_000;
 const LIMITS = { book: [10, 3600_000], manage: [30, 3600_000], read: [300, 600_000] };
 
@@ -137,11 +146,18 @@ export const ICONS = new Map([
 setIconLinks(new Set(ICONS.keys()));
 
 /** Build the HTTP handler around a booking core. Exported so the tests can run it on a port. */
-export function createBookingServer({ core, env = process.env, limiter = createLimiter(), fontFetch }) {
+export function createBookingServer({ core, env = process.env, limiter = createLimiter(), fontFetch, kit = createBookingKit({ env: {} }) }) {
   const siteFile = createSiteFileCache({ origin: env.BOOKING_FONT_ORIGIN || "", ...(fontFetch ? { fetchImpl: fontFetch } : {}) });   // no origin = 404s = CSS font fallback, by design
   const enabled = () => env.BOOKING_ENABLED === "1" || env.BOOKING_ENABLED === "true";
   const origin = env.BOOKING_PUBLIC_URL || "";
   const msg = (title, text, opts = {}) => renderMessage(title, text, { ...opts, share: { origin } });
+  const PAUSED = "Booking is paused right now. Try again later.";
+  const paused = (res, isApi, contact = null) => {
+    const text = contact ? `Booking is paused right now. ${contact}` : PAUSED;
+    return isApi ? json(res, 503, { message: text }) : send(res, 503, msg("Booking is paused", text));
+  };
+  // A guest's manage page and its cancel stay open while the kit is closed; nothing else does.
+  const actionOf = (route, path) => (route === "POST /api/manage/cancel" || (route.startsWith("GET ") && /^\/[^/]+\/[^/]+\/manage\/[^/]+$/.test(path)) ? "cancel" : "book");
 
   return createServer(async (req, res) => {
     const url = new URL(req.url, "http://booking.local");
@@ -170,9 +186,12 @@ export function createBookingServer({ core, env = process.env, limiter = createL
         return send(res, 200, ICONS.get(path), "image/png", { "Cache-Control": "public, max-age=86400" });
       }
       if (route === "GET /robots.txt") return send(res, 200, "User-agent: *\nDisallow: /\n", "text/plain");
-      if (!enabled()) {
-        if (isApi) return json(res, 503, { message: "Booking is paused right now. Try again later." });
-        return send(res, 503, msg("Booking is paused", "Booking is paused right now. Try again later."));
+      if (!enabled()) return paused(res, isApi);
+      if (kit.on && kit.enforce) {
+        if (kit.gate(actionOf(route, path)).closed) return paused(res, isApi, kit.contactLine());
+      } else {
+        if (kit.on) kit.gate(actionOf(route, path));   // logs what it would refuse
+        if (await switchedOffNow({ key: (env.NOAN_AGENT_API_KEY || env.NOAN_PERSONAL_API_KEY || "").trim() })) return paused(res, isApi);
       }
 
       if (isApi) {
@@ -206,7 +225,11 @@ export function createBookingServer({ core, env = process.env, limiter = createL
         return send(res, 404, msg("Nothing here", "Use the booking link you were sent."));
       }
       if (parts.length === 1) return send(res, 200, renderHost(await core.host(parts[0]), { origin, path, card: cardFor(parts[0]) }));
-      if (parts.length === 2) return send(res, 200, renderType(await core.type(parts[0], parts[1]), { origin, path, card: cardFor(parts[1]) }));
+      if (parts.length === 2) {
+        const view = await core.type(parts[0], parts[1]);
+        const privacyUrl = kit.privacyUrl();
+        return send(res, 200, renderType(privacyUrl ? { ...view, privacyUrl } : view, { origin, path, card: cardFor(parts[1]) }));
+      }
       if ((parts.length === 4 || (parts.length === 5 && parts[4] === "reschedule")) && parts[2] === "manage") {
         const view = await core.manage(parts[3]);
         return send(res, 200, renderManage(view, parts[3], { origin, card: cardFor(parts[1]) }), "text/html; charset=utf-8", { "Cache-Control": "no-store" });
@@ -226,14 +249,17 @@ export function createBookingServer({ core, env = process.env, limiter = createL
 
 /* ---------------- wiring for a real run ---------------- */
 
-/** Config from the two facts, re-read every 5 minutes, last good copy kept on failure. */
+/** Config from the two facts, last good copy kept on failure. Read by block id every minute
+ *  (SCHEDULE_BLOCK_ID, BOOKING_TYPES_BLOCK_ID), or by the deprecated slugs every 5 minutes. */
 export function createFactConfig({ noanGet, parseScheduleFact, parseBookingTypes, triggerTags, allowedHosts, env = process.env, log = console.log }) {
   let cache = null, at = 0;
-  const text = async slug => ((await noanGet(`/facts?block_slug=${encodeURIComponent(slug)}`)).items || []).map(f => f.content).join("\n");
+  const byId = Boolean(env.SCHEDULE_BLOCK_ID && env.BOOKING_TYPES_BLOCK_ID);
+  const ttl = byId ? CONFIG_BY_ID_TTL_MS : CONFIG_TTL_MS;
+  const text = async (id, slug) => ((await noanGet(byId ? `/facts?block_id=${encodeURIComponent(id)}` : `/facts?block_slug=${encodeURIComponent(slug)}`)).items || []).map(f => f.content).join("\n");
   return async function config() {
-    if (cache && Date.now() - at < CONFIG_TTL_MS) return cache;
+    if (cache && Date.now() - at < ttl) return cache;
     try {
-      const [sched, types] = await Promise.all([text(env.SCHEDULE_CONFIG_BLOCK_SLUG), text(env.BOOKING_TYPES_BLOCK_SLUG)]);
+      const [sched, types] = await Promise.all([text(env.SCHEDULE_BLOCK_ID, env.SCHEDULE_CONFIG_BLOCK_SLUG), text(env.BOOKING_TYPES_BLOCK_ID, env.BOOKING_TYPES_BLOCK_SLUG)]);
       const parsed = parseBookingTypes(types, { triggerTags });
       const ok = parsed.types.filter(t => allowedHosts.has(t.host));
       for (const t of parsed.types) if (!allowedHosts.has(t.host)) log(`booking: type "${t.name}" skipped: host ${t.host} is not a teammate (BOOKING_HOSTS / HUMAN_IDENTITIES)`);
@@ -242,7 +268,7 @@ export function createFactConfig({ noanGet, parseScheduleFact, parseBookingTypes
     } catch (e) {
       log(`booking: config read failed: ${e.message}${cache ? " (keeping the last good copy)" : ""}`);
       if (!cache) throw e;
-      at = Date.now() - CONFIG_TTL_MS + 30_000;   // retry in 30s
+      at = Date.now() - ttl + Math.min(30_000, ttl / 2);   // retry soon
     }
     return cache;
   };
@@ -281,7 +307,7 @@ async function main() {
   const dryRun = env.BOOKING_DRY_RUN === "1";
   // A dry run with no fact slugs reads the seed texts instead: the pages run with no NOAN key at all.
   // Decided BEFORE the shared defaults load, since config.defaults.env carries the slug.
-  const local = dryRun && !env.BOOKING_TYPES_BLOCK_SLUG;
+  const local = dryRun && !env.BOOKING_TYPES_BLOCK_SLUG && !env.BOOKING_TYPES_BLOCK_ID;
   const { loadConfigDefaults } = await import("../agents/config-defaults.mjs");
   loadConfigDefaults({ env });
 
@@ -292,8 +318,9 @@ async function main() {
     else if (env.GOOGLE_SA_JSON) writeFileSync(SA_DEST, env.GOOGLE_SA_JSON, { mode: 0o600 });
   }
 
-  const missing = ["BOOKING_PUBLIC_URL", ...(local ? [] : ["BOOKING_TYPES_BLOCK_SLUG", "SCHEDULE_CONFIG_BLOCK_SLUG"]),
-    ...(dryRun ? [] : ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"])].filter(k => !env[k]);
+  const missing = ["BOOKING_PUBLIC_URL", ...(dryRun ? [] : ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"])].filter(k => !env[k]);
+  if (!local && !env.BOOKING_TYPES_BLOCK_ID && !env.BOOKING_TYPES_BLOCK_SLUG) missing.push("BOOKING_TYPES_BLOCK_ID");
+  if (!local && !env.SCHEDULE_BLOCK_ID && !env.SCHEDULE_CONFIG_BLOCK_SLUG) missing.push("SCHEDULE_BLOCK_ID");
   if (missing.length) { console.error(`booking: missing required env: ${missing.join(", ")}`); process.exit(1); }
   if (!dryRun && !existsSync(SA_DEST)) { console.error("booking: no Google credentials (GOOGLE_SA_JSON or the secret file)"); process.exit(1); }
 
@@ -346,8 +373,15 @@ async function main() {
   const briefEnabled = env.BOOKING_BRIEF_ENABLED === "1";
   const core = createBookingCore({ store, calendar, crm, config, publicUrl: env.BOOKING_PUBLIC_URL, onStuck, onCalendarMissed, briefEnabled, briefMinLeadMin: briefLeadFor(env) });
 
+  const kit = createBookingKit({ env });
+  console.log(`booking: ${kit.describe()}`);
+  if (kit.on) {
+    const s = await kit.start();
+    console.log(s.open ? "booking: service kit: open" : `booking: service kit: closed (${s.reason})`);
+  }
+
   const port = Number(env.PORT || 8080);
-  createBookingServer({ core, env }).listen(port, () => {
+  createBookingServer({ core, env, kit }).listen(port, () => {
     console.log(`booking: listening on :${port} · ${cfg.types.length} type(s) · store=${store.kind}${dryRun ? " · DRY RUN" : ""}${env.BOOKING_ENABLED ? "" : " · PAUSED (set BOOKING_ENABLED=1)"}`);
   });
   const sweep = () => core.sweep()

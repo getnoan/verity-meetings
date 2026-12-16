@@ -1,0 +1,1957 @@
+{
+  "version": "guides.2026-11-10",
+  "guides": {
+    "Organization/overview": {
+      "examples": {
+        "good": "# Kettlewell Veterinary Group overview\n\nKettlewell Veterinary Group is a group of four veterinary practices in North Yorkshire, caring for cats, dogs and small pets for owners in and around Ripon, Harrogate, Thirsk and Northallerton.\n\n## What it offers\nKettlewell offers consultations, vaccinations, surgery and dentistry at all four practices, monthly health plans, a duty vet out of hours, an in-house dispensary, and an online shop for pet food and non-prescription medicines at kettlewell.example.\n\nAs of 2026-11-10."
+      }
+    },
+    "Organization/story": {
+      "examples": {
+        "good": "# How Kettlewell started\n\nKettlewell Veterinary Group began in 1998, when vet Margaret Kettlewell opened a one-room surgery in Ripon because families there had no small-animal vet within 15 miles.\n\n## How it started\nMargaret had worked on farms around Ripon for ten years and kept being asked to look at the family dog after the cattle. She rented a room above the bakery on the market square, saw her first patient, a collie with a cut paw, on 4 May 1998, and ran the surgery with one nurse for three years.\n\n## Since then\nKettlewell opened practices in Harrogate in 2004, Thirsk in 2011 and Northallerton in 2019. Dr. Ana Reyes, who joined as a graduate vet in 2008, became clinical director in 2020 when Margaret retired."
+      }
+    },
+    "Organization/contact-and-hours": {
+      "item": {
+        "kind": "contact",
+        "fields": [
+          "channel",
+          "value"
+        ],
+        "in": [
+          "## Reach a person"
+        ],
+        "rules": [
+          "A channel, a colon, then the value itself: 'Phone: 01234 567890', never 'Phone: see website'",
+          "A person answers it. A no-reply address or a bare homepage is not a way to reach a person"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell Ripon practice contact and hours\n\nKettlewell Veterinary Group's Ripon practice answers the phone and the front desk during opening hours, and the duty vet answers out of hours.\n\n## Reach a person\n- Phone: 01234 567890\n- Email: ripon@kettlewell.example\n- In person: 12 Market Place, Ripon HG4 1BP\n\n## Hours\n- Monday to Friday: 8am to 7pm\n- Saturday: 9am to 1pm\n- Sunday and public holidays: closed\n\n## Out of hours\nCall the duty vet on 01234 567899, at night, on weekends and on public holidays.\n\nAs of 2026-11-10."
+      }
+    },
+    "Organization/locations": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "place",
+          "detail"
+        ],
+        "in": [
+          "## Locations"
+        ],
+        "rules": [
+          "The place a customer knows it by, a colon, then a full address or a named area",
+          "One place per line. A region with no address is fine for a business with no premises"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell locations\n\nKettlewell Veterinary Group has four practices in North Yorkshire and ships online shop orders across mainland UK.\n\n## Locations\n- Ripon: 12 Market Place, Ripon HG4 1BP. The only practice that sees rabbits, guinea pigs and reptiles.\n- Harrogate: 40 Station Parade, Harrogate HG1 1TT.\n- Thirsk: 3 Kirkgate, Thirsk YO7 1PQ.\n- Northallerton: 88 High Street, Northallerton DL7 8EG.\n\n## Areas served\nKettlewell vets make home visits within 10 miles of any practice. Online shop delivery terms are in Kettlewell Shipping.\n\nAs of 2026-11-10."
+      }
+    },
+    "Person/team": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "name and role",
+          "what they do and know"
+        ],
+        "in": [
+          "## Team"
+        ],
+        "rules": [
+          "Name and role before the colon: 'Ben Hall, practice manager:'",
+          "After the colon, what they handle and what they know most about, so a reader knows who to ask",
+          "Work details only: no home numbers, no personal email addresses"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell team\n\nThese are the people at Kettlewell Veterinary Group that owners deal with most, with what each does and knows best.\n\n## Team\n- Dr. Ana Reyes, clinical director: leads clinical care at all four practices; orthopedic surgery.\n- Dr. Tom Whitby, vet, Ripon: rabbits, guinea pigs and reptiles.\n- Dr. Sara Okafor, vet, Harrogate: dentistry and older cats.\n- Jen Marsh, head nurse, Thirsk: weight clinics and puppy classes.\n- Ben Hall, practice manager: health plans, accounts and complaints.\n\nAs of 2026-11-10."
+      }
+    },
+    "Person/leadership": {
+      "examples": {
+        "good": "# Kettlewell leadership\n\nKettlewell Veterinary Group is led by its clinical director, Dr. Ana Reyes, and its practice director, Mark Denton, with founder Margaret Kettlewell as board chair.\n\n## Leadership\nDr. Ana Reyes, clinical director. Ana qualified from the Royal Veterinary College in 2007 and joined Kettlewell in 2008 as a graduate vet at Ripon. She holds a certificate in small animal surgery and has led clinical care across all four practices since 2020.\n\nMark Denton, practice director. Mark runs operations, finance and the online shop. He joined Kettlewell in 2015 after twelve years managing independent pharmacies in Leeds.\n\n## Board and advisors\nMargaret Kettlewell, founder and board chair. Margaret opened the first Kettlewell surgery in Ripon in 1998 and retired from practice in 2020.\n\nAs of 2026-11-10."
+      }
+    },
+    "Person/spokespeople": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "topic",
+          "spokesperson"
+        ],
+        "in": [
+          "## Who speaks on what",
+          "## Everyone else",
+          "## Writing in their name"
+        ],
+        "reject": [
+          {
+            "field": "spokesperson",
+            "pattern": "^(the team|someone|anyone|staff|a person|management)\\b",
+            "why": "The spokesperson must be a named person or a role one person holds."
+          }
+        ],
+        "rules": [
+          "topic -> name, role, then an optional ', in <channels>'",
+          "One person or role per topic; two people on one topic means two rules with narrower topics"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell spokespeople\n\nOnly the people named here speak for Kettlewell Veterinary Group in public, each on their own topics.\n\n## Who speaks on what\n- Clinical care, animal welfare and medicines -> Dr. Ana Reyes, clinical director, in the press, on radio and at events\n- One practice's news, opening and staffing -> that practice's manager, in local press and on the practice's social accounts\n- Health plans and prices -> Dr. Ana Reyes, clinical director\n\n## Everyone else\n- A request for comment to anyone not listed -> Dr. Ana Reyes, by email, before anyone replies\n\n## Writing in their name\n- Posts and quotes drafted in Dr. Reyes's name -> approved by Dr. Ana Reyes before they go out\n\nAs of 2026-11-10."
+      }
+    },
+    "Person/open-roles": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "role",
+          "detail"
+        ],
+        "in": [
+          "## Roles"
+        ],
+        "rules": [
+          "The job title, a colon, then the location, hours or contract, and one sentence on the work",
+          "A role open today; a full job description is linked, not pasted"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell open roles\n\nKettlewell Veterinary Group is hiring for three roles across its North Yorkshire practices.\n\n## Roles\n- Veterinary surgeon: Harrogate, full time with a share of the duty vet rota, seeing cats and dogs in a four-vet team.\n- Registered veterinary nurse: Thirsk, four days a week, running nurse clinics and assisting in theater.\n- Dispensary assistant: Northallerton, part time, preparing prescriptions and packing online shop orders.\n\n## How to apply\nEmail a CV and a short covering note to jobs@kettlewell.example, naming the role, or apply at kettlewell.example/careers.\n\n## Pay and benefits\nPay for each role is shown in its advert. Every role includes paid CPD time and a free health plan for one pet.\n\nAs of 2026-11-10.\nValid until 2027-01-31."
+      }
+    },
+    "Customer/target-customer": {
+      "examples": {
+        "good": "# Kettlewell target customer\n\nKettlewell Veterinary Group's ideal customer is a household within 20 minutes of one of its four North Yorkshire practices, with a cat or dog it wants kept healthy and not only treated when ill.\n\n## Who they are\nOwners of one to three cats or dogs, often young families or retired couples, who register a pet as a puppy or kitten and stay for its whole life. They like seeing the same vet and planning costs month by month.\n\n## What they need\nPreventive care they don't have to remember, a vet they can reach out of hours, and food and repeat medicines without a trip to the practice.\n\n## Not a fit\nHorse and farm animal owners: Kettlewell treats pets and working dogs only.\n\nAs of 2026-11-10."
+      }
+    },
+    "Customer/segments": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "segment",
+          "who and how they differ"
+        ],
+        "in": [
+          "## Segments"
+        ],
+        "rules": [
+          "A short name a teammate would use, a colon, then who they are",
+          "Each line says how this group differs: what it buys, what it needs, or how it pays"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell customer segments\n\nKettlewell Veterinary Group serves three groups of owners, who differ in what they keep, how often they come in and how they pay.\n\n## Segments\n- Family pet owners: one to three cats or dogs; come in for checks and vaccinations; most pay through a health plan.\n- Working-dog owners: farms and gamekeepers with several dogs; need fast injury care in the shooting season; pay per visit or on account.\n- Small and exotic pet owners: rabbits, guinea pigs and reptiles; seen at Ripon only; want husbandry advice as much as treatment.\n\n## Not served\nHorse and farm animal owners.\n\nAs of 2026-11-10."
+      }
+    },
+    "Customer/quotes": {
+      "item": {
+        "kind": "quote",
+        "fields": [
+          "quote",
+          "attribution"
+        ],
+        "in": null,
+        "max_chars": 400,
+        "rules": [
+          "The quote in quotation marks, verbatim, cuts shown with ...",
+          "Then an attribution line, Name, Role, Company: a role may stand in for a name but the company or place is required",
+          "Then optional 'Segment: <a Customer/segments key>' and 'Said: YYYY-MM' lines"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell customer quotes\n\nOwners have said these about Kettlewell Veterinary Group, and each has agreed to public use.\n\n## Emergencies\n\"They saw Bella within the hour on a Sunday and called me that evening to check on her.\"\nRuth Ellis, dog owner, Ripon\nSaid: 2026-06\n\n\"The duty vet talked me through it on the phone before we even set off.\"\nPriya Shah, cat owner, Harrogate\nSaid: 2026-08\n\n## Health plans\n\"The Adult Dog plan pays for itself by the second check-up.\"\nTom Hartley, owner, Hartley Farm Kennels\nSegment: working-dog owners\nSaid: 2026-09\n\nAs of 2026-11-10."
+      }
+    },
+    "Customer/objections": {
+      "item": {
+        "kind": "qa",
+        "fields": [
+          "objection",
+          "answer"
+        ],
+        "in": null,
+        "max_chars": 600,
+        "rules": [
+          "The objection as the prospect would put it, as a ### heading ending in ?",
+          "The answer meets the objection head on in its first sentence, then gives the reason",
+          "The answer names the company or offering, never 'it' alone"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell objections\n\nWhat owners push back on when Kettlewell Veterinary Group suggests a health plan or a visit, and the answer to each.\n\n## Health plans\n### Why pay every month when my dog is healthy?\nBecause a healthy dog still needs checks, boosters and flea and worm treatment. The Kettlewell plan spreads that cost, and most owners pay less than they would visit by visit.\n\n### Isn't an online pharmacy cheaper?\nSometimes, for a single item. Kettlewell's dispensary prices are close for most repeat medicines, plan members pay no prescription fee, and a vet checks every dose against the pet's record.\n\n## Visits\n### Why pay for a consultation to be told it's nothing?\nBecause ruling things out is the result. A Kettlewell vet examines the pet, explains what they found, and the owner leaves knowing what to watch for.\n\nAs of 2026-11-10."
+      }
+    },
+    "Customer/buying-process": {
+      "examples": {
+        "good": "# How owners choose Kettlewell\n\nOwners usually choose Kettlewell Veterinary Group when a new pet arrives or after a move to the area, and most decide within two weeks.\n\n## Who decides\nThe pet's main carer chooses the practice. A partner often has a say on a health plan, because it is a monthly cost. For working dogs, the farm owner decides.\n\n## What triggers it\n- A puppy or kitten needs its first vaccinations.\n- The household moves to the area.\n- A bad experience or a price rise at another practice.\n- An emergency at night, when the owner finds the nearest duty vet.\n\n## How long it takes\nNew owners decide within one to two weeks, often after a phone call or a look round a practice. After an emergency the first visit happens the same night, and owners who were happy with the care register within a month.\n\nAs of 2026-11-10."
+      }
+    },
+    "Product/offerings": {
+      "examples": {
+        "good": "# Kettlewell health plans\n\nKettlewell Veterinary Group's health plans cover a cat's or dog's routine preventive care for a fixed monthly payment, for pets registered at its practices in Ripon, Harrogate, Thirsk and Northallerton.\n\n## Who it's for\nOwners who want their pet's routine care budgeted month by month, rather than paid visit by visit. The plans are for cats and dogs only.\n\n## What's in the range\n- Puppy plan, for dogs under one year\n- Adult Dog plan, for dogs over one year\n- Kitten plan, for cats under one year\n- Adult Cat plan, for cats over one year\n\n## Where the details are\nWhat each plan includes is in the health plan features facts, and what each costs is in the health plan pricing facts.\n\nAs of 2026-11-10."
+      }
+    },
+    "Product/how-it-works": {
+      "examples": {
+        "good": "# How a Kettlewell health plan works\n\nA Kettlewell Veterinary Group health plan spreads a pet's routine care across the year: the owner pays monthly, and the practice books each check, vaccination and treatment as it falls due.\n\n## What happens\nThe owner joins at any of the four practices or at kettlewell.example/plans. The first payment is taken by Direct Debit on the 1st of the following month, and the practice books the first health check within a month of joining.\n\nThrough the year, Kettlewell sends a reminder two weeks before each check-up and booster. Flea and worm treatment is posted to the owner's home each month, or kept at the practice to collect.\n\nWhen the pet needs other treatment, the plan discount comes off the bill at the desk. Nothing needs claiming.\n\n## Where the details are\nWhat each plan includes is in the health plan features facts, and what each costs is in the health plan pricing facts.\n\nAs of 2026-11-10."
+      }
+    },
+    "Product/faqs": {
+      "item": {
+        "kind": "qa",
+        "fields": [
+          "question",
+          "answer"
+        ],
+        "in": null,
+        "max_chars": 600,
+        "rules": [
+          "The question is one a customer asks, written as a ### heading ending in ?",
+          "The answer's first sentence answers it directly: yes, no, a number, a name",
+          "The answer names the company or product, never 'it' alone"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell Veterinary Group FAQs\n\nQuestions owners ask Kettlewell Veterinary Group about appointments, health plans and emergencies at its four North Yorkshire practices.\n\n## Appointments\n### Can I book online?\nYes. Kettlewell takes bookings for all four practices at kettlewell.example/book, and by phone on 01234 567890.\n\n### Do you see exotic pets?\nKettlewell's Ripon practice sees rabbits, guinea pigs and reptiles. The other three practices see cats and dogs only.\n\n### Can I see the same vet each time?\nYes. Kettlewell books you with your usual vet whenever they're working, and tells you when they aren't.\n\n## Health plans\n### What does the Adult Dog plan include?\nThe Kettlewell Adult Dog plan covers two health checks a year, vaccinations, and flea and worm treatment. Prices are in Health Plan Pricing.\n\n## Emergencies\n### What do I do out of hours?\nCall 01234 567899. Kettlewell's duty vet answers at night, on weekends and on public holidays.\n\nAs of 2026-11-10."
+      }
+    },
+    "Product/known-issues": {
+      "item": {
+        "kind": "qa",
+        "fields": [
+          "symptom",
+          "fix"
+        ],
+        "in": null,
+        "max_chars": 600,
+        "rules": [
+          "The question is the problem in the customer's words, as a ### heading ending in ?",
+          "The answer's first sentence gives the cause, naming the company or product; the next gives the fix the customer can do",
+          "Where the customer can't fix it, the answer names the channel that can"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell known issues\n\nProblems owners run into with Kettlewell Veterinary Group's online booking, online shop and health plan payments, with the fix for each.\n\n## Booking\n### Why does the booking page show no times at Thirsk?\nKettlewell's booking page shows Thirsk appointments only two weeks ahead. Pick a date within two weeks, or call 01234 567890 for a later slot.\n\n### Why didn't I get an appointment reminder text?\nKettlewell sends reminders to the mobile number on your pet's record. Check the number with your practice desk, and the next reminder goes to the right phone.\n\n## Online shop\n### Why can't I order my dog's prescription food online?\nKettlewell's online shop sells prescription diets only to pets with a current prescription at a Kettlewell practice. Ask your vet to add it at the next check, and the item unlocks in your account within one working day.\n\n## Health plans\n### Why were two payments taken in my first month?\nOwners who join a Kettlewell health plan mid-month pay for the part month first, then the full monthly payment on the 1st. Both show on the first statement, and every month after has one.\n\nAs of 2026-11-10.\nReview by 2027-02-10."
+      }
+    },
+    "Product/features": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "feature",
+          "why it matters"
+        ],
+        "in": null,
+        "max_chars": 400,
+        "rules": [
+          "The feature as a short label, a colon, then what it does or includes and why that matters to the customer",
+          "Specs carry their unit: sizes, weights, ingredients, limits",
+          "No prices and no plan limits: name the pricing fact"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell Adult Dog plan features\n\nThe Kettlewell Adult Dog health plan, for dogs over one year registered at any of Kettlewell Veterinary Group's four practices, covers routine care and takes money off other treatment.\n\n- Two health checks a year: a vet examines the dog every six months, so problems are found early.\n- Annual vaccinations: boosters for distemper, parvovirus, hepatitis and leptospirosis, with kennel cough on request.\n- Monthly flea and worm treatment: posted to the owner's home or collected at the practice, so treatment never lapses.\n- 10% off other treatment: consultations, surgery and dispensed medicines at any Kettlewell practice.\n- Free nail clips: at any nurse appointment, with no booking fee.\n\nAs of 2026-11-10."
+      }
+    },
+    "Product/use-cases": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "use",
+          "who and outcome"
+        ],
+        "in": null,
+        "max_chars": 400,
+        "rules": [
+          "The use as a short label, a colon, then who does it and the outcome they get",
+          "A real use customers have today, not one the company hopes for",
+          "An outcome with a number is a customer result: name that fact instead"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell online shop use cases\n\nOwners use Kettlewell Veterinary Group's online shop at kettlewell.example/shop to keep food and non-prescription medicines coming without a trip to the practice.\n\n- Repeat food delivery: owners of cats and dogs on a set diet order it every four or eight weeks, and it arrives before the bag runs out.\n- Flea and worm treatment between check-ups: owners not on a health plan buy treatment online, and it is posted within three working days.\n- Joint supplements for older pets: owners buy the supplement their vet suggested, and keep giving the same brand the practice stocks.\n- Puppy and kitten starter packs: new owners buy food, a lead or carrier and first treatments together, ready for the first week at home.\n\nAs of 2026-11-10."
+      }
+    },
+    "Product/manual": {
+      "item": {
+        "kind": "step",
+        "fields": [
+          "action"
+        ],
+        "in": null,
+        "rules": [
+          "One action per numbered step, starting with a verb",
+          "Buttons, menus and screen names quoted exactly as the customer sees them",
+          "A step ends where the customer can see it worked"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell online shop: repeat orders\n\nKettlewell Veterinary Group's online shop lets owners set food and non-prescription medicines to arrive on a repeat, every four, six or eight weeks.\n\n## Before you start\nYou need a Kettlewell online account, made at kettlewell.example/shop with the email address your practice holds for you.\n\n## Set up a repeat order\n1. Sign in at kettlewell.example/shop.\n2. Open the product page and choose the size.\n3. Select \"Repeat order\" and pick every 4, 6 or 8 weeks.\n4. Choose a date for the first delivery, then select \"Checkout\".\n5. Pay by card. The same card is charged the day before each repeat ships.\n\n## Change, pause or cancel a repeat order\n1. Sign in and open \"My repeat orders\".\n2. Select the order, then \"Edit\".\n3. Change the product, size or interval, or select \"Pause\" or \"Cancel repeat\".\n4. Select \"Save\". A change made two days or more before the next ship date applies to that order.\n\nAs of 2026-11-10."
+      }
+    },
+    "Commercial/pricing": {
+      "item": {
+        "kind": [
+          "row",
+          "bullet"
+        ],
+        "fields": [
+          "item",
+          "detail"
+        ],
+        "in": [
+          "## What's included",
+          "## Extra costs",
+          "## Customers on earlier prices"
+        ],
+        "rules": [
+          "A price is a number, a currency and a period ('$99 a month'), or an explicit 'Custom, quoted per contract' or 'On request'"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell Adult Dog plan pricing\n\nThe Kettlewell Adult Dog health plan is GBP 34 a month, for dogs over one year registered at any Kettlewell practice.\n\n## What's included\n| Item | Detail |\n| --- | --- |\n| Health checks | 2 a year |\n| Vaccinations | Annual boosters |\n| Flea and worm treatment | Monthly |\n| Discount on other treatment | 10% |\n\n## Extra costs\n- Second dog on the same plan: GBP 29 a month.\n\nAs of 2026-11-10."
+      }
+    },
+    "Commercial/payment-terms": {
+      "examples": {
+        "good": "# Kettlewell payment terms\n\nKettlewell Veterinary Group takes payment when treatment is given, and its health plans are paid monthly by Direct Debit.\n\n## When you pay\n- Consultations and treatment: at the end of the appointment, at the practice desk.\n- Surgery and hospital stays: a written estimate first, a deposit of half the estimate on admission, and the rest when the pet goes home.\n- Health plans: monthly by Direct Debit, on the 1st of each month.\n- Online shop orders: by card at checkout.\n\n## How you can pay\nDebit or credit card, Apple Pay and Google Pay at all four practices and online, and cash at the practice desk. Kettlewell doesn't take cheques.\n\n## Insurance and financing\nKettlewell claims directly from most UK pet insurers for treatment over GBP 300. The owner pays the policy excess at the practice, and pays the bill in full when an insurer declines the claim. Kettlewell doesn't offer payment plans or finance for treatment.\n\n## Late payments\nAn unpaid bill is emailed from accounts@kettlewell.example and is due within 14 days.\n\nAs of 2026-11-10."
+      }
+    },
+    "Commercial/offers": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "detail"
+        ],
+        "in": [
+          "## What you get",
+          "## Who qualifies",
+          "## Conditions"
+        ],
+        "rules": [
+          "Each bullet is one thing the customer gets, or one condition they can check: an age, a date, a first purchase, a minimum spend",
+          "Amounts carry their unit and currency: 'first month free', 'GBP 10 off', '20% off the first order'"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell new puppy offer\n\nKettlewell Veterinary Group gives every puppy that joins its Puppy health plan the first month free, at any of its four practices.\n\n## What you get\n- The first month of the Puppy health plan at no charge. Monthly payments start in the second month.\n- A puppy pack at the first appointment: a lead, a bag of food and a worming guide.\n\n## Who qualifies\n- Puppies under 16 weeks old on the day they join.\n- Puppies joining a Kettlewell health plan for the first time.\n\n## How to claim\nJoin the Puppy plan at any practice desk or at kettlewell.example/plans before the end date. The free month is applied automatically.\n\n## Conditions\n- The plan runs for at least 12 months. Canceling in the first 12 months means paying for the free month.\n\nAs of 2026-11-10.\nValid until 2027-01-31."
+      }
+    },
+    "Commercial/discount-rules": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "who",
+          "limit"
+        ],
+        "in": [
+          "## Who may give what",
+          "## When someone asks",
+          "## Never discounted"
+        ],
+        "reject": [
+          {
+            "field": "limit",
+            "pattern": "^(a small|some|a little|a reasonable|whatever|something)\\b",
+            "why": "The limit must be a percentage, an amount, a named offer or 'no discount'."
+          }
+        ],
+        "rules": [
+          "who -> the most they may give: a percentage, an amount, a named offer, or 'no discount', then what it applies to",
+          "Agents are named as a who, so the rule for them is never implied"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell discount rules\n\nAt Kettlewell Veterinary Group, agents never give a discount themselves; practice managers may, within the limits here.\n\n## Who may give what\n- Any agent -> no discount, and no free consultation or free month on a plan\n- A practice manager -> up to 10% off one bill, once per client per year\n- Dr. Ana Reyes, clinical director -> any amount, on any bill\n\n## When someone asks\n- A client asks an agent for a discount -> the listed price, and the practice manager at their practice if they ask again\n- A breeder or rescue asks for a group rate -> Dr. Ana Reyes, by email\n\n## Never discounted\n- Prescription medicines -> no discount from anyone\n- Duty vet call-out fees -> no discount from anyone\n\nAs of 2026-11-10."
+      }
+    },
+    "Process/customer-journey": {
+      "item": {
+        "kind": "step",
+        "fields": [
+          "step"
+        ],
+        "in": [
+          "## Steps"
+        ],
+        "max_chars": 300,
+        "rules": [
+          "One numbered step per line, in the order the customer meets them",
+          "Each step says what happens from the customer's side, and who does it: the customer or the company",
+          "A time goes in the step when the company commits to it ('within 14 days')"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell new patient journey\n\nA new pet's first weeks with Kettlewell Veterinary Group, from registering at one of its four North Yorkshire practices to a first health check and a health plan.\n\n## Steps\n1. The owner registers the pet online at kettlewell.example/book or at any practice desk, with its vaccination record.\n2. Kettlewell books a first health check with a vet within 14 days of registering.\n3. At the check, the vet examines the pet, brings vaccinations up to date and agrees a care plan with the owner.\n4. The owner gets a written summary by email the same day, and any medicines are ready at the practice dispensary.\n5. The owner can join a health plan at the desk or online before leaving.\n6. Kettlewell texts and emails a reminder before each booster and health check.\n\n## Timing\nMost owners reach step 4 within two weeks of registering.\n\nAs of 2026-11-10."
+      }
+    },
+    "Process/hand-off-rules": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "topic",
+          "destination"
+        ],
+        "in": [
+          "## Rules",
+          "## Anything else"
+        ],
+        "reject": [
+          {
+            "field": "destination",
+            "pattern": "^(the team|a human|someone|staff|a person)\\b",
+            "why": "The destination must be reachable: a named person, a role, an inbox or a board."
+          }
+        ],
+        "rules": [
+          "topic -> destination, then an optional ', by <channel>' and ', within <time>'",
+          "A commitment the business makes. Every line restates the published page or what a person states; an agent never composes or infers one."
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell hand-off rules\n\nAt Kettlewell Veterinary Group, anything an agent can't settle goes to a named person at the owner's practice, or to the duty vet.\n\n## Rules\n- A sick or injured animal -> the duty vet, by phone on 01234 567899, at once\n- Billing disputes and refund requests -> the practice manager, by email, same day\n- A complaint about a vet -> Dr. Ana Reyes, clinical director, by email\n- Prescription questions -> the dispensing team at the owner's practice\n\n## Anything else\n- Anything the facts don't answer -> the owner's practice desk, by email\n\n## What the customer is told\n\"I've passed this to the team at your practice, and they'll be in touch.\"\n\nAs of 2026-11-10."
+      }
+    },
+    "Process/booking": {
+      "item": {
+        "kind": "contact",
+        "fields": [
+          "channel",
+          "value"
+        ],
+        "in": [
+          "## How to book"
+        ],
+        "rules": [
+          "A channel, a colon, then where to book: 'Online: https://...', 'Phone: <number>', 'In person: <where>'",
+          "The link is the public booking page, never an internal calendar or admin page"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell booking\n\nKettlewell Veterinary Group books appointments at its four practices online, by phone or at any practice desk.\n\n## How to book\n- Online: https://kettlewell.example/book\n- Phone: 01234 567890\n- In person: at the desk of any Kettlewell practice\n- Emergencies: the duty vet on 01234 567899, at any hour; emergencies are not booked online\n\n## What we need from you\n- The owner's name, phone number and email\n- The pet's name, species, age and any medicines it takes\n- The reason for the visit\n- For a new pet, its vaccination record\n\n## Notice and changes\nRoutine appointments can be booked up to eight weeks ahead. To move one, use the link in the confirmation email or call the practice. Fees for late cancellation are in Kettlewell refunds and cancellations.\n\nAs of 2026-11-10."
+      }
+    },
+    "Policy/refunds-and-cancellations": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "what",
+          "outcome"
+        ],
+        "in": [
+          "## Refunds",
+          "## Cancellations",
+          "## Exceptions"
+        ],
+        "rules": [
+          "Each rule names what it applies to, the window or notice, the condition, and the outcome for the customer: what they get back, where the money goes, or what it costs them",
+          "A commitment the business makes. Every line restates the published page or what a person states; an agent never composes or infers one."
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell refunds and cancellations\n\nKettlewell Veterinary Group refunds unopened pet food and medicines within 30 days, and its health plans can be canceled at any time.\n\n## Refunds\n- Unopened food, within 30 days -> full refund to the original payment method\n- Unopened non-prescription medicines, within 30 days -> full refund\n- Prescription medicines -> not refundable once dispensed\n\n## Cancellations\n- An appointment canceled with 24 hours' notice or more -> no charge\n- An appointment canceled with less than 24 hours' notice, or missed -> GBP 20 fee\n- A health plan, at any time -> payments stop from the next month; a month already started is not refunded\n\n## How to ask\nAt the practice desk with the receipt, or by email to accounts@kettlewell.example.\n\nAs of 2026-11-10."
+      }
+    },
+    "Policy/shipping": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "option",
+          "outcome"
+        ],
+        "in": [
+          "## Delivery options",
+          "## Lost or damaged orders"
+        ],
+        "rules": [
+          "Each rule names the option or case, and any order value or cutoff it depends on",
+          "The outcome is a cost with its currency, or 'free', and a time in working days, or what the customer gets",
+          "A commitment the business makes. Every line restates the published page or what a person states; an agent never composes or infers one."
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell shipping\n\nKettlewell Veterinary Group delivers orders from its online shop to UK mainland addresses in 2 to 4 working days, free on orders of GBP 40 or more.\n\n## Delivery options\n- Standard delivery, orders under GBP 40 -> GBP 3.95, 2 to 4 working days\n- Standard delivery, orders of GBP 40 or more -> free, 2 to 4 working days\n- Next working day, ordered by 1 pm -> GBP 6.95\n- Click and collect at any Kettlewell practice -> free, ready the next working day\n\n## Where we deliver\nUK mainland addresses only. Kettlewell doesn't deliver to Northern Ireland, the Scottish islands, the Channel Islands or outside the UK. Prescription medicines are collected from the practice and not posted.\n\n## Lost or damaged orders\n- An order damaged in transit, reported within 7 days -> replaced free\n- An order not arrived after 7 working days -> sent again free, or refunded to the original payment method\nReport either by email to accounts@kettlewell.example with the order number.\n\nAs of 2026-11-10."
+      }
+    },
+    "Policy/privacy": {
+      "item": {
+        "kind": "url",
+        "fields": [
+          "label",
+          "url"
+        ],
+        "in": [
+          "## Full policy"
+        ],
+        "rules": [
+          "'Privacy policy: https://...', the page customers read, plus a line per separate policy (cookies) if there is one",
+          "A commitment the business makes. Every line restates the published page or what a person states; an agent never composes or infers one."
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell privacy\n\nKettlewell Veterinary Group keeps owners' contact details and their pets' clinical records to treat animals, take payment and send reminders, as its published privacy policy sets out.\n\n## What we collect and why\n- Contact details: to book appointments, send reminders and take payment\n- Clinical records: to treat the animal and share its history between the four practices\n- Payment details: taken by the card processor; Kettlewell keeps only the last four digits\n- Marketing preferences: health plan emails go only to owners who opt in\n\n## Who we share it with\nReferral hospitals and laboratories receive a pet's records when a vet refers a case. The card processor receives payment details. The pet's insurer receives records when the owner makes a claim. Kettlewell doesn't sell personal data.\n\n## Your choices\nOwners can ask to see, correct or delete their details, or stop marketing emails, by writing to accounts@kettlewell.example. Clinical records are kept for as long as the law requires, even after an owner leaves.\n\n## Full policy\n- Privacy policy: https://kettlewell.example/privacy\n\nAs of 2026-11-10."
+      }
+    },
+    "Policy/terms-of-service": {
+      "item": {
+        "kind": "url",
+        "fields": [
+          "label",
+          "url"
+        ],
+        "in": [
+          "## The terms"
+        ],
+        "rules": [
+          "'<Which terms>: https://...', the page a customer opens, never a draft or a shared drive",
+          "A commitment the business makes. Every line restates the published page or what a person states; an agent never composes or infers one."
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell terms of service\n\nKettlewell Veterinary Group publishes three sets of terms: owners accept the practice terms when they register a pet, the health plan terms when they join a plan, and the shop terms at checkout.\n\n## The terms\n- Practice terms: https://kettlewell.example/terms\n- Health plan terms: https://kettlewell.example/terms/health-plans\n- Online shop terms: https://kettlewell.example/terms/shop\n\n## In short\n- Fees are due when the pet is collected, unless a health plan covers the treatment.\n- Estimates are written, and the vet asks the owner before going more than 10% over one.\n- Health plans run month to month and can be canceled at any time.\n\nAs of 2026-11-10."
+      }
+    },
+    "Policy/customer-rules": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "applies_to",
+          "rule"
+        ],
+        "in": [
+          "## Rules"
+        ],
+        "rules": [
+          "Where or when it applies -> the rule a customer follows, with what happens when it's broken where there is a consequence",
+          "A commitment the business makes. Every line restates the published page or what a person states; an agent never composes or infers one."
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell practice rules\n\nOwners visiting any of Kettlewell Veterinary Group's four practices follow the same house rules, posted at each reception desk.\n\n## Rules\n- Waiting rooms -> dogs on a short lead, cats and small pets in a closed carrier\n- An animal that may be infectious -> the owner phones from the car park before coming in\n- Consulting rooms -> up to two adults with each pet; children are welcome with an adult\n- Behavior toward staff -> abuse ends the visit, and the practice may ask the owner to register elsewhere\n- Clinical areas -> no photos or video\n\nAs of 2026-11-10."
+      }
+    },
+    "Policy/tone": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "trait",
+          "practice"
+        ],
+        "in": [
+          "## How it sounds"
+        ],
+        "rules": [
+          "A trait, a colon, then a do or don't: 'Plain: say book, never schedule an appointment slot'"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell tone\n\nKettlewell Veterinary Group sounds calm, plain and kind, like a vet who has time for you.\n\n## How it sounds\n- Calm: lead with what happens next, never with alarm.\n- Plain: \"jab\", not \"inoculation\"; \"book\", not \"schedule an appointment\".\n- Kind to the owner: never imply they should have come in sooner.\n- Brief: two short paragraphs is a long reply.\n\n## In practice\n\"Thanks for letting us know about Bella. A vet can see her at Ripon at 3:30 today. Bring any tablets she's on.\"\n\n## Not like this\n\"Dear Valued Client, we regret to inform you that ...\""
+      }
+    },
+    "Policy/language": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "word_or_case",
+          "write"
+        ],
+        "in": [
+          "## Always",
+          "## Never",
+          "## Punctuation and format"
+        ],
+        "rules": [
+          "The word, name or case -> what to write, quoted where it's a word",
+          "A rule in ## Never names the replacement, never only the banned word"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell language\n\nKettlewell Veterinary Group always writes \"owner\" and \"health plan\", never \"client\" or \"pet insurance\", in everything it publishes or sends.\n\n## Always\n- The group -> \"Kettlewell Veterinary Group\" the first time, then \"Kettlewell\"\n- A practice -> its town, as \"Kettlewell Ripon\", never \"the Ripon branch\"\n- The person -> \"owner\", never \"client\", \"customer\" or \"pet parent\"\n- The animal -> its name, or \"he\" or \"she\", never \"it\"\n\n## Never\n- \"Pet insurance\" -> \"health plan\"; the plans are not insurance\n- \"Veterinarian\" -> \"vet\"\n- \"Inoculation\" -> \"vaccination\"\n\n## Punctuation and format\n- Exclamation marks -> none\n- Dates -> \"10 November 2026\", never \"10/11/26\"\n- Times -> the 12-hour clock with am or pm"
+      }
+    },
+    "Policy/security": {
+      "examples": {
+        "good": "# Kettlewell data security\n\nKettlewell Veterinary Group keeps owners' details and pets' clinical records in one practice management system, open only to its own staff.\n\n## How we protect it\n- Storage: records are held in a UK-hosted practice management system, not on practice computers.\n- Access: each member of staff has their own login, and reception sees contact details but not clinical notes.\n- Encryption: data is encrypted in transit and at rest.\n- Backups: the system is backed up every night to a second UK location.\n- Payments: card details are handled by the card processor and not stored by Kettlewell.\n\n## Reporting a concern\nOwners report a suspected data breach, or an email that misuses the Kettlewell name, to accounts@kettlewell.example or on 01234 567890.\n\n## Not offered\nKettlewell doesn't offer an online login to clinical records. Owners get records by email on request.\n\nAs of 2026-11-10."
+      }
+    },
+    "Metric/customer-results": {
+      "item": {
+        "kind": "row",
+        "fields": [
+          "result",
+          "measures",
+          "measured_across",
+          "source",
+          "read_on"
+        ],
+        "in": [
+          "## Results"
+        ],
+        "rules": [
+          "Result: a number with its unit and direction ('31% fewer emergency visits', '2 days'), never 'much better'",
+          "What it measures: the exact thing counted, and the baseline when the result is a comparison",
+          "Measured across: the group, how many, and the period ('2,140 dogs on the plan, October 2026'). One customer is a case study, not a result",
+          "Source: the system or study the number came from",
+          "Read on: YYYY-MM-DD, the day the number was taken from the source"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell customer results\n\nResults owners have had with Kettlewell Veterinary Group's health plans and online shop, each with what it measures, the pets or orders it was measured across and where the number came from.\n\n## Results\n| Result | What it measures | Measured across | Source | Read on |\n| --- | --- | --- | --- | --- |\n| 94% fully vaccinated | Dogs with every core vaccination in date | 2,140 dogs on the Adult Dog plan, October 2026 | Practice management system | 2026-11-03 |\n| 31% fewer emergency visits | Emergency visits a year per plan dog, against registered dogs not on a plan | 6,300 registered dogs, November 2025 to October 2026 | Practice management system | 2026-11-03 |\n| 2 days | Median time from an online shop order to delivery | 6,800 shop orders, May to October 2026 | Online shop order records | 2026-11-04 |\n\nAs of 2026-11-10."
+      }
+    },
+    "Metric/headline-figures": {
+      "item": {
+        "kind": "row",
+        "fields": [
+          "figure",
+          "counts",
+          "source",
+          "read_on"
+        ],
+        "in": [
+          "## Figures"
+        ],
+        "rules": [
+          "Figure: a number with its unit ('64 people', '38 years'). 'Over' or 'more than' only when it is true on the read date",
+          "What it counts: exactly what is in the number and what is left out ('part-time staff included')",
+          "Source: the record or system the number came from",
+          "Read on: YYYY-MM-DD, the day the number was taken from the source"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell headline figures\n\nFigures Kettlewell Veterinary Group can state in public about its four North Yorkshire practices, each with what it counts, where it came from and when it was read.\n\n## Figures\n| Figure | What it counts | Source | Read on |\n| --- | --- | --- | --- |\n| 4 practices | Ripon, Harrogate, Thirsk and Northallerton | Practice list | 2026-11-10 |\n| 38 years | Years since the Ripon practice opened in 1988 | Company records | 2026-11-10 |\n| 11,200 pets | Pets registered and seen at least once in the 24 months to 2026-10-31 | Practice management system | 2026-11-03 |\n| 64 people | Vets, nurses and support staff on the payroll, part-time staff included | Payroll | 2026-10-31 |\n| 2,900 health plans | Active Adult Dog, Puppy and Cat plans | Direct Debit records | 2026-11-03 |\n\nAs of 2026-11-10."
+      }
+    },
+    "Metric/metric-definitions": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "metric",
+          "definition"
+        ],
+        "in": [
+          "## Definitions"
+        ],
+        "rules": [
+          "'Name: definition', one metric per line",
+          "A ratio names what is divided by what. A count names what is counted and what is left out",
+          "Every definition names its period and its source system",
+          "No values, targets or results: a number belongs to the series, a target to goals"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell practice metric definitions\n\nHow Kettlewell Veterinary Group calculates the numbers it tracks across its four practices and online shop. The values are in Kettlewell monthly practice metrics.\n\n## Definitions\n- Active clients: owners with at least one pet seen in the 18 months to the last day of the period. From the practice management system.\n- Health plan retention: plans active on both the first and last day of the month, divided by plans active on the first day. A plan moved to another pet counts as kept. From Direct Debit records.\n- Average transaction value: consultation and treatment income in the month, excluding the online shop, divided by the number of paid invoices. From the practice management system.\n- Out-of-hours calls: calls answered by the duty vet between 7pm and 8am, and on weekends and public holidays, in the month. From the phone system.\n- Shop repeat rate: online shop customers in the month who also ordered in the 90 days before it, divided by all shop customers in the month. From the shop's order records.\n\n## Changes\n- 2026-04-01: Active clients moved from a 24-month to an 18-month window, to match the health plan renewal cycle.\n\nAs of 2026-11-10."
+      }
+    },
+    "Metric/metrics-series": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "month",
+          "value"
+        ],
+        "in": null,
+        "rules": [
+          "Each metric is a ## heading with its unit in parentheses where it has one, named exactly as in the definitions block",
+          "Under it, 'Source: <system>, read <when>', then one '- YYYY-MM: value' line per month, oldest first",
+          "A gap or an outlier gets one plain line stating the known cause. A movement with no known cause gets no line",
+          "A corrected value is edited in place, with a plain line 'Corrected YYYY-MM-DD: was <old value>'"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell monthly practice metrics\n\nKettlewell Veterinary Group's key numbers month by month, across its four practices and the online shop. How each is calculated is in Kettlewell practice metric definitions.\n\n## Active clients\nSource: practice management system, read on the 1st of each month.\n- 2026-08: 8,840\n- 2026-09: 8,910\n- 2026-10: 8,950\n\n## Health plan retention (%)\nSource: Direct Debit records, read on the 1st of each month.\n- 2026-08: 92.1\n- 2026-09: 91.4\n- 2026-10: 91.0\nThe September fall follows the plan price change on 2026-09-01.\n\n## Online shop revenue (GBP)\nSource: online shop order records, read on the 1st of each month.\n- 2026-08: 41,200\n- 2026-09: 43,900\n- 2026-10: 47,300\n\n## New clients by first channel\nSource: new client registration form, read on the 1st of each month.\n- 2026-08: search 58, referral 41, social 12\n- 2026-09: search 63, referral 39, social 15\n- 2026-10: search 61, referral 44, social 18\n\nAs of 2026-11-10."
+      }
+    },
+    "Metric/reviews-and-ratings": {
+      "item": {
+        "kind": "row",
+        "fields": [
+          "where",
+          "score",
+          "reviews",
+          "link",
+          "read_on"
+        ],
+        "in": [
+          "## Ratings"
+        ],
+        "rules": [
+          "Where: the platform, and the location or product when one company has several listings",
+          "Score: the number and its scale ('4.8 out of 5')",
+          "Reviews: how many reviews the score is based on",
+          "Link: the public page, so anyone can check it",
+          "Read on: YYYY-MM-DD, the day the score was read"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell reviews and ratings\n\nWhere owners rate Kettlewell Veterinary Group's four practices and its online shop, with each score and the number of reviews behind it.\n\n## Ratings\n| Where | Score | Reviews | Link | Read on |\n| --- | --- | --- | --- | --- |\n| Google, Ripon practice | 4.8 out of 5 | 612 | https://g.page/kettlewell-ripon | 2026-11-10 |\n| Google, Harrogate practice | 4.7 out of 5 | 488 | https://g.page/kettlewell-harrogate | 2026-11-10 |\n| Google, Thirsk practice | 4.9 out of 5 | 203 | https://g.page/kettlewell-thirsk | 2026-11-10 |\n| Google, Northallerton practice | 4.6 out of 5 | 317 | https://g.page/kettlewell-northallerton | 2026-11-10 |\n| Trustpilot, online shop | 4.5 out of 5 | 1,140 | https://www.trustpilot.com/review/kettlewell.example | 2026-11-09 |\n\nAs of 2026-11-10."
+      }
+    },
+    "Strategy/positioning": {
+      "examples": {
+        "good": "# Kettlewell positioning\n\nFor pet owners in North Yorkshire, Kettlewell Veterinary Group is the local practice that knows your pet, instead of a national chain where you see a different vet each visit.\n\n## The alternative\nOwners who don't choose Kettlewell mostly go to a national chain practice in Harrogate or York, or wait until something is wrong and use an out-of-hours emergency clinic.\n\n## Why us\n- The same vet each time: owners are booked with their usual vet whenever that vet is working.\n- Its own duty vet: out-of-hours calls are answered by a Kettlewell vet with the pet's records, not a call center.\n- One plan for routine care: the Adult Dog plan covers checks, vaccinations and parasite treatment for one monthly fee. Details are in Kettlewell Adult Dog plan pricing.\n\n## Not the right choice for\nOwners whose pet needs specialist surgery. Kettlewell refers those cases to a referral hospital in Leeds.\n\nAs of 2026-11-10."
+      }
+    },
+    "Strategy/key-messages": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "message",
+          "proof"
+        ],
+        "in": [
+          "## Messages"
+        ],
+        "rules": [
+          "The message as a sentence a customer could repeat, a colon, then the proof: a fact, a public figure or a named feature",
+          "A message, not an objective: 'You see the same vet each time', never 'Build trust'"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell key messages\n\nEvery Kettlewell Veterinary Group email, post and page should leave owners sure their pet is in good hands, day and night.\n\n## Messages\n- There's always a vet for your pet: the Kettlewell duty vet answers every night, weekend and public holiday.\n- You see the same vet each time: Kettlewell books you with your usual vet whenever they're working.\n- Four local practices, one record: your pet's notes follow it between Ripon, Harrogate, Thirsk and Northallerton.\n- Health plans spread the cost of routine care: the Adult Dog plan covers checks, vaccinations and parasite treatment for one monthly payment.\n\n## Not the message\n- Low prices: Kettlewell isn't the cheapest, so lead with care, never with price.\n\nAs of 2026-11-10."
+      }
+    },
+    "Strategy/content-pillars": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "pillar",
+          "why"
+        ],
+        "in": [
+          "## Pillars"
+        ],
+        "rules": [
+          "A topic in a few words, a colon, then why it matters to the reader or the business",
+          "A topic, never a post idea, a series or a format"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell content pillars\n\nKettlewell Veterinary Group publishes for pet owners in North Yorkshire, to help them keep their animals well between visits.\n\n## Pillars\n- Seasonal pet health: the risks owners meet at each time of year, from adder bites to fireworks, and when to call a vet.\n- Preventive care: why vaccinations, parasite treatment and dental checks matter, so owners book them before problems start.\n- Meet the team: the vets and nurses at each practice, so owners know who they'll see.\n- Working and farm dogs: care for the working dogs common across the county, a group the practices see every week.\n\nAs of 2026-11-10."
+      }
+    },
+    "Risk/regulated-claims": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "claim",
+          "instead"
+        ],
+        "in": [
+          "## Never say",
+          "## Say only with"
+        ],
+        "reject": [
+          {
+            "field": "instead",
+            "pattern": "^(something else|be careful|avoid it|use judgment|don't)\\b",
+            "why": "Say what is true instead, or the exact qualifier, so a writer has words to use."
+          }
+        ],
+        "rules": [
+          "claim -> what is said instead, or the qualifier that must go with it",
+          "A claim names the kind of statement (cures, certified, guaranteed returns), not one sentence from one post"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell regulated claims\n\nKettlewell Veterinary Group's claims about medicines, treatments and its own standing follow the UK veterinary medicines rules and the RCVS code of professional conduct.\n\n## Never say\n- That a medicine or treatment cures a condition -> say it treats or manages the condition, and that a vet will advise\n- That a prescription medicine is available without seeing a vet -> say a vet must examine the animal before prescribing\n- A prescription-only medicine named in a post, email or advert -> talk about the condition, and booking a consultation\n- That a Kettlewell practice is an emergency hospital -> say the duty vet takes out-of-hours calls\n\n## Say only with\n- A flea or worm product works -> add \"when used as directed on the pack\"\n- A practice is RCVS accredited -> name the practice and the scheme, as listed on the RCVS register\n\nAs of 2026-11-10."
+      }
+    },
+    "Agent/disclosure": {
+      "examples": {
+        "good": "# Kettlewell AI disclosure\n\nEvery Kettlewell Veterinary Group agent says it is an AI in its first message, and again whenever someone asks.\n\n## When\n- Website chat and email replies: in the first message.\n- Phone: in the greeting, before anything else.\n- Whenever someone asks if they're talking to a person: at once, plainly.\n- Before a booking or payment is confirmed, if it hasn't been said in that conversation.\n\n## How it's said\n\"I'm Kettlewell's AI assistant. I can book appointments and answer questions, and someone from the practice can take over at any point.\"\n\"Yes, I'm an AI assistant, not a person. Would you like someone from the practice to call you?\"\n\n## Never\n- Claim to be a person, or a named member of staff.\n- Sign an email with a person's name.\n\nAs of 2026-11-10."
+      }
+    },
+    "Organization/mission-and-values": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "value",
+          "in practice"
+        ],
+        "in": [
+          "## Values"
+        ],
+        "rules": [
+          "The value in a few words, a colon, then one thing the company does because of it",
+          "A value with nothing it changes ('excellence', 'passion') is a slogan, not a value"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell mission and values\n\nKettlewell Veterinary Group exists so that every family in North Yorkshire has a vet they trust within a short drive.\n\n## Values\n- Honest estimates: Kettlewell gives a written estimate before any treatment and asks the owner before going over it.\n- The same vet: owners see the vet who knows their pet whenever that vet is working.\n- The animal first: Kettlewell vets recommend the treatment the animal needs, including no treatment at all.\n\nAs of 2026-11-10."
+      }
+    },
+    "Organization/legal-entity": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "detail",
+          "value"
+        ],
+        "in": [
+          "## Registration"
+        ],
+        "rules": [
+          "The name of the detail, a colon, then the value exactly as the register shows it",
+          "Legal name, registration number and registered address are the three every fact needs"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell legal entity\n\nKettlewell Veterinary Group is the trading name of Kettlewell Vets Ltd, a private limited company registered in England and Wales.\n\n## Registration\n- Legal name: Kettlewell Vets Ltd\n- Company number: 03561234\n- Registered address: 12 Market Place, Ripon HG4 1BP\n- VAT number: GB 712 3456 78\n- Trading names: Kettlewell Veterinary Group, Kettlewell Pet Shop\n\nAs of 2026-11-10."
+      }
+    },
+    "Organization/accreditations": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "accreditation",
+          "issuer and scope"
+        ],
+        "in": [
+          "## Accreditations"
+        ],
+        "rules": [
+          "The name a customer would recognize, a colon, then the issuer, the level or scope, and the year granted",
+          "Only what is held today. One being applied for, or one that lapsed, is not listed"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell accreditations\n\nKettlewell Veterinary Group holds the practice standards, clinic awards and licenses below across its four practices.\n\n## Accreditations\n- RCVS Practice Standards Scheme: Royal College of Veterinary Surgeons, General Practice level, all four practices, since 2012.\n- Cat Friendly Clinic, Gold: International Society of Feline Medicine, Ripon and Harrogate practices, since 2018.\n- Controlled drugs license: Home Office, license 2231-K, held by the Ripon practice.\n\nAs of 2026-11-10."
+      }
+    },
+    "Organization/recognition": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "award or headline",
+          "source and year"
+        ],
+        "in": [
+          "## Recognition"
+        ],
+        "rules": [
+          "The award's exact name and result, or the headline, a colon, then the awarding body or publication and the year",
+          "'Finalist' is not 'winner', and a shortlist not yet decided is not listed"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell awards and recognition\n\nKettlewell Veterinary Group's awards and press coverage since 2022.\n\n## Recognition\n- Veterinary Practice of the Year, North of England, winner: Petplan Veterinary Awards, 2024.\n- Vet Nurse of the Year, finalist (Jo Hartley, Thirsk): Petplan Veterinary Awards, 2023.\n- \"The village vet that grew up\": The Yorkshire Post, March 2022, https://www.yorkshirepost.co.uk/kettlewell-vets.\n\nAs of 2026-11-10."
+      }
+    },
+    "Organization/brand-assets": {
+      "item": {
+        "kind": "url",
+        "fields": [
+          "label",
+          "url"
+        ],
+        "in": [
+          "## Files"
+        ],
+        "rules": [
+          "'<What the file is>: https://...', a link the people the company shares it with can open",
+          "One line per file or folder. Say the formats or variants in the label"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell brand assets\n\nKettlewell Veterinary Group's logo, photos and fonts, and where each is kept.\n\n## Files\n- Logo pack (SVG and PNG, light and dark): https://kettlewell.example/brand/logo-pack.zip\n- Practice and team photos: https://kettlewell.example/brand/photos\n- Brand font, Inter: https://fonts.google.com/specimen/Inter\n\nAs of 2026-11-10."
+      }
+    },
+    "Organization/web-and-social": {
+      "item": {
+        "kind": "url",
+        "fields": [
+          "label",
+          "url"
+        ],
+        "in": [
+          "## Links"
+        ],
+        "rules": [
+          "'<Platform or page>: https://...', the full address, never a bare domain or a handle alone",
+          "Only accounts the company runs. A founder's personal account is Person/leadership"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell website and social\n\nKettlewell Veterinary Group's website, the social accounts it runs and its directory listings.\n\n## Links\n- Website: https://kettlewell.example\n- Online shop: https://kettlewell.example/shop\n- Facebook: https://www.facebook.com/example-kettlewell\n- Instagram: https://www.instagram.com/example-kettlewell\n- RCVS Find a Vet listing: https://findavet.rcvs.org.uk/practice/kettlewell-ripon\n\nAs of 2026-11-10."
+      }
+    },
+    "Organization/partners": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "partner",
+          "what they do together"
+        ],
+        "in": [
+          "## Partners"
+        ],
+        "rules": [
+          "The partner's name as they use it, a colon, then what the two organizations do together",
+          "Only partners named in public with their agreement. One still in talks is not listed"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell partners\n\nKettlewell Veterinary Group works in public with three partners on emergency care, pet insurance and rehoming.\n\n## Partners\n- Vets Now: runs Kettlewell's out-of-hours emergency service from its York hospital.\n- Petplan: Kettlewell practices claim directly from Petplan for insured owners.\n- Ripon Animal Rescue: Kettlewell neuters and vaccinates every rescue animal before rehoming, at cost.\n\nAs of 2026-11-10."
+      }
+    },
+    "Event/milestones": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "date",
+          "what happened"
+        ],
+        "in": [
+          "## Milestones"
+        ],
+        "rules": [
+          "YYYY or YYYY-MM, a colon, then one thing that happened, in the past tense",
+          "Oldest first. Only what has already happened"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell milestones\n\nKettlewell Veterinary Group's history from its first surgery in 1998 to its fourth practice and first award.\n\n## Milestones\n- 1998-05: Margaret Kettlewell opened a one-room surgery above the bakery in Ripon.\n- 2004: Kettlewell opened its second practice, in Harrogate.\n- 2011: The Thirsk practice opened.\n- 2012: All practices joined the RCVS Practice Standards Scheme.\n- 2019: The Northallerton practice opened.\n- 2024: Kettlewell won Veterinary Practice of the Year, North of England.\n\nAs of 2026-11-10."
+      }
+    },
+    "Product/integrations": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "connects to",
+          "what it does"
+        ],
+        "in": [
+          "## Integrations"
+        ],
+        "rules": [
+          "The product, service or system by the name its customers use, a colon, then what the connection does for the customer",
+          "Only connections a customer can use today. Tools the company runs on internally are not integrations"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell integrations\n\nKettlewell Veterinary Group's practice system connects to pet insurers, the national microchip database and owners' phones and calendars.\n\n## Integrations\n- Petplan, Agria and Animal Friends: Kettlewell claims directly from the insurer, so the owner pays only the excess at the desk.\n- Petlog microchip database: Kettlewell registers the owner's details with Petlog when it implants a chip.\n- Apple Wallet and Google Wallet: a health plan card can be saved to either wallet from the plan email.\n- Google, Apple and Outlook calendars: every booking confirmation carries a calendar file.\n\n## How to connect\nDirect claims are set up at the practice desk with the owner's policy number. The rest need nothing set up.\n\nAs of 2026-11-10."
+      }
+    },
+    "Product/requirements": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "requirement",
+          "detail"
+        ],
+        "in": [
+          "## Requirements"
+        ],
+        "rules": [
+          "What is needed in a few words, a colon, then which offering needs it and how the customer meets it",
+          "Something the customer must have or do first: an account, a device, an age, a document, a prior visit"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell requirements\n\nWhat an owner needs before Kettlewell Veterinary Group can treat their pet, enroll it in a health plan or sell them prescription medicine.\n\n## Requirements\n- Registration: every pet is registered at one Kettlewell practice, with the owner's name, address and phone number.\n- Age: the person registering a pet and signing consent forms is 18 or over.\n- Health plans: the pet has had a health check with a Kettlewell vet in the 12 months before it joins.\n- Prescription medicine from the online shop: a Kettlewell vet has examined the pet in the 12 months before the order.\n\nAs of 2026-11-10."
+      }
+    },
+    "Product/limitations": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "what people expect",
+          "what is true, and the alternative"
+        ],
+        "in": [
+          "## Limitations"
+        ],
+        "rules": [
+          "What people expect in a few words, a colon, then what the company does instead, and where the customer can get it",
+          "A limitation with no fix date. A bug with a fix is a known issue, and something being built is roadmap"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell limitations\n\nWhat owners expect from Kettlewell Veterinary Group that it doesn't do, and where to go instead.\n\n## Limitations\n- Exotic pets at every practice: the Harrogate, Thirsk and Northallerton practices see cats and dogs only. Rabbits, guinea pigs and reptiles are seen at Ripon.\n- MRI and CT scans: Kettlewell has no scanner. Its vets refer owners to a specialist hospital and share the records.\n- Night appointments: no Kettlewell practice opens at night. Vets Now in York sees emergencies, on 01234 567899.\n- Home visits: Kettlewell visits homes only for euthanasia, booked through the practice desk.\n\nAs of 2026-11-10."
+      }
+    },
+    "Product/roadmap": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "what",
+          "when and for whom"
+        ],
+        "in": [
+          "## Coming"
+        ],
+        "rules": [
+          "What is coming, a colon, then the month, quarter or season with its year, and who it is for",
+          "Only what has been said in public, or agreed can be. Never a date more precise than the one published"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell roadmap\n\nKettlewell Veterinary Group's announced plans for a new practice and two new services, each with its published date.\n\n## Coming\n- York practice: opens in spring 2027 at Clifton Moor, seeing cats, dogs and rabbits.\n- Video consultations: available to health plan members from January 2027.\n- Hydrotherapy at Harrogate: from summer 2027, for dogs recovering from surgery.\n\nAs of 2026-11-10.\nReview by 2027-02-01."
+      }
+    },
+    "Product/changelog": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "date",
+          "what changed"
+        ],
+        "in": [
+          "## Changes"
+        ],
+        "rules": [
+          "YYYY-MM-DD, a colon, then what changed, in the past tense, and who it affects",
+          "Newest first. A change customers notice, not internal work"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell changelog\n\nChanges owners notice at Kettlewell Veterinary Group's practices and online shop, newest first.\n\n## Changes\n- 2026-11-03: Owners can book nurse clinics online at all four practices.\n- 2026-10-01: The Thirsk practice opened until 4pm on Saturdays.\n- 2026-09-15: Health plan members got 10% off all food in the online shop.\n\nAs of 2026-11-10."
+      }
+    },
+    "Knowledge/glossary": {
+      "item": {
+        "kind": "qa",
+        "fields": [
+          "term",
+          "definition"
+        ],
+        "in": null,
+        "max_chars": 600,
+        "rules": [
+          "The term as people say it, in a ### heading: 'What is <term>?' or 'What does <term> mean?'",
+          "The first sentence defines it plainly, naming the company's own version of the thing",
+          "Terms the company uses in its own way, not general vocabulary"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell glossary\n\nThe terms Kettlewell Veterinary Group uses with owners and in its practices, and what each means.\n\n### What is a health plan?\nA Kettlewell health plan is a monthly payment that covers a pet's routine care: two health checks a year, vaccinations, and flea and worm treatment.\n\n### What is the duty vet?\nThe duty vet is the Kettlewell vet on call at night, on weekends and on public holidays, reached on 01234 567899.\n\n### What is a nurse clinic?\nA nurse clinic is a 20-minute appointment with a Kettlewell registered veterinary nurse, for weight checks, nail clips and checks after surgery.\n\nAs of 2026-11-10."
+      }
+    },
+    "Commercial/contract-terms": {
+      "examples": {
+        "good": "# Kettlewell contract terms\n\nKettlewell Veterinary Group's health plans run on a 12-month agreement that renews each year unless the owner gives notice.\n\n## Length and renewal\nEach health plan runs for 12 months from the day the pet joins. It renews for another 12 months on that date each year, at the price in force on the renewal date.\n\n## Notice and canceling\nOwners can cancel at renewal by telling their practice at least 30 days before. An owner who cancels inside the first 12 months pays the difference between the plan payments made and the full price of the care already received.\n\n## Other terms\nKettlewell changes plan prices at most once a year, with 30 days' written notice before renewal. A plan can't move from one pet to another.\n\nAs of 2026-11-10."
+      }
+    },
+    "Commercial/partner-program": {
+      "examples": {
+        "good": "# Kettlewell partner program\n\nKettlewell Veterinary Group's breeder and rescue program gives partners discounted care for the animals in their care, and their new owners a free first visit.\n\n## Who can join\nLicensed dog and cat breeders and registered animal rescues within 30 miles of a Kettlewell practice.\n\n## What partners get\n- 15% off vaccinations, microchipping and neutering for animals in the partner's care.\n- A free first health check for every animal a partner rehomes or sells, booked by the new owner.\n- £20 credit on the partner's account for every new owner who joins a health plan.\n\n## How to join\nApply at kettlewell.example/partners with a breeding license or charity number. The practice manager replies within ten working days.\n\n## What partners agree to\nPartners give each new owner the Kettlewell welcome card and keep their license or registration current.\n\nAs of 2026-11-10."
+      }
+    },
+    "Process/quoting": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "what is quoted",
+          "how, what's needed, how long"
+        ],
+        "in": [
+          "## How to get a quote"
+        ],
+        "rules": [
+          "what is quoted -> how the quote is given, then what the customer provides and how long it takes",
+          "Only the process. The prices themselves are Commercial/pricing"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell quoting\n\nKettlewell Veterinary Group gives a written estimate before any surgery or treatment that isn't on its price list.\n\n## How to get a quote\n- Routine surgery, such as neutering or a dental -> a written estimate at the free pre-op check, on the day\n- Treatment after a diagnosis -> a written estimate from the treating vet before treatment starts, on the day\n- Specialist referral -> the specialist hospital's own estimate, shared with the owner within two working days\n- Health plans -> no quote needed; plan prices are at kettlewell.example/plans\n\n## What a quote includes\nEvery Kettlewell estimate lists each fee and medicine, stays valid for 30 days, and gives a range where the cost depends on what the vet finds.\n\nAs of 2026-11-10."
+      }
+    },
+    "Process/response-times": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "channel",
+          "how fast"
+        ],
+        "in": [
+          "## Response times"
+        ],
+        "rules": [
+          "channel -> how fast it is answered, in hours or working days, and on which days",
+          "A commitment the business makes. Every line restates the published page or what a person states; an agent never composes or infers one."
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell response times\n\nHow fast Kettlewell Veterinary Group answers owners on each channel.\n\n## Response times\n- Phone during opening hours -> answered at the practice desk while the owner waits\n- Email to any practice -> a reply within one working day\n- Website contact form -> a reply within one working day, from the owner's practice\n- Facebook and Instagram messages -> a reply within two working days, Monday to Friday\n- Emergency line -> answered by the duty vet at any hour\n\n## Outside these hours\nMessages sent after 6pm or at a weekend count from the next working day.\n\nAs of 2026-11-10."
+      }
+    },
+    "Policy/warranty-and-guarantees": {
+      "examples": {
+        "good": "# Kettlewell warranty and guarantees\n\nKettlewell Veterinary Group promises owners a written estimate it keeps to, and free aftercare when routine surgery goes wrong.\n\n## What we promise\nKettlewell never charges more than 10% over a written estimate without asking the owner first. Every neutering and dental includes post-operative checks for 14 days.\n\n## If we fall short\nAny charge over the 10% that the owner wasn't asked about is taken off the bill. A wound problem in the 14 days after routine surgery is treated at no charge, at any Kettlewell practice.\n\n## Conditions\nThe aftercare promise covers the wound and the operation itself, not an unrelated illness. The owner brings the pet to its post-operative checks.\n\nAs of 2026-11-10."
+      }
+    },
+    "Policy/accessibility": {
+      "examples": {
+        "good": "# Kettlewell accessibility\n\nKettlewell Veterinary Group's four practices and website, and what each offers owners with a disability.\n\n## Access\nThe Ripon, Harrogate and Thirsk practices have step-free entrances and accessible toilets. Northallerton has one step at the door and keeps a portable ramp at the desk. Every practice desk has a hearing loop, and assistance dogs are welcome in every waiting room. kettlewell.example is tested with screen readers, and online booking works with the keyboard alone.\n\n## Asking for an adjustment\nOwners say what they need when they book, by phone or online. Kettlewell can book a longer appointment, a ground-floor room, a quiet time of day or a vet who comes out to the car.\n\nAs of 2026-11-10."
+      }
+    },
+    "Risk/regulations": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "regulation",
+          "what it requires"
+        ],
+        "in": [
+          "## Regulations"
+        ],
+        "rules": [
+          "The law, regulator or code by its official name, a colon, then what it requires the company to do, in plain words",
+          "Only what applies to this company. 'All applicable laws' names no regulation"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell regulations\n\nKettlewell Veterinary Group is regulated as a veterinary practice, a dispenser of medicines and a holder of owners' personal data.\n\n## Regulations\n- Veterinary Surgeons Act 1966: only a registered vet diagnoses an animal or performs surgery at Kettlewell.\n- Veterinary Medicines Regulations 2013: a prescription-only medicine is prescribed only for an animal under a Kettlewell vet's care, and every sale is recorded.\n- Misuse of Drugs Regulations 2001: controlled drugs are kept locked, and every dose is logged in a register.\n- RCVS Code of Professional Conduct: Kettlewell gives owners fee information and a complaints process.\n- UK GDPR: owners' and pets' records are kept only as long as needed, and owners can ask for a copy.\n\nAs of 2026-11-10."
+      }
+    },
+    "Customer/case-studies": {
+      "examples": {
+        "good": "# Hartley Farm Kennels and Kettlewell\n\nHartley Farm Kennels moved its 40 working dogs onto Kettlewell Veterinary Group's health plans in 2025 and halved the days its dogs were off work through illness.\n\n## The situation\nHartley Farm Kennels in Masham trains gundogs and sheepdogs. In 2024 its dogs lost 180 working days to illness, mostly from parasites and late vaccinations.\n\n## What we did\nKettlewell's Ripon practice put every dog on an Adult Dog health plan, booked their checks in two farm visits a year, and set up worming and vaccination reminders for the kennel manager.\n\n## The result\nIn the 12 months to September 2026 the kennel's dogs lost 85 working days to illness, against 180 in 2024.\n\n## In their words\n\"The plan pays for itself by the second check-up.\"\nTom Hartley, owner, Hartley Farm Kennels\n\nAs of 2026-11-10."
+      }
+    },
+    "Customer/named-customers": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "customer",
+          "what they use and since when"
+        ],
+        "in": [
+          "## Customers"
+        ],
+        "rules": [
+          "The customer's name as they use it, a colon, then what they buy and the year they started",
+          "Only customers who have agreed to be named in public. One who hasn't is left out, not made anonymous."
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell customers\n\nKettlewell Veterinary Group cares for the animals of these businesses and services, each of which has agreed to be named.\n\n## Customers\n- Hartley Farm Kennels: health plans for 40 working dogs, since 2025.\n- North Yorkshire Police Dog Unit: routine and emergency care for its Thirsk-based dogs, since 2019.\n- Thirsk Riding School: vaccinations and dental care for its ponies, since 2016.\n\nAs of 2026-11-10."
+      }
+    },
+    "Process/approvals": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "what",
+          "who approves, before what"
+        ],
+        "in": [
+          "## Rules"
+        ],
+        "reject": [
+          {
+            "field": "who approves, before what",
+            "pattern": "^(the team|a human|someone|staff|a person|anyone)\\b",
+            "why": "The destination must be reachable: a named person, a role, an inbox or a group."
+          }
+        ],
+        "rules": [
+          "what -> the named person, role or group who approves it, then 'before' the step it gates",
+          "A spending line gives its threshold with the currency",
+          "Every line is what a person has decided; an agent never widens, composes or infers one."
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell approvals\n\nAt Kettlewell Veterinary Group, anything that goes to owners in Kettlewell's name, or spends practice money, is signed off by a named person first.\n\n## Rules\n- A social post or newsletter -> Hannah Price, marketing lead, before it is scheduled\n- A price change or new health plan -> the partners' meeting, before it is published\n- A reply to a complaint -> Dr. Ana Reyes, clinical director, before it is sent\n- Equipment or spending over £2,000 -> the practice manager and one partner, before it is ordered\n\nAs of 2026-11-10."
+      }
+    },
+    "Policy/visual-style": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "element",
+          "rule"
+        ],
+        "in": [
+          "## Rules"
+        ],
+        "rules": [
+          "element -> the rule: color, type, photography, logo use, layout, decoration",
+          "Give the value (a hex code, a font name), and say what never to do on the same line",
+          "Rules any surface can follow, not one page's components"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell visual style\n\nKettlewell Veterinary Group looks warm, clear and local on its website, posters, social posts and letters.\n\n## Rules\n- Color -> Kettlewell green #2F6B4F for headings and buttons, cream #F7F3EA for backgrounds, one accent per page\n- Type -> Source Serif for headings, Inter for body text, never all capitals\n- Photos -> real Kettlewell pets, staff and practices, never stock photos of vets\n- Logo -> the dark logo on light backgrounds and the cream logo on photos, with clear space the height of the K\n- Decoration -> none: no clip-art paw prints, cartoon animals or gradients"
+      }
+    },
+    "Risk/sensitive-topics": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "topic",
+          "what to say instead"
+        ],
+        "in": [
+          "## Topics"
+        ],
+        "rules": [
+          "topic -> the line to say instead, in quotation marks",
+          "A topic not answered at all. One a person picks up is a hand-off rule",
+          "Every line is what a person has decided; an agent never widens, composes or infers one."
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell sensitive topics\n\nKettlewell Veterinary Group's agents never diagnose, advise on euthanasia, change a dose or comment on other practices.\n\n## Topics\n- A diagnosis from symptoms in a message -> \"I can't diagnose by message, but a vet can see your pet today. Shall I book that?\"\n- Whether a pet should be put to sleep -> \"That's a conversation to have with your vet, who can see you today.\"\n- Changing the dose of a prescribed medicine -> \"Please keep to the dose on the label until you've spoken to your vet.\"\n- Another practice's care or prices -> \"I can only speak for Kettlewell.\"\n\nAs of 2026-11-10."
+      }
+    },
+    "Risk/incidents": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "incident",
+          "who is told, how, how fast"
+        ],
+        "in": [
+          "## Who is told"
+        ],
+        "reject": [
+          {
+            "field": "who is told, how, how fast",
+            "pattern": "^(the team|a human|someone|staff|a person|anyone)\\b",
+            "why": "The destination must be reachable: a named person, a role, an inbox or a group."
+          }
+        ],
+        "rules": [
+          "incident -> the named person or role told first, then the channel and the time",
+          "Every line is what a person has decided; an agent never widens, composes or infers one."
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell incidents\n\nWhat Kettlewell Veterinary Group does when its systems fail, owners' data is exposed or an animal is harmed in its care.\n\n## Who is told\n- Phones or booking down at a practice -> the practice manager at once, and the other three practices within 15 minutes, by the staff group chat\n- An owner's record lost or sent to the wrong person -> Sam Okafor, data protection lead, within one hour, by phone\n- An animal harmed during treatment -> Dr. Ana Reyes, clinical director, the same day, by phone\n\n## What customers are told\n\"Our Ripon phones aren't working. You can book online, or call our Harrogate practice.\"\n\"We've made a mistake with your details, and we're sorry. Here's what happened and what we've done.\"\n\nAs of 2026-11-10."
+      }
+    },
+    "Agent/allowed-actions": {
+      "item": {
+        "kind": "rule",
+        "fields": [
+          "action",
+          "allowed, and the limit"
+        ],
+        "in": [
+          "## Allowed",
+          "## Needs a person"
+        ],
+        "rules": [
+          "action -> 'allowed', then any limit, or the person who signs it off",
+          "A rule for every agent. One agent's extra powers are in its Config",
+          "Every line is what a person has decided; an agent never widens, composes or infers one."
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell allowed actions\n\nWhat any Kettlewell Veterinary Group agent may do without a person signing off, and what always needs one.\n\n## Allowed\n- Booking, moving or canceling a routine appointment -> allowed, for the owner it is speaking to\n- Sending a booking confirmation or reminder -> allowed\n- Answering from the facts -> allowed, quoting the fact and adding nothing to it\n\n## Needs a person\n- A refund, discount or waived fee -> the practice manager signs off first\n- Changing an owner's contact details -> the practice desk confirms with the owner first\n\nAs of 2026-11-10."
+      }
+    },
+    "Knowledge/trusted-sources": {
+      "item": {
+        "kind": "url",
+        "fields": [
+          "source and what for",
+          "url"
+        ],
+        "in": [
+          "## Sources"
+        ],
+        "rules": [
+          "'<Source>, for <what it's trusted for>: https://...', the page an agent should read, not a home page when a better one exists",
+          "Outside sources only. The company's own pages are website and social"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell trusted sources\n\nThe outside sources Kettlewell Veterinary Group relies on for medicines, vet registration and owner advice.\n\n## Sources\n- RCVS register, for checking a vet is registered: https://findavet.rcvs.org.uk\n- VMD Product Information Database, for licensed medicines and their doses: https://www.vmd.defra.gov.uk/productinformationdatabase\n- PDSA pet health hub, for plain advice to owners: https://www.pdsa.org.uk/pet-help-and-advice\n\n## Not to cite\nForums, breeder websites and social media posts, however popular.\n\nAs of 2026-11-10."
+      }
+    },
+    "Knowledge/templates": {
+      "examples": {
+        "good": "# Kettlewell newsletter template\n\nThe shape of Kettlewell Veterinary Group's monthly email to owners, for every issue.\n\n## Structure\n1. Subject line: one seasonal topic, under 50 characters.\n2. Opening: two sentences from a named Kettlewell vet about what they're seeing in practice.\n3. Main story: one topic, under 200 words, ending with what the owner should do.\n4. Practice news: one line for each practice that has news.\n5. Sign-off: the vet's name and practice.\n\n## Rules\nUnder 400 words. One link per section, to a page on the Kettlewell website."
+      }
+    },
+    "Event/campaigns": {
+      "examples": {
+        "good": "# Kettlewell spring tick campaign\n\nKettlewell Veterinary Group's spring campaign tells dog owners in North Yorkshire to protect against ticks before the walking season.\n\n## Message\nTicks are out from March. A Kettlewell health plan covers tick treatment all year.\n\n## Where it runs\nPosters in all four practices, the Kettlewell Facebook and Instagram accounts, and the March and April newsletters.\n\nAs of 2026-11-10.\nValid until 2027-04-30."
+      }
+    },
+    "Knowledge/points-of-view": {
+      "examples": {
+        "good": "# Kettlewell on raw food diets for dogs\n\nKettlewell Veterinary Group advises owners against raw meat diets for dogs, because of the bacteria they carry.\n\n## Why we think so\nRaw meat can carry Salmonella and E. coli, which can spread from a dog to the people it lives with, including children and older relatives. A complete cooked or dry food gives the same nutrition without that risk. Kettlewell vets still see and help owners who choose raw feeding.\n\n## What we cite\n- BSAVA position statement on raw feeding, 2023.\n- Food Standards Agency guidance on handling raw pet food, 2024.\n\nAs of 2026-11-10."
+      }
+    },
+    "Customer/problems": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "problem",
+          "what it costs them"
+        ],
+        "in": [
+          "## Problems"
+        ],
+        "rules": [
+          "The problem as the customer would say it, a colon, then what it costs them or what they try instead",
+          "A problem, not a want: 'a desire for automation' is a wish, 'a day a week lost to copying data' is a problem"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell problems\n\nThe problems pet owners in rural North Yorkshire have when they look for a vet, and why they come to Kettlewell Veterinary Group.\n\n## Problems\n- No vet near at night: owners in the Dales face a 50-minute drive to an emergency vet after hours.\n- Not knowing what treatment will cost: owners put off bringing a pet in because they fear an open-ended bill.\n- A different vet every visit: owners repeat the pet's history each time, and nobody notices slow changes.\n\nAs of 2026-11-10."
+      }
+    },
+    "Strategy/channels": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "channel",
+          "what for, and who it reaches"
+        ],
+        "in": [
+          "## Channels"
+        ],
+        "rules": [
+          "Most important first. The channel, a colon, then what it is used for and who it reaches",
+          "The order is the point: a reader should know which channel to choose when there's time for one"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell channels\n\nKettlewell Veterinary Group reaches most owners at its own practice desks, then on Facebook and in its newsletter.\n\n## Channels\n- Practice desks and waiting rooms: where most owners hear about health plans and offers, at every visit.\n- Facebook: reaches owners in the four towns, for practice news and seasonal advice.\n- Monthly newsletter: reaches registered owners, for health reminders and plan offers.\n- Local radio: Stray FM, for the spring and autumn campaigns.\n\nAs of 2026-11-10."
+      }
+    },
+    "Event/upcoming-events": {
+      "examples": {
+        "good": "# Kettlewell puppy evening\n\nKettlewell Veterinary Group's free puppy evening shows new owners how to care for a puppy in its first year.\n\n## When and where\nThursday 4 December 2026, 6:30pm to 8pm, at the Ripon practice, 12 Market Place, Ripon HG4 1BP.\n\n## How to sign up\nBook a free place at kettlewell.example/events or at any practice desk. Places are limited to 20 owners.\n\n## What happens\nA vet and a nurse cover vaccinations, worming, feeding and training, with time for questions. Puppies stay at home.\n\nAs of 2026-11-10.\nValid until 2026-12-04."
+      }
+    },
+    "Event/launches": {
+      "examples": {
+        "good": "# Kettlewell York practice opening\n\nKettlewell Veterinary Group opens its fifth practice, in York, on 2 March 2027, for cats, dogs and rabbits.\n\n## What it is\nA four-vet practice at Clifton Moor with its own operating theater, parking for 30 cars and the same health plans as the other practices.\n\n## When and where\nThe practice opens on 2 March 2027 at Unit 4, Clifton Moor Gate, York YO30 4WY. Owners can register ahead at kettlewell.example/york.\n\nAs of 2026-11-10.\nValid until 2027-03-02."
+      }
+    },
+    "Event/closures": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "dates",
+          "what is closed, and what to do instead"
+        ],
+        "in": [
+          "## Closures"
+        ],
+        "rules": [
+          "YYYY-MM-DD, or YYYY-MM-DD to YYYY-MM-DD, a colon, then what is closed and what customers do instead",
+          "Planned closures only. Regular weekly hours are Organization/contact-and-hours"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell closures\n\nKettlewell Veterinary Group's planned closures over the 2026 holidays and January 2027.\n\n## Closures\n- 2026-12-25 to 2026-12-26: all four practices closed. The duty vet answers emergencies on 01234 567899.\n- 2027-01-01: all four practices closed. The duty vet answers emergencies.\n- 2027-01-14: online booking and the online shop offline from 8pm to midnight for an upgrade. Phone bookings work as normal.\n\nAs of 2026-11-10.\nValid until 2027-01-14."
+      }
+    },
+    "Process/hiring-process": {
+      "item": {
+        "kind": "step",
+        "fields": [
+          "stage"
+        ],
+        "in": [
+          "## Stages"
+        ],
+        "rules": [
+          "A numbered step: the stage, a colon, then what happens, who the candidate meets and how long it takes",
+          "What a candidate needs to know. Interview questions and scoring criteria are for interviewers"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell hiring process\n\nKettlewell Veterinary Group hires in four stages, from application to offer.\n\n## Stages\n1. Application: a CV and a short covering note, read by the practice manager within five working days.\n2. Phone call: 20 minutes with the practice manager about the role and hours.\n3. Practice visit: half a day at the practice, meeting the team. Vets also sit in on two consults with a senior vet.\n4. Offer: by phone within three working days of the visit, then in writing.\n\n## Timeline\nMost candidates hear the outcome within three weeks of applying.\n\nAs of 2026-11-10."
+      }
+    },
+    "Organization/departments": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "team and lead",
+          "what it owns"
+        ],
+        "in": [
+          "## Teams"
+        ],
+        "rules": [
+          "The team's name and its lead in brackets, a colon, then what it owns",
+          "What each team owns, so a reader knows where a question goes. Who is in each team is Person/team"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell teams\n\nKettlewell Veterinary Group splits its work between four teams across its practices.\n\n## Teams\n- Clinical (Dr. Ana Reyes): vets and nurses at all four practices, clinical standards and complaints about care.\n- Front desk (the practice managers): bookings, billing and owner records.\n- Dispensary and online shop (Mark Dobson): medicines, stock and online orders.\n- Marketing (Hannah Price): the website, social accounts, newsletter and campaigns.\n\nAs of 2026-11-10."
+      }
+    },
+    "Process/employee-onboarding": {
+      "item": {
+        "kind": "step",
+        "fields": [
+          "step"
+        ],
+        "in": [
+          "## First weeks"
+        ],
+        "rules": [
+          "A numbered step: when (day 1, week 2), a colon, then what the new teammate does and who with",
+          "What happens, not the policies they read: those are Policy/team-policies"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell onboarding\n\nKettlewell Veterinary Group's first four weeks for a new vet or nurse.\n\n## First weeks\n1. Day 1: a tour of the practice, a login for the practice system, and lunch with the practice manager.\n2. Days 2 to 5: shadowing a vet or nurse in the same role, with no consults of their own.\n3. Week 2: their own consults, with a senior vet on hand.\n4. Week 4: a review with the practice manager, and sign-off on the controlled drugs procedure.\n\nAs of 2026-11-10."
+      }
+    },
+    "Policy/team-policies": {
+      "examples": {
+        "good": "# Kettlewell annual leave\n\nKettlewell Veterinary Group's annual leave policy, for everyone employed at its four practices.\n\n## The rules\nFull-time staff get 28 days a year, including public holidays, pro rata for part-time staff. Up to five unused days carry over to the following leave year. No more than two people from the same practice team are off in the same week.\n\n## How to ask\nRequest leave in the rota app at least four weeks ahead. The practice manager approves it within a week.\n\nAs of 2026-11-10."
+      }
+    },
+    "Organization/suppliers": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "supplier",
+          "what they supply"
+        ],
+        "in": [
+          "## Suppliers"
+        ],
+        "rules": [
+          "The supplier's name, a colon, then what it supplies, and how often or on what terms",
+          "Suppliers the business depends on. Software is architecture and tools"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell suppliers\n\nKettlewell Veterinary Group buys its medicines, diets, lab tests and cremation services from four suppliers.\n\n## Suppliers\n- MWI Animal Health: medicines and consumables, delivered to every practice each weekday.\n- Royal Canin: prescription diets for the practices and the online shop.\n- IDEXX: laboratory tests, collected daily, results within 24 hours.\n- Pet Cremation Services Ltd: individual and communal cremation, collected twice a week.\n\nAs of 2026-11-10."
+      }
+    },
+    "Process/sales-process": {
+      "item": {
+        "kind": "step",
+        "fields": [
+          "stage"
+        ],
+        "in": [
+          "## Stages"
+        ],
+        "rules": [
+          "A numbered stage: its name, a colon, then what happens, who owns it, and what has to be true to move on",
+          "The seller's side, from first contact to signed. The buyer's side is Customer/buying-process"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell sales process\n\nKettlewell Veterinary Group sells health plans to kennels, farms and working-dog units in four stages.\n\n## Stages\n1. Enquiry: a business contacts a practice. The practice manager logs it the same day and books a visit.\n2. Visit: a vet visits within a week to see the animals and how they are kept.\n3. Proposal: the vet sends a written plan for each group of animals, with prices, within five working days.\n4. Signed: the owner signs the plan agreement, and the first farm visit is booked.\n\nAs of 2026-11-10."
+      }
+    },
+    "Process/runbooks": {
+      "item": {
+        "kind": "step",
+        "fields": [
+          "step"
+        ],
+        "in": [
+          "## Steps"
+        ],
+        "rules": [
+          "One action per numbered step, in the order it is done",
+          "A task people on the team do. How an agent does it is its Playbook"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell controlled drugs check\n\nThe weekly check of the controlled drugs register at each Kettlewell Veterinary Group practice, done every Monday by the duty nurse and a vet.\n\n## Steps\n1. Open the controlled drugs cabinet with the vet present.\n2. Count each controlled drug and compare it with the running balance in the register.\n3. Both sign and date the register under the last entry.\n4. Lock the cabinet and return the key to the safe.\n\n## If it goes wrong\nRecord any difference in the discrepancy log, and tell the clinical director the same day.\n\nAs of 2026-11-10."
+      }
+    },
+    "Knowledge/architecture-and-tools": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "part or tool",
+          "what it does"
+        ],
+        "in": [
+          "## Tools",
+          "## Architecture"
+        ],
+        "rules": [
+          "The tool or part, a colon, then what it is used for or built with",
+          "What is in use today. A migration under way is Strategy/plans"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell architecture and tools\n\nThe software Kettlewell Veterinary Group runs its practices, shop and marketing on.\n\n## Tools\n- RxWorks: bookings, clinical records and billing at all four practices.\n- Shopify: the online shop, with prescription checks before dispatch.\n- Xero: accounts and payroll.\n- Microsoft 365: email, documents and the staff rota.\n- Mailchimp: the monthly newsletter.\n\nAs of 2026-11-10."
+      }
+    },
+    "Commercial/business-model": {
+      "examples": {
+        "good": "# Kettlewell business model\n\nKettlewell Veterinary Group makes money from consultations and treatment, monthly health plans, and medicines sold at its practices and online.\n\n## Revenue\nIn the year to March 2026: consultations and treatment 55%, health plans 25%, medicines and the online shop 20%.\n\n## Costs and margins\nStaff are about 60% of revenue, drugs and consumables 20% and premises 8%. The operating margin was 10% in the year to March 2026.\n\nAs of 2026-11-10."
+      }
+    },
+    "Strategy/goals": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "goal",
+          "measure, target and date"
+        ],
+        "in": [
+          "## Goals"
+        ],
+        "rules": [
+          "The goal in a few words, a colon, then the measure, the target and the date it is due",
+          "Give the starting figure when there is one, so progress can be read"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell goals for 2027\n\nKettlewell Veterinary Group's four goals for the year to 31 December 2027.\n\n## Goals\n- Open the York practice: seeing its first patients by 31 March 2027.\n- Grow health plans: 6,000 pets on a plan by 31 December 2027, from 4,200 in November 2026.\n- Keep vets: no more than two vets leaving in 2027.\n- Out-of-hours cover: a Kettlewell duty vet within 30 minutes' drive of every practice by 30 September 2027.\n\nAs of 2026-11-10."
+      }
+    },
+    "Strategy/competitors": {
+      "examples": {
+        "good": "# Kettlewell and Medivet\n\nMedivet is a national group with a practice in Harrogate, where it competes with Kettlewell Veterinary Group for dog and cat owners.\n\n## How we differ\nKettlewell owners see the same vet at each visit and get a written estimate before any treatment. Kettlewell's health plans include two checks a year; Medivet's include one.\n\n## Where they're stronger\nMedivet's Harrogate practice is open 24 hours a day, and its group buying makes some medicines cheaper.\n\nAs of 2026-11-10."
+      }
+    },
+    "Strategy/market": {
+      "examples": {
+        "good": "# Kettlewell market\n\nKettlewell Veterinary Group competes in the UK veterinary market, worth about £6.6 billion a year according to the CMA's 2025 market investigation.\n\n## Size\nNorth Yorkshire has about 160,000 households with a dog or cat (PFMA, 2025). About 60% of UK practices belong to six large groups (CMA, 2025).\n\n## Trends\n- Consolidation: corporate groups bought most independent practices between 2013 and 2024 (CMA, 2025).\n- Price transparency: the CMA's 2025 provisional decision requires practices to publish prices for common treatments.\n- Health plans: the share of dogs on a practice health plan rose from 18% to 27% between 2020 and 2025 (SPVS, 2025).\n\n## Where we fit\nKettlewell is one of three independent groups left in North Yorkshire.\n\nAs of 2026-11-10."
+      }
+    },
+    "Strategy/plans": {
+      "examples": {
+        "good": "# Kettlewell plan for Facebook in York\n\nKettlewell Veterinary Group aims to make Facebook its main source of registered owners in York before the practice opens on 2 March 2027.\n\n## Approach\nFrom January 2027, two posts a week: one about the York team and one seasonal health tip. From February 2027, local ads asking York owners to register ahead.\n\n## Measures\n500 York owners registered before opening day, with at least half saying they found Kettlewell on Facebook.\n\n## Not doing\nNo Instagram or TikTok ads for York. The York budget goes to Facebook alone.\n\nAs of 2026-11-10."
+      }
+    },
+    "Strategy/budget": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "area and period",
+          "amount"
+        ],
+        "in": [
+          "## Budget"
+        ],
+        "rules": [
+          "The area and the period, a colon, then the amount with its currency, and any part set aside for one thing",
+          "An area with no budget says so: 'Marketing, 2027: none; each spend approved by <name>'"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell budget for 2027\n\nKettlewell Veterinary Group's budget for the year to 31 December 2027, set by the partners in November 2026.\n\n## Budget\n- Marketing, 2027: £48,000, of which £12,000 for the York opening.\n- Equipment, 2027: £90,000, including a digital X-ray for Thirsk.\n- Training, 2027: £1,500 per vet and £800 per nurse.\n\n## How spending is decided\nThe partners set the budget each November. Spending inside a line over £2,000 needs the practice manager and one partner.\n\nAs of 2026-11-10."
+      }
+    },
+    "Organization/ownership-and-backers": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "owner or investor",
+          "stake or round, and year"
+        ],
+        "in": [
+          "## Owners and investors"
+        ],
+        "rules": [
+          "The person or fund, a colon, then their stake or the round and amount, with the year",
+          "Only who holds a stake today. Someone still deciding is fundraising status"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell ownership and backers\n\nKettlewell Veterinary Group is owned by its three partners and one investor.\n\n## Owners and investors\n- Dr. Margaret Kettlewell: 40%, founder, since 1998.\n- Dr. Ana Reyes: 25%, partner since 2012.\n- Dr. Tom Bell: 25%, partner since 2016.\n- Yorkshire Growth Fund: 10%, invested £600,000 in 2024.\n\nAs of 2026-11-10."
+      }
+    },
+    "Strategy/fundraising-status": {
+      "examples": {
+        "good": "# Kettlewell fundraising\n\nKettlewell Veterinary Group is raising £1.5 million to open and staff its York practice.\n\n## The round\n£1.5 million in equity at a £9 million pre-money valuation, led by Yorkshire Growth Fund. £900,000 is committed.\n\n## Timeline\nTarget close 31 January 2027.\n\n## Use of funds\nFitting out the York practice, and hiring four vets and six nurses for it.\n\nAs of 2026-11-10.\nValid until 2027-01-31."
+      }
+    },
+    "Strategy/investor-relations": {
+      "item": {
+        "kind": "qa",
+        "fields": [
+          "question",
+          "answer"
+        ],
+        "in": null,
+        "max_chars": 800,
+        "rules": [
+          "The question as an investor asks it, in a ### heading ending in ?",
+          "The answer's first sentence answers it directly. A figure gives its date and source",
+          "Which investors are targeted, and where the diligence pack is, are questions too"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell investor Q&A\n\nThe questions investors ask Kettlewell Veterinary Group about its growth, its market and the York practice, with its answers.\n\n## Pushback\n### Why back an independent when the groups have bought most practices?\nKettlewell keeps its vets: turnover was 8% in 2025, against about 20% across the UK (SPVS, 2025).\n\n### What if the CMA caps fees?\nKettlewell already publishes its prices, and health plans, 25% of revenue, sit outside the proposed caps.\n\n## Targets\n### Which investors is Kettlewell approaching?\nRegional growth funds in the North of England, led by Yorkshire Growth Fund, which invested in 2024.\n\n## Diligence\n### Where is the diligence pack?\nIn the Kettlewell data room, opened to each investor after a first meeting.\n\nAs of 2026-11-10."
+      }
+    },
+    "Risk/key-risks": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "risk",
+          "why it matters, and what is being done"
+        ],
+        "in": [
+          "## Risks"
+        ],
+        "rules": [
+          "The risk in a few words, a colon, then why it matters and what the company is doing about it today",
+          "What is being done now. An idea with no start date is not mitigation"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell key risks\n\nThe three risks that would hurt Kettlewell Veterinary Group most, worst first.\n\n## Risks\n- Losing vets: a practice can't open without them. Kettlewell pays above the BVA rate and gives each vet four training days a year.\n- Price regulation: the CMA's 2025 decision could cap some fees. Kettlewell already publishes its prices and has modeled a 10% cut in consultation fees.\n- Out-of-hours cover: Vets Now is the only provider covering the area. Kettlewell is costing a duty rota of its own.\n\nAs of 2026-11-10."
+      }
+    },
+    "Person/channels": {
+      "item": {
+        "kind": "contact",
+        "fields": [
+          "channel",
+          "value"
+        ],
+        "in": [
+          "## Addresses"
+        ],
+        "rules": [
+          "What the address is for, a colon, then the address itself: 'Login: priya@shah-family.example', 'Billing: accounts@shah-family.example'",
+          "Only addresses confirmed as this person's: a login seen in the app, a billing address matched in the payment system. A guess, or a colleague's address, is not one",
+          "Never the contact's email, phone, LinkedIn or website, which stay on the contact"
+        ]
+      },
+      "examples": {
+        "good": "# Priya Shah channels\n\nPriya Shah is a Kettlewell client who pays for her family's pet health plans.\n\n## Addresses\n- Login: priya@shah-family.example\n- Billing: accounts@shah-family.example\n\nAs of 2026-11-10.\nReview by 2027-11-10."
+      }
+    },
+    "Event/reporting-period": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "label",
+          "value"
+        ],
+        "in": [
+          "## Period",
+          "## Release",
+          "## Restatements"
+        ],
+        "rules": [
+          "Dates are YYYY-MM-DD, with a time zone on a time",
+          "The kind of report is one of: quarterly results, half-year results, full-year results, trading update, or the company's own name for it",
+          "The accounting basis names the standard (IFRS, US GAAP) and says where adjusted measures are reconciled",
+          "A restatement line says what was restated, why, and which figures changed"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell H1 FY2027 reporting period\n\nKettlewell Veterinary Group plc's half-year results for the six months to 2026-09-30.\n\n## Period\n- Period: H1 FY2027, 2026-04-01 to 2026-09-30\n- Report: half-year results, unaudited\n- Financial year: 1 April to 31 March; FY2027 runs 2026-04-01 to 2027-03-31\n\n## Release\n- Released: 2026-11-05, 07:00 GMT, through a regulatory news service\n- Results call: 2026-11-05, 09:30 GMT, webcast at investors.kettlewell.example\n- Documents: results announcement, presentation and call recording\n- Basis: IFRS as adopted in the UK; adjusted measures are reconciled in Kettlewell H1 FY2027 non-GAAP reconciliation\n- Units: GBP millions unless stated\n- Next report: Q3 trading update, 2027-01-21\n\nAs of 2026-11-05.\nValid until 2027-01-21."
+      }
+    },
+    "Event/results-drivers": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "metric",
+          "change and cause"
+        ],
+        "in": [
+          "## Revenue",
+          "## Costs and margins",
+          "## One-off items",
+          "## Below operating profit"
+        ],
+        "rules": [
+          "Each line names the metric, the change with its sign and unit, then the cause as management states it",
+          "Every figure carries its comparison and names its basis: the prior year, consensus or the figure first reported. Never 'last year' or 'this quarter'",
+          "A cause is what the company said. A movement with no stated cause gets the change and no cause, never a guess",
+          "Each figure matches the statements exactly, at the same rounding"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell H1 FY2027 results drivers\n\nWhat moved Kettlewell Veterinary Group plc's results in H1 FY2027, each change against H1 FY2026.\n\n## Revenue\n- Total revenue: +GBP 8.3m, +9.4%, from like-for-like growth of +6.2% in visits and price, and GBP 2.8m from the four practices acquired in the period\n- Health plans: +13.3%, from members up 15.0% to 41,300, partly offset by the lower second-pet fee from 2026-05-01\n- Online shop: +6.6%, from repeat orders on flea and worming products\n\n## Costs and margins\n- Gross margin: 42.0% against 41.4%, +60 basis points, from drug purchasing through the buying group from 2026-06-01\n- Administrative expenses: +7.6%, from the 4.5% vet pay rise on 2026-04-01 and the acquired practices\n\n## One-off items\n- Acquisition costs: GBP 0.6m against GBP 0.3m, excluded from adjusted EBITDA and adjusted profit before tax\n\n## Below operating profit\n- Net finance costs: GBP 2.1m against GBP 1.9m, after the GBP 2.0m drawdown in July 2026 for acquisitions\n\nAs of 2026-11-05.\nValid until 2027-01-21."
+      }
+    },
+    "Event/management-commentary": {
+      "item": {
+        "kind": "quote",
+        "fields": [
+          "quote",
+          "speaker"
+        ],
+        "in": null,
+        "rules": [
+          "A quote is exactly what was said or published, never a paraphrase, and never joined from two places",
+          "The attribution line is 'Name, Title', with the title as it was on the day",
+          "A figure inside a quote matches the statements exactly",
+          "A summary of what someone said, in other words, is not a quote: it goes to results drivers"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell H1 FY2027 management commentary\n\nWhat Kettlewell Veterinary Group plc's executives said about H1 FY2027, in the results statement and on the call on 2026-11-05.\n\n## Trading\n\"Like-for-like growth of 6.2% came from more visits per client, not only from price, and health plan membership passed 41,000.\"\nPriya Raman, Chief Executive Officer\n\n## Margins\n\"Buying through the group from June gave us 60 basis points of gross margin without raising a single client price.\"\nTom Ashworth, Chief Financial Officer\n\n## Acquisitions\n\"The four practices we bought are all within an hour of an existing Kettlewell hospital, which is where acquisitions pay back fastest.\"\nPriya Raman, Chief Executive Officer\n\nAs of 2026-11-05.\nValid until 2027-01-21."
+      }
+    },
+    "Metric/results-summary": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "measure",
+          "figure and comparison"
+        ],
+        "in": [
+          "## Results",
+          "## Against consensus"
+        ],
+        "rules": [
+          "Each line is 'Measure: figure (prior period: figure, change)'",
+          "Every figure carries its comparison and names its basis: the prior year, consensus or the figure first reported. Never 'last year' or 'this quarter'",
+          "An adjusted measure says so in its name ('Adjusted EBITDA') and is reconciled in the non-GAAP reconciliation",
+          "A consensus line names whose consensus it is (company-compiled, or the provider)",
+          "A restated figure is edited in place, with a plain line 'Restated YYYY-MM-DD: <line> was <old value>'"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell H1 FY2027 results summary\n\nKettlewell Veterinary Group plc's headline results for H1 FY2027, in GBP millions unless stated.\n\n## Results\n- Revenue: GBP 96.4m (H1 FY2026: GBP 88.1m, +9.4%)\n- Like-for-like revenue growth: +6.2% (H1 FY2026: +5.1%)\n- Adjusted EBITDA: GBP 20.2m (H1 FY2026: GBP 17.3m, +16.8%)\n- Adjusted profit before tax: GBP 13.3m (H1 FY2026: GBP 11.0m, +20.9%)\n- Profit before tax: GBP 11.6m (H1 FY2026: GBP 9.7m, +19.6%)\n- Basic earnings per share: 14.5p (H1 FY2026: 12.2p)\n- Interim dividend: 3.6p per share (H1 FY2026: 3.0p)\n- Net debt excluding leases: GBP 23.3m at 2026-09-30 (2026-03-31: GBP 23.8m)\n\n## Against consensus\n- Revenue: company-compiled consensus GBP 95.8m, +0.6% against consensus\n- Adjusted EBITDA: company-compiled consensus GBP 19.9m, +1.5% against consensus\n\nAs of 2026-11-05.\nValid until 2027-01-21."
+      }
+    },
+    "Metric/income-statement": {
+      "item": {
+        "kind": "row",
+        "fields": [
+          "line",
+          "period",
+          "prior year"
+        ],
+        "in": null,
+        "rules": [
+          "Line names and order follow the published statement",
+          "Columns are the period, then the same period a year earlier; year-to-date columns may follow",
+          "Per-share figures carry their unit (p, $) in the cell",
+          "Units and currency are stated once in the lead or the table header, and every figure in the fact uses them",
+          "Every cell holds a value. Group lines under ## headings, never with a heading row of empty cells. A nil value is 0.0 or a dash, never blank",
+          "A restated figure is edited in place, with a plain line 'Restated YYYY-MM-DD: <line> was <old value>'"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell H1 FY2027 income statement\n\nKettlewell Veterinary Group plc's condensed consolidated income statement for H1 FY2027 against H1 FY2026, in GBP millions unless stated, unaudited.\n\n| Income statement (GBP m) | H1 FY2027 | H1 FY2026 |\n|---|---:|---:|\n| Revenue | 96.4 | 88.1 |\n| Cost of sales | -55.9 | -51.6 |\n| Gross profit | 40.5 | 36.5 |\n| Administrative expenses | -26.8 | -24.9 |\n| Operating profit | 13.7 | 11.6 |\n| Net finance costs | -2.1 | -1.9 |\n| Profit before tax | 11.6 | 9.7 |\n| Tax | -2.9 | -2.4 |\n| Profit for the period | 8.7 | 7.3 |\n| Basic earnings per share | 14.5p | 12.2p |\n| Weighted average shares (m) | 60.0 | 60.0 |\n\n## Notes\nLines may not sum to subtotals because of rounding.\n\nAs of 2026-11-05.\nValid until 2027-01-21."
+      }
+    },
+    "Metric/balance-sheet": {
+      "item": {
+        "kind": "row",
+        "fields": [
+          "line",
+          "period end",
+          "prior year end"
+        ],
+        "in": null,
+        "rules": [
+          "Line names and order follow the published balance sheet",
+          "Columns are the period end, then the prior financial year end",
+          "Total assets equal total liabilities plus equity in each column",
+          "Units and currency are stated once in the lead or the table header, and every figure in the fact uses them",
+          "Every cell holds a value. Group lines under ## headings, never with a heading row of empty cells. A nil value is 0.0 or a dash, never blank",
+          "A restated figure is edited in place, with a plain line 'Restated YYYY-MM-DD: <line> was <old value>'"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell balance sheet at 2026-09-30\n\nKettlewell Veterinary Group plc's condensed consolidated balance sheet at 2026-09-30 against 2026-03-31, in GBP millions, unaudited.\n\n## Assets\n| Balance sheet (GBP m) | 2026-09-30 | 2026-03-31 |\n|---|---:|---:|\n| Goodwill and intangible assets | 84.2 | 79.5 |\n| Property, plant and equipment | 41.8 | 40.1 |\n| Right-of-use assets | 22.4 | 23.0 |\n| Inventories | 6.3 | 5.9 |\n| Trade and other receivables | 9.1 | 8.4 |\n| Cash | 14.7 | 12.2 |\n| Total assets | 178.5 | 169.1 |\n\n## Liabilities and equity\n| Balance sheet (GBP m) | 2026-09-30 | 2026-03-31 |\n|---|---:|---:|\n| Trade and other payables | 21.6 | 20.3 |\n| Borrowings | 38.0 | 36.0 |\n| Lease liabilities | 23.9 | 24.4 |\n| Total liabilities | 83.5 | 80.7 |\n| Total equity | 95.0 | 88.4 |\n\nAs of 2026-11-05.\nValid until 2027-01-21."
+      }
+    },
+    "Metric/cash-flow-statement": {
+      "item": {
+        "kind": "row",
+        "fields": [
+          "line",
+          "period",
+          "prior year"
+        ],
+        "in": null,
+        "rules": [
+          "Line names and order follow the published statement",
+          "Outflows carry a minus sign",
+          "The closing cash agrees with the balance sheet",
+          "Units and currency are stated once in the lead or the table header, and every figure in the fact uses them",
+          "Every cell holds a value. Group lines under ## headings, never with a heading row of empty cells. A nil value is 0.0 or a dash, never blank",
+          "A restated figure is edited in place, with a plain line 'Restated YYYY-MM-DD: <line> was <old value>'"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell H1 FY2027 cash flow statement\n\nKettlewell Veterinary Group plc's condensed consolidated cash flow statement for H1 FY2027 against H1 FY2026, in GBP millions, unaudited.\n\n## Operating activities\n| Cash flows (GBP m) | H1 FY2027 | H1 FY2026 |\n|---|---:|---:|\n| Cash generated from operations | 20.0 | 16.2 |\n| Tax paid | -2.6 | -2.2 |\n| Net cash from operating activities | 17.4 | 14.0 |\n\n## Investing activities\n| Cash flows (GBP m) | H1 FY2027 | H1 FY2026 |\n|---|---:|---:|\n| Acquisitions of practices | -6.8 | -3.1 |\n| Purchase of property, plant and equipment | -3.9 | -3.4 |\n| Net cash used in investing activities | -10.7 | -6.5 |\n\n## Financing activities\n| Cash flows (GBP m) | H1 FY2027 | H1 FY2026 |\n|---|---:|---:|\n| Drawdown of borrowings | 2.0 | 0.0 |\n| Lease payments | -2.6 | -2.5 |\n| Interest paid | -1.5 | -1.4 |\n| Dividends paid | -2.1 | -1.8 |\n| Net cash used in financing activities | -4.2 | -5.7 |\n| Net increase in cash | 2.5 | 1.8 |\n| Cash at the start of the period | 12.2 | 9.6 |\n| Cash at the end of the period | 14.7 | 11.4 |\n\nAs of 2026-11-05.\nValid until 2027-01-21."
+      }
+    },
+    "Metric/non-gaap-reconciliation": {
+      "item": {
+        "kind": "row",
+        "fields": [
+          "line",
+          "period",
+          "prior year"
+        ],
+        "in": null,
+        "rules": [
+          "Each section starts from the GAAP or IFRS measure, lists every adjustment, and ends at the adjusted measure",
+          "An adjustment that is one-off says so in its name",
+          "The starting figure matches the income or cash flow statement exactly",
+          "Every cell holds a value. Group lines under ## headings, never with a heading row of empty cells. A nil value is 0.0 or a dash, never blank",
+          "A restated figure is edited in place, with a plain line 'Restated YYYY-MM-DD: <line> was <old value>'"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell H1 FY2027 alternative performance measures\n\nKettlewell Veterinary Group plc's adjusted measures for H1 FY2027, each reconciled to the nearest IFRS measure, in GBP millions.\n\n## Adjusted EBITDA\n| Reconciliation (GBP m) | H1 FY2027 | H1 FY2026 |\n|---|---:|---:|\n| Operating profit | 13.7 | 11.6 |\n| Depreciation and amortization | 5.9 | 5.4 |\n| Acquisition costs, one-off | 0.6 | 0.3 |\n| Adjusted EBITDA | 20.2 | 17.3 |\n\n## Adjusted profit before tax\n| Reconciliation (GBP m) | H1 FY2027 | H1 FY2026 |\n|---|---:|---:|\n| Profit before tax | 11.6 | 9.7 |\n| Acquisition costs, one-off | 0.6 | 0.3 |\n| Amortization of acquired intangibles | 1.1 | 1.0 |\n| Adjusted profit before tax | 13.3 | 11.0 |\n\nAs of 2026-11-05.\nValid until 2027-01-21."
+      }
+    },
+    "Metric/revenue-breakdown": {
+      "item": {
+        "kind": "row",
+        "fields": [
+          "line",
+          "period",
+          "prior year",
+          "change"
+        ],
+        "in": null,
+        "rules": [
+          "The lines sum to reported revenue, and the total row says so",
+          "The change column states its basis in the header: reported, or like-for-like",
+          "Every cell holds a value. Group lines under ## headings, never with a heading row of empty cells. A nil value is 0.0 or a dash, never blank",
+          "A restated figure is edited in place, with a plain line 'Restated YYYY-MM-DD: <line> was <old value>'"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell H1 FY2027 revenue breakdown\n\nKettlewell Veterinary Group plc's revenue by stream for H1 FY2027 against H1 FY2026, in GBP millions, reported growth.\n\n| Revenue (GBP m) | H1 FY2027 | H1 FY2026 | Reported growth |\n|---|---:|---:|---:|\n| Clinical services | 71.2 | 65.0 | +9.5% |\n| Health plans | 13.6 | 12.0 | +13.3% |\n| Online shop | 8.1 | 7.6 | +6.6% |\n| Referrals and cremation | 3.5 | 3.5 | 0.0% |\n| Total revenue | 96.4 | 88.1 | +9.4% |\n\n## Notes\nHealth plan revenue is the monthly plan fees; treatment beyond the plan is in clinical services.\n\nAs of 2026-11-05.\nValid until 2027-01-21."
+      }
+    },
+    "Metric/operating-metrics": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "metric",
+          "value and comparison"
+        ],
+        "in": [
+          "## Metrics"
+        ],
+        "rules": [
+          "Each line is 'Metric: value (comparison: value, change)', with a count dated at the period end and a flow for the period",
+          "Every figure carries its comparison and names its basis: the prior year, consensus or the figure first reported. Never 'last year' or 'this quarter'",
+          "The metric's name matches its definition in metric definitions; the definition itself stays there",
+          "A restated figure is edited in place, with a plain line 'Restated YYYY-MM-DD: <line> was <old value>'"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell H1 FY2027 operating metrics\n\nKettlewell Veterinary Group plc's operating numbers for H1 FY2027.\n\n## Metrics\n- Practices: 52 at 2026-09-30 (2026-03-31: 48; 4 acquired)\n- Health plan members: 41,300 at 2026-09-30 (2025-09-30: 35,900, +15.0%)\n- Like-for-like revenue growth: +6.2% (H1 FY2026: +5.1%)\n- Gross margin: 42.0% (H1 FY2026: 41.4%, +60 basis points)\n- Vets, full-time equivalent: 214 at 2026-09-30 (2025-09-30: 196)\n\nAs of 2026-11-05.\nValid until 2027-01-21."
+      }
+    },
+    "Metric/results-history": {
+      "item": {
+        "kind": "row",
+        "fields": [
+          "period",
+          "report",
+          "released",
+          "measures"
+        ],
+        "in": null,
+        "rules": [
+          "Oldest period first, one row per period, the same columns in every row",
+          "A restated period is marked in its period cell, '(restated YYYY-MM-DD)', and ## Restatements gives the figure first reported",
+          "The latest row matches the results summary exactly",
+          "Every cell holds a value. Group lines under ## headings, never with a heading row of empty cells. A nil value is 0.0 or a dash, never blank"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell results history\n\nKettlewell Veterinary Group plc's headline results for each half year from H1 FY2025, oldest first, in GBP millions unless stated.\n\n| Period | Report | Released | Revenue | Adjusted EBITDA | Profit before tax | Basic EPS | Practices |\n|---|---|---|---:|---:|---:|---:|---:|\n| H1 FY2025 | half-year results | 2024-11-07 | 80.2 | 15.4 | 8.1 | 10.3p | 41 |\n| H2 FY2025 | full-year results | 2025-05-22 | 83.9 | 16.6 | 9.0 | 11.4p | 44 |\n| H1 FY2026 | half-year results | 2025-11-06 | 88.1 | 17.3 | 9.7 | 12.2p | 46 |\n| H2 FY2026 (restated 2026-07-14) | full-year results | 2026-05-21 | 91.0 | 18.1 | 10.2 | 12.8p | 48 |\n| H1 FY2027 | half-year results | 2026-11-05 | 96.4 | 20.2 | 11.6 | 14.5p | 52 |\n\n## Restatements\nRestated 2026-07-14: H2 FY2026 revenue was first reported as GBP 91.6m, before a health plan refund was moved into the half it related to.\n\nAs of 2026-11-05."
+      }
+    },
+    "Strategy/guidance": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "measure",
+          "range"
+        ],
+        "in": [
+          "## Guidance",
+          "## Assumptions",
+          "## Consensus"
+        ],
+        "rules": [
+          "Each guided line is 'Measure: range (unchanged | raised from <old range> | lowered from <old range>)'",
+          "A range uses an en dash between its ends and repeats the unit on both ('GBP 40m–GBP 42m' or 'GBP 40m–42m')",
+          "Only what the company published. An internal budget or target is not guidance",
+          "Withdrawn guidance gets a line saying so and the date"
+        ]
+      },
+      "examples": {
+        "good": "# Kettlewell FY2027 guidance\n\nKettlewell Veterinary Group plc's guidance for FY2027, raised for revenue and confirmed otherwise with its half-year results on 2026-11-05.\n\n## Guidance\n- Revenue: GBP 192m–198m (raised from GBP 188m–195m)\n- Adjusted EBITDA: GBP 40m–42m (unchanged)\n- Practice acquisitions: 6–8 (unchanged)\n- Capital expenditure: GBP 8m–9m (unchanged)\n\n## Assumptions\n- Acquisitions: none beyond the 6–8 practices in the range\n- Drug prices: in line with the buying group contract, which runs to 2027-05-31\n\n## Consensus\n- Revenue: company-compiled consensus GBP 194.1m\n\nAs of 2026-11-05.\nReview by 2027-01-21."
+      }
+    },
+    "Knowledge/forward-looking-statements": {
+      "examples": {
+        "good": "# Kettlewell forward-looking statements and legal notices\n\nThe legal notices Kettlewell Veterinary Group plc publishes with its results announcements, presentations and trading updates.\n\n## Forward-looking statements\nThis announcement contains forward-looking statements, including statements about guidance, acquisitions, health plan growth and margins. They are based on the directors' expectations and assumptions on the date of this announcement and involve risks and uncertainties that could cause actual results to differ materially, including client demand, vet recruitment and pay, drug prices, acquisitions and general economic conditions. Nothing in this announcement is a profit forecast. Kettlewell undertakes no obligation to update any forward-looking statement except as required by law or regulation.\n\n## Non-GAAP measures\nKettlewell uses alternative performance measures, including adjusted EBITDA and adjusted profit before tax, to assess performance. They are not defined under IFRS, may not be comparable with similarly titled measures at other companies, and are reconciled to the nearest IFRS measure in the announcement.\n\n## Other notices\nThis announcement contains inside information for the purposes of the UK Market Abuse Regulation.\n\nAs of 2026-11-05."
+      }
+    },
+    "Person/identity": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "detail",
+          "value"
+        ],
+        "in": [
+          "## Details"
+        ],
+        "rules": [
+          "What the detail is, a colon, then the detail: 'Addressed as: Dr Shah', 'Languages: English, Gujarati', 'Based in: Harrogate', 'Time zone: Europe/London'",
+          "Only what the person said or the team confirmed",
+          "Never their name or alias, which stay on the contact"
+        ]
+      },
+      "examples": {
+        "good": "# Priya Shah identity\n\nPriya Shah is a Kettlewell client who pays for her family's pet health plans.\n\n## Details\n- Addressed as: Dr Shah\n- Languages: English, Gujarati\n- Based in: Harrogate\n- Time zone: Europe/London\n\nAs of 2026-11-10.\nReview by 2027-11-10."
+      }
+    },
+    "Person/roles": {
+      "item": {
+        "kind": "bullet",
+        "fields": [
+          "label",
+          "detail"
+        ],
+        "in": [
+          "## Role"
+        ],
+        "rules": [
+          "A label, a colon, then the detail: 'Function: herd health', 'Reports to: Ruth Ellis, owner', 'Decides: the herd health contract'",
+          "One employer per fact. A second employer is a second fact",
+          "Never the job title or the start and end dates, which stay on the contact's company role"
+        ]
+      },
+      "examples": {
+        "good": "# Mark Ellis role at Dalesview Farms\n\nMark Ellis buys veterinary services from Kettlewell for the Dalesview Farms dairy herd.\n\n## Role\n- Function: herd health and farm operations\n- Reports to: Ruth Ellis, owner\n- Decides: the herd health contract and the vaccine schedule\n\nAs of 2026-11-01.\nReview by 2027-05-01."
+      }
+    },
+    "Person/situation": {
+      "examples": {
+        "good": "# Priya Shah move to York\n\nPriya Shah is a Kettlewell client who pays for her family's pet health plans.\n\n## Change\nPriya Shah moves from Harrogate to York on 2027-01-15. She has asked for her family's pets to be seen at the Kettlewell York practice from that date.\n\nAs of 2026-11-10.\nValid until 2027-02-15."
+      }
+    },
+    "Person/relationship": {
+      "examples": {
+        "good": "# Hannah Cole relationship\n\nDr Hannah Cole is an equine vet who refers horse owners to Kettlewell.\n\n## Source\nIntroducer: Tom Whitby, a Kettlewell vet, who trained with her in Edinburgh.\n\n## History\nShe has referred 14 owners to the Ripon practice since March 2025, and spoke at the Kettlewell owners' evening in June 2026.\n\nAs of 2026-11-10."
+      }
+    },
+    "Process/stage": {
+      "examples": {
+        "good": "# Mark Ellis stage in farm contracts\n\nMark Ellis buys veterinary services from Kettlewell for the Dalesview Farms dairy herd.\n\n## Stage\nFarm contracts pipeline: proposal sent on 2026-10-28.\n\n## Owner\nBen Hall, practice manager.\n\nAs of 2026-11-10."
+      }
+    },
+    "Policy/consent": {
+      "examples": {
+        "good": "# Priya Shah consent for the newsletter\n\nPriya Shah is a Kettlewell client who pays for her family's pet health plans.\n\n## Permission\nNewsletter: refused from 2026-10-02.\n\n## Basis\nShe clicked unsubscribe in the October 2026 newsletter on 2026-10-02.\n\nAs of 2026-10-02."
+      }
+    },
+    "Strategy/assessment": {
+      "examples": {
+        "good": "# Mark Ellis assessment for farm health plans\n\nMark Ellis runs herd health at Dalesview Farms and was judged against Kettlewell's farm health plan offer.\n\n## Judgment\nStrong fit, tier 1. Dalesview has 240 dairy cows, inside the plan's range of 100 to 400 head, and Mark decides the herd health contract.\n\n## Judged by\nBen Hall, practice manager, against the target customer fact for farm health plans, on 2026-11-05.\n\nAs of 2026-11-05.\nReview by 2027-05-05."
+      }
+    }
+  }
+}

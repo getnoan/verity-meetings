@@ -23,6 +23,7 @@
  * later. They go in under a fixed frame, and nothing here routes on them.
  */
 import * as live from "../agents/noan.mjs";
+import { recordFormArrival } from "../agents/contact-facts.mjs";
 import { QUESTION_KINDS } from "../agents/booking-types.mjs";
 import { respondLine } from "../agents/respond-by.mjs";
 import { agentIdentityId } from "../agents/required-env.mjs";
@@ -63,7 +64,7 @@ export function movedWhen(details, said) {
  *  Must stay below core.mjs MAX_ATTEMPTS, or a booking parks for a human over a lookup. */
 export const CREATE_ON_UNSETTLED_AFTER = 3;
 
-export function createNoanCrm({ api = live, verityId = agentIdentityId(), timeZone = "Europe/Lisbon", publicUrl = "", log = console.log, dispatch = async () => false, profiler = null } = {}) {
+export function createNoanCrm({ api = live, arrival = api === live ? recordFormArrival : async () => null, verityId = agentIdentityId(), timeZone = "Europe/Lisbon", publicUrl = "", log = console.log, dispatch = async () => false, profiler = null } = {}) {
   const tz = () => timeZone;
 
   // Fixed English names: Intl's short month varies by ICU build ("Sep" vs "Sept"),
@@ -234,12 +235,13 @@ export function createNoanCrm({ api = live, verityId = agentIdentityId(), timeZo
       // Nothing is lost by waiting. A duplicate takes the booking memos, the meeting task and the
       // booking row's contact id with it, and all of them have to be moved by hand before it can
       // be deleted.
-      const { contact } = await api.findOrCreateContactByEmail(row.guest_email, {
+      const { contact, created } = await api.findOrCreateContactByEmail(row.guest_email, {
         name: row.guest_name,
         allowIncompleteSweep: (row.attempts || 0) >= CREATE_ON_UNSETTLED_AFTER,
       });
       contactId = contact.id;
       await remember({ noan_contact_id: contactId });
+      if (created) await arrival(contactId, { name: contact.name || row.guest_name, form: "the NOAN Meetings booking page", by: "NOAN Meetings", log });
     }
     const c = await contactDetail(contactId);
     await mergeContact(contactId, c, type, row);

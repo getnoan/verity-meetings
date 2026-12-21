@@ -94,6 +94,21 @@ try {
   const off = createBookingKit({ env: { ...process.env, BOOKING_CONFIG_BLOCK_ID: "" } });
   ok("with no Config block id the kit is off", !off.on && off.describe().includes("off"));
 
+  // The agent's key, even when the process already has another.
+  process.env.NOAN_API_KEY = "stray-key";
+  makeKit();
+  ok("the kit reads NOAN with the agent's key, not a stray NOAN_API_KEY", process.env.NOAN_API_KEY === "booking-key");
+
+  // Never open since start: the paused page falls back to BOOKING_CONTACT_EMAIL.
+  enabled = false;
+  const cold = makeKit({ BOOKING_CONTACT_EMAIL: "help@kettlewell.example" });
+  await cold.start();
+  ok("closed before it was ever open, the contact line is BOOKING_CONTACT_EMAIL", cold.contactLine() === "To reach a person, email help@kettlewell.example.", cold.contactLine());
+  const bare = makeKit();
+  await bare.start();
+  ok("with neither, there is no contact line", bare.contactLine() === null);
+  enabled = true;
+
   // Enforcing and open.
   const kit = makeKit();
   let s = await kit.start();

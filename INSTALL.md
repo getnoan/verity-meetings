@@ -56,8 +56,11 @@ every customer-facing agent needs. Give the key read access to the stacks that h
 
 Closed means the pages say booking is paused, with the first email address in your contact fact;
 new bookings and moves stop, and a guest can still cancel. With `BOOKING_KIT_ENFORCE=1` (set in
-render.yaml) the kit decides; without it, it only logs what it would refuse. Open, the booking
-form links the first https address in your privacy fact.
+render.yaml) the kit decides; without it, it only logs what it would refuse. `BOOKING_KIT_GRACE_SEC`
+(120 in render.yaml) keeps the last good reading through a NOAN outage that short, so one failed
+read does not pause booking. Set `BOOKING_CONTACT_EMAIL` too: the paused page names it when the
+kit has not been open since the service started, such as a deploy during an outage. Open, the
+booking form links the first https address in your privacy fact.
 
 VERIFY: `node booking/try.mjs` books, moves and cancels a meeting against a fake calendar
 with no NOAN writes. With the agent's key and the three block ids in the env, it first prints
@@ -130,4 +133,4 @@ Calendly on your own domain, with availability and meeting types living in your 
 layer instead of a SaaS dashboard, reschedule/cancel links in every confirmation, and
 bookings landing as tasks in your workspace.
 
-Exported from getnoan/agents @ aa70ebe1.
+Exported from getnoan/agents @ 7b621c63.

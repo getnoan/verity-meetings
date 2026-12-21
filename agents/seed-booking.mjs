@@ -3,7 +3,7 @@
  * One-time seed for the Booking Types fact: your booking pages' meeting types.
  * Parsed by booking-types.mjs; availability lives in the Scheduling Agent Config
  * (seed-scheduling.mjs). The three types below are STARTERS on placeholder hosts:
- * edit them in NOAN — hosts, links, questions — and the pages follow within 5 minutes.
+ * edit them in NOAN — hosts, links, questions — and the pages follow within a minute.
  *
  * Never overwrites: an existing block is reported and left alone.
  *
@@ -15,7 +15,7 @@ import { noanGetAll, noanPost } from "./noan.mjs";
 export const BLOCK_TITLE = "Booking Types";
 
 export const FACT = `Meeting types for your booking pages. Edit here; the pages pick up changes
-within 5 minutes. When a host is free (hours, timezone, buffer, blocked dates) lives
+within a minute. When a host is free (hours, timezone, buffer, blocked dates) lives
 in the Scheduling Agent Config. Each host's hours are read in THEIR OWN Google
 Calendar timezone, so a host's page follows them when they travel.
 
@@ -102,7 +102,8 @@ const SEED_BLOCKS = [
   {
     "title": "Booking Types",
     "description": "Booking pages: meeting types, questions, tags and who each booking goes to. Edit here.",
-    "envVar": "BOOKING_TYPES_BLOCK_SLUG"
+    "envVar": "BOOKING_TYPES_BLOCK_SLUG",
+    "idEnvVar": "BOOKING_TYPES_BLOCK_ID"
   }
 ];
 const SEED_FACTS = { "Booking Types": FACT };
@@ -120,7 +121,7 @@ async function ensureStack(first) {
   // POST /stacks needs at least one block, so the stack is born with the first block we need.
   const res = await noanPost("/stacks", {
     title: STACK_TITLE,
-    description: "Your booking pages' instructions: meeting types and availability. The booking service re-reads these facts every 5 minutes.",
+    description: "Your booking pages' instructions: their spec, meeting types and availability. The booking service re-reads these facts every minute.",
     blocks: [{ title: first.title, description: first.description }],
   });
   const id = res?.stack?.id || res?.id;
@@ -137,6 +138,7 @@ async function main() {
     if (existing) {
       console.log(`"${b.title}" exists → ${existing.slug} (fact untouched)`);
       env[b.envVar] = existing.slug;
+      if (b.idEnvVar) env[b.idEnvVar] = existing.id;
       continue;
     }
     stack = stack || await ensureStack(b);
@@ -144,11 +146,13 @@ async function main() {
       const res = await noanPost(`/stacks/${stack.id}/blocks`, { title: b.title, description: b.description });
       if (!(res?.block?.slug || res?.slug)) throw new Error(`could not create "${b.title}" (no slug in the create response)`);
     }
-    const slug = (await findBlock(b.title))?.slug;
+    const found = await findBlock(b.title);
+    const slug = found?.slug;
     if (!slug) throw new Error(`created "${b.title}" but cannot find its slug`);
     await noanPost("/facts", { blockSlug: slug, content: SEED_FACTS[b.title] });
     console.log(`created "${b.title}" → ${slug}`);
     env[b.envVar] = slug;
+    if (b.idEnvVar) env[b.idEnvVar] = found.id;
   }
   console.log("\nAdd to your deploy env:");
   for (const [k, v] of Object.entries(env)) console.log(`${k}=${v}`);

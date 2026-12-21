@@ -87,6 +87,16 @@ export function agentIdentityIds() {
   return raw.split(",").map(x => x.trim()).filter(Boolean);
 }
 
+/** Every identity the fleet runs as: FLEET_IDENTITY_IDS, the VERITY_* ids and this run's own.
+ *  For "is this one of our agents or a person?". A run's own work queue (assigned
+ *  to me, take me off) is agentIdentityIds(), which an agent on its own identity
+ *  sets to that identity. */
+export function fleetIdentityIds() {
+  const listed = [process.env.FLEET_IDENTITY_IDS, process.env.VERITY_IDENTITY_IDS, process.env.VERITY_IDENTITY_ID]
+    .join(",").split(",").map(x => x.trim()).filter(Boolean);
+  return [...new Set([...listed, ...agentIdentityIds()])];
+}
+
 /** The canonical (writing) identity — the one assignVerity puts on a task. */
 export function agentIdentityId() {
   return (process.env.AGENT_IDENTITY_ID || process.env.VERITY_IDENTITY_ID || "").trim() || agentIdentityIds()[0] || null;

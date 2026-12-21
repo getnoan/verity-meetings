@@ -22,6 +22,14 @@ services:
         sync: false
       - key: SCHEDULE_CONFIG_BLOCK_SLUG
         sync: false
+      - key: BOOKING_TYPES_BLOCK_ID
+        sync: false
+      - key: SCHEDULE_BLOCK_ID
+        sync: false
+      - key: BOOKING_CONFIG_BLOCK_ID
+        sync: false
+      - key: BOOKING_KIT_ENFORCE
+        value: "1"
       - key: NOAN_AGENT_API_KEY
         sync: false
       - key: SUPABASE_URL

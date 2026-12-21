@@ -42,7 +42,8 @@ const SEED_BLOCKS = [
   {
     "title": "Scheduling Agent Config",
     "description": "Meeting-booking rules: hours, timezone, length, buffers. Edit here.",
-    "envVar": "SCHEDULE_CONFIG_BLOCK_SLUG"
+    "envVar": "SCHEDULE_CONFIG_BLOCK_SLUG",
+    "idEnvVar": "SCHEDULE_BLOCK_ID"
   }
 ];
 const SEED_FACTS = { "Scheduling Agent Config": FACT };
@@ -60,7 +61,7 @@ async function ensureStack(first) {
   // POST /stacks needs at least one block, so the stack is born with the first block we need.
   const res = await noanPost("/stacks", {
     title: STACK_TITLE,
-    description: "Your booking pages' instructions: meeting types and availability. The booking service re-reads these facts every 5 minutes.",
+    description: "Your booking pages' instructions: their spec, meeting types and availability. The booking service re-reads these facts every minute.",
     blocks: [{ title: first.title, description: first.description }],
   });
   const id = res?.stack?.id || res?.id;
@@ -77,6 +78,7 @@ async function main() {
     if (existing) {
       console.log(`"${b.title}" exists → ${existing.slug} (fact untouched)`);
       env[b.envVar] = existing.slug;
+      if (b.idEnvVar) env[b.idEnvVar] = existing.id;
       continue;
     }
     stack = stack || await ensureStack(b);
@@ -84,11 +86,13 @@ async function main() {
       const res = await noanPost(`/stacks/${stack.id}/blocks`, { title: b.title, description: b.description });
       if (!(res?.block?.slug || res?.slug)) throw new Error(`could not create "${b.title}" (no slug in the create response)`);
     }
-    const slug = (await findBlock(b.title))?.slug;
+    const found = await findBlock(b.title);
+    const slug = found?.slug;
     if (!slug) throw new Error(`created "${b.title}" but cannot find its slug`);
     await noanPost("/facts", { blockSlug: slug, content: SEED_FACTS[b.title] });
     console.log(`created "${b.title}" → ${slug}`);
     env[b.envVar] = slug;
+    if (b.idEnvVar) env[b.idEnvVar] = found.id;
   }
   console.log("\nAdd to your deploy env:");
   for (const [k, v] of Object.entries(env)) console.log(`${k}=${v}`);

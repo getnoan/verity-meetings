@@ -19,7 +19,8 @@
  *   POST  /facts  {blockId,content}       ← `blockSlug` deprecated, sent as blockId by call()
  *   GET   /tags                           → { ..., items:[Tag] }
  */
-import { agentIdentityIds, agentIdentityId, agentName as defaultAgentName } from "./required-env.mjs";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { agentIdentityIds, agentIdentityId, fleetIdentityIds, agentName as defaultAgentName } from "./required-env.mjs";
 import { buildAgentComment, commentSecret, markerOverhead, hasAgentMarker } from "./agent-comment.mjs";
 import { createBlockIdResolver, toBlockIdRequest } from "./block-id.mjs";
 
@@ -27,12 +28,21 @@ const BASE = process.env.NOAN_API_URL
   ? `${process.env.NOAN_API_URL.replace(/\/$/, "")}/v1`
   : "https://api.getnoan.com/v1";
 
+const _keyScope = new AsyncLocalStorage();
+
 // Read per call, not at import: an agent process may set NOAN_AGENT_API_KEY
 // (a restricted per-agent key, e.g. the social agent's no-contact-read key)
 // before its first API call; everything else falls through to the shared key.
 /** The key this process will authenticate with, or "" if it has none. */
 export function noanKey() {
-  return (process.env.NOAN_AGENT_API_KEY || process.env.NOAN_PERSONAL_API_KEY || "").trim();
+  return (_keyScope.getStore() || process.env.NOAN_AGENT_API_KEY || process.env.NOAN_PERSONAL_API_KEY || "").trim();
+}
+
+/** Run fn, and everything it awaits or schedules, under another NOAN key, so one process can
+ *  host surfaces that belong to different agents. An empty key leaves the process key. */
+export function withNoanKey(key, fn) {
+  const k = String(key || "").trim();
+  return k ? _keyScope.run(k, fn) : fn();
 }
 
 /** Refuse to run without a key, loudly.
@@ -67,56 +77,95 @@ function assertNoDowngrade() {
   }
 }
 
+/** One GET /me per key, shared by NOAN_EXPECT_BOT, the agent's on/off switch
+ *  and anything else that asks who a key is.
+ *
+ *  Cached for ME_TTL_MS, a failure included, so an outage costs one retry
+ *  ladder rather than one per call, and a resident process (the Render
+ *  services, the voice app) sees the switch flipped within that time. A 429,
+ *  5xx or network error retries on call()'s 2+4+8+15s ladder (Retry-After
+ *  honoured, same 15s cap). It uses fetch directly because call() is what it
+ *  guards. Never throws: resolves { status, me, error }, where status is null
+ *  when /me could not be reached. */
+export const ME_TTL_MS = 5 * 60_000;
+const _me = new Map();
+export function readMe(key = noanKey(), { now = Date.now() } = {}) {
+  const hit = _me.get(key);
+  if (hit && now - hit.at < ME_TTL_MS) return hit.read;
+  const read = (async () => {
+    const retries = 4;
+    let res;
+    for (let attempt = 0; ; attempt++) {
+      try { res = await fetch(`${BASE}/me`, { headers: { Authorization: `Bearer ${key}` } }); }
+      catch (e) {
+        if (attempt >= retries) return { status: null, me: null, error: e.message };
+        await new Promise(r => setTimeout(r, Math.min(2000 * 2 ** attempt, 15000)));
+        continue;
+      }
+      if ((res.status === 429 || res.status >= 500) && attempt < retries) {
+        const after = Number(res.headers?.get?.("retry-after"));
+        await new Promise(r => setTimeout(r, after > 0 ? Math.min(after * 1000, 15000) : Math.min(2000 * 2 ** attempt, 15000)));
+        continue;
+      }
+      break;
+    }
+    let me = null; try { me = JSON.parse(await res.text()); } catch { /* reported below */ }
+    if (!res.ok) return { status: res.status, me: null, body: me, error: `GET /me returned ${res.status}${me?.message ? ` ${me.message}` : ""}` };
+    return { status: res.status, me, error: null };
+  })();
+  _me.set(key, { at: now, read });
+  return read;
+}
+
+/** Why this identity must not run, or null. `identity.isEnabled` is the switch
+ *  on the NOAN Agents page; it is set only for an agent's key, and a missing
+ *  setting reads as on. NOAN does not enforce it, so every agent checks it. */
+export function switchedOffReason(me) {
+  if (me?.identity?.isEnabled !== false) return null;
+  const who = me.identity.name || me.identity.email || me.identity.id || "this agent";
+  return `${who} is switched off in NOAN (Agents page)`;
+}
+
 /** NOAN_EXPECT_BOT=1: this run's key must belong to the NOAN agent (role bot).
  *
  *  NOAN_REQUIRE_AGENT_KEY only proves a key is PRESENT. A secret re-set with a
  *  person's key still works, and silently attributes every comment and fact to
  *  that person. With this set the run refuses to start on anything but the agent's key.
  *
- *  One GET /me per key per process, memoised INCLUDING a failure, so an outage
- *  costs one retry ladder rather than one per call. A 429, 5xx or network
- *  error retries on call()'s 2+4+8+15s ladder (Retry-After honoured, same
- *  15s cap) before failing, so a single rate-limited /me cannot fail a run
- *  that every later call would have retried through. Fails closed: an unreachable
- *  /me is not a reason to write under an unconfirmed identity. It uses fetch
- *  directly because call() is what it guards. A revoked key answers 403
- *  "Invalid API Key", not 401, so both mean a bad key. */
-const _expectBot = new Map();
-function expectBot(key) {
-  if (!_expectBot.has(key)) {
-    _expectBot.set(key, (async () => {
-      const retries = 4;
-      let res;
-      for (let attempt = 0; ; attempt++) {
-        try { res = await fetch(`${BASE}/me`, { headers: { Authorization: `Bearer ${key}` } }); }
-        catch (e) {
-          if (attempt >= retries) throw tag(new Error(`NOAN_EXPECT_BOT=1 but GET /me could not be reached (${e.message}); refusing to run under an unconfirmed identity`), null);
-          await new Promise(r => setTimeout(r, Math.min(2000 * 2 ** attempt, 15000)));
-          continue;
-        }
-        if ((res.status === 429 || res.status >= 500) && attempt < retries) {
-          const after = Number(res.headers?.get?.("retry-after"));
-          await new Promise(r => setTimeout(r, after > 0 ? Math.min(after * 1000, 15000) : Math.min(2000 * 2 ** attempt, 15000)));
-          continue;
-        }
-        break;
-      }
-      let me = null; try { me = JSON.parse(await res.text()); } catch { /* reported below */ }
-      if (res.status === 401 || res.status === 403) {
-        throw tag(new Error(`NOAN_EXPECT_BOT=1 but the key was rejected (${res.status} ${me?.message || ""}); it is revoked, mistyped or not a NOAN key`), res.status, me);
-      }
-      if (!res.ok) throw tag(new Error(`NOAN_EXPECT_BOT=1 but GET /me returned ${res.status}; refusing to run under an unconfirmed identity`), res.status, me);
-      const role = me?.identity?.role || null;
-      if (role !== "bot") {
-        throw tag(new Error(
-          `NOAN_EXPECT_BOT=1 but this key belongs to ${me?.identity?.email || me?.identity?.id || "an unknown identity"} (role ${role || "none"}), ` +
-          "not the workspace's agent. Everything it wrote would be attributed to that person. Mint the key under the " +
-          "agent (Settings → API → Agent API Keys) and put it in the workflow's secret, or unset NOAN_EXPECT_BOT if a person's key is intended."), 403, me);
-      }
-      return me;
-    })());
+ *  Fails closed: an unreachable /me is not a reason to write under an
+ *  unconfirmed identity. A revoked key answers 403 "Invalid API Key", not 401,
+ *  so both mean a bad key. */
+async function expectBot(key) {
+  const { status, me, body, error } = await readMe(key);
+  if (status === null) {
+    throw tag(new Error(`NOAN_EXPECT_BOT=1 but GET /me could not be reached (${error}); refusing to run under an unconfirmed identity`), null);
   }
-  return _expectBot.get(key);
+  if (status === 401 || status === 403) {
+    throw tag(new Error(`NOAN_EXPECT_BOT=1 but the key was rejected (${status} ${body?.message || ""}); it is revoked, mistyped or not a NOAN key`), status, body);
+  }
+  if (!me) throw tag(new Error(`NOAN_EXPECT_BOT=1 but GET /me returned ${status}; refusing to run under an unconfirmed identity`), status, body);
+  const role = me?.identity?.role || null;
+  if (role !== "bot") {
+    throw tag(new Error(
+      `NOAN_EXPECT_BOT=1 but this key belongs to ${me?.identity?.email || me?.identity?.id || "an unknown identity"} (role ${role || "none"}), ` +
+      "not the workspace's agent. Everything it wrote would be attributed to that person. Mint the key under the " +
+      "agent (Settings → API → Agent API Keys) and put it in the workflow's secret, or unset NOAN_EXPECT_BOT if a person's key is intended."), 403, me);
+  }
+  return me;
+}
+
+/** A switched-off agent writes nothing. Runs start with stopIfSwitchedOff()
+ *  (agent-switch.mjs), which ends the run cleanly; this refuses any write that
+ *  gets past it. A /me that cannot be read lets the write through here: the
+ *  start-of-run check is the one that fails closed. */
+async function refuseIfSwitchedOff(key, method, path) {
+  const { me } = await readMe(key);
+  const reason = switchedOffReason(me);
+  if (reason) {
+    const err = tag(new Error(`NOAN ${method} ${path} refused: ${reason}`), null);
+    err.noan.kind = "switched-off";
+    throw err;
+  }
 }
 
 function headers() {
@@ -166,6 +215,7 @@ async function call(method, path, body, { retries = 4 } = {}) {
   // must fail on the spot rather than go through the retry ladder.
   const hdrs = headers();
   if (process.env.NOAN_EXPECT_BOT === "1") await expectBot(noanKey());
+  if (method !== "GET") await refuseIfSwitchedOff(noanKey(), method, path);
   for (let attempt = 0; ; attempt++) {
     let res;
     try {
@@ -488,6 +538,12 @@ export function verityIds() {
 }
 export const agentIds = verityIds;
 
+/** Every identity the fleet runs as (FLEET_IDENTITY_IDS plus this run's own),
+ *  for telling an agent from a person. Not a work queue: use verityIds() for that. */
+export function fleetIds() {
+  return fleetIdentityIds();
+}
+
 /* ---------- who this process writes as ----------------------------------
  *
  * assertNoanKey and assertNoDowngrade check that a key is PRESENT and in the
@@ -512,7 +568,7 @@ export async function agentIdentityCheck() {
   let me = null, error = null;
   try { me = await noanGet("/me"); } catch (e) { error = e; }
   const id = me?.identity?.id || null;
-  const known = agentIdentityIds();
+  const known = fleetIdentityIds();
   _identityCheck = {
     ok: !!(id && known.includes(id)),
     id, email: me?.identity?.email || null, name: me?.identity?.name || null,
@@ -537,11 +593,11 @@ export async function assertAgentIdentity(what = "this write") {
   }
   throw new Error(
     `Refusing ${what}: this key writes as ${c.email || c.id || "an unknown identity"}` +
-    `${c.name ? ` ("${c.name}")` : ""}, which is not in AGENT_IDENTITY_IDS [${c.known.join(", ") || "empty"}]. ` +
+    `${c.name ? ` ("${c.name}")` : ""}, which is not in FLEET_IDENTITY_IDS [${c.known.join(", ") || "empty"}]. ` +
     "Since 2026-09-18 a task comment is attributed to the key's OWNER and carries no " +
     "agent marker, so a comment written with this key would be read back as that person's " +
     "own words and would reach the approval gates. Fix by pointing the workflow at the " +
-    "agent's own key, or by adding this identity to AGENT_IDENTITY_IDS if it IS the agent. " +
+    "agent's own key, or by adding this identity to FLEET_IDENTITY_IDS if it IS one of the fleet's agents. " +
     "GET /me with the key reports what it resolves to (identity.id, identity.role).");
 }
 
@@ -552,7 +608,7 @@ export async function assertAgentIdentity(what = "this write") {
  *  for it. Either is enough. */
 export function isAgentIdentity({ id = null, role = null } = {}) {
   if (role === "bot") return true;
-  return !!id && agentIdentityIds().includes(id);
+  return !!id && fleetIdentityIds().includes(id);
 }
 
 /** Creating stacks and blocks needs two things in NOAN: the key's fact:write scope,
@@ -672,7 +728,7 @@ export function rememberTask(task, externalId = null) {
   _taskCache.push(task.externalId ? task : { ...task, externalId });
 }
 
-async function tasksByExternalId(ext) {
+export async function tasksByExternalId(ext) {
   const qs = new URLSearchParams({ external_id: ext, per_page: "100" });
   return (await noanGetAll(`/tasks?${qs}`)).filter(t => t.externalId === ext);
 }
@@ -1119,7 +1175,7 @@ export function humanIdentityFor(email, env = process.env) {
   const e = String(email || "").trim().toLowerCase();
   if (!e) return null;
   const id = humanIdentities(env).get(e) || null;
-  if (id && verityIds().includes(id)) return null;
+  if (id && fleetIds().includes(id)) return null;
   return id;
 }
 
@@ -1128,7 +1184,7 @@ export function humanIdentityFor(email, env = process.env) {
  *  and the agent's own ids never do either. */
 export function humanEmailForIdentity(id, env = process.env) {
   const want = String(id || "").trim();
-  if (!want || verityIds().includes(want)) return null;
+  if (!want || fleetIds().includes(want)) return null;
   for (const [email, hid] of humanIdentities(env)) if (hid === want) return email;
   return null;
 }
@@ -1153,7 +1209,7 @@ export function resolveParkAssignees({ lane, agent, requesterEmail = null, assig
   // and nothing downstream would catch it: the task would carry needs-human
   // and an assignee, so every "handed to nobody" check would pass.
   if (Array.isArray(assignees)) {
-    const self = new Set(verityIds());
+    const self = new Set(fleetIds());
     const explicit = assignees.filter(a => a && !self.has(a));
     if (explicit.length) return { ids: explicit, source: "explicit" };
   }
@@ -1198,12 +1254,14 @@ export function resolveParkAssignees({ lane, agent, requesterEmail = null, assig
  * already explains the park on the task, or the task was just created with the
  * reason in its description.
  *
+ * `notifySlack: false` skips the post to the Slack thread the task came from.
+ *
  * Returns { tagged, moved, assigned: [ids], commented, source, errors: [] }.
  * Never throws. `dryRun` resolves and logs, writes nothing.
  */
 export async function parkForHuman(task, {
   lane = null, agent = null, reason = "", detail = "", comment = true, requesterEmail = null, assignees = null,
-  unassign = true, extraTags = [], dryRun = false, log = console.log,
+  unassign = true, extraTags = [], notifySlack = true, dryRun = false, log = console.log,
 } = {}) {
   const out = { tagged: false, moved: false, assigned: [], commented: false, source: "none", notifiedSlack: false, errors: [] };
   if (!task?.id) { out.errors.push("no task id"); return out; }
@@ -1245,7 +1303,7 @@ export async function parkForHuman(task, {
    *
    * Fail-soft, like every other step here: no token, no pointer, or a Slack
    * error costs the park nothing. */
-  out.notifiedSlack = await notifyParkThread(task, { reason, agent: agent || lane, assigned: out.assigned, log });
+  if (notifySlack) out.notifiedSlack = await notifyParkThread(task, { reason, agent: agent || lane, assigned: out.assigned, log });
 
   log(`  parked ${task.id} for a human (${who.source}${reason ? `; ${String(reason).slice(0, 100)}` : ""})${out.notifiedSlack ? " — and told the Slack thread" : ""}`);
   return out;
@@ -1272,6 +1330,21 @@ async function notifyParkThread(task, { reason, agent, assigned, log = console.l
     ].filter(Boolean).join("\n"));
     return true;
   } catch (e) { log(`  warn: could not tell the Slack thread about the park: ${e.message}`); return false; }
+}
+
+/**
+ * Hand a task an agent just created to a person. It lands in the Needs Human
+ * column with the needs-human tag and its owner on it, so backlog holds only
+ * tasks people made and work queued for an agent. Owner resolution is
+ * parkForHuman's; `keep` adds ids the caller already put on the task, and
+ * `extraTags` go in the same tag write. The description is the brief, so no
+ * reason comment is posted, and no Slack thread is told it was parked. Never throws.
+ */
+export async function handToHuman(taskOrId, { lane = null, agent = null, requesterEmail = null, assignees = null, keep = [], extraTags = [], log = console.log } = {}) {
+  const t = typeof taskOrId === "string" ? { id: taskOrId } : (taskOrId || {});
+  const kept = (keep || []).filter(Boolean).map(id => ({ id }));
+  const task = { ...t, status: t.status ?? "backlog", tags: t.tags || [], assignees: [...(t.assignees || []), ...kept] };
+  return parkForHuman(task, { lane, agent, requesterEmail, assignees, extraTags, comment: false, notifySlack: false, log });
 }
 
 /**

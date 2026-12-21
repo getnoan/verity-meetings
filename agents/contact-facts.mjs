@@ -300,7 +300,8 @@ export async function recordArrival(contactId, { memo, sourceMemoIds, today = ne
  * throws: the visitor is waiting on the form, and a missing fact costs less than a failed one.
  */
 export async function recordFormArrival(contactId, { name, form, by, today = new Date().toISOString().slice(0, 10), log = console.error }) {
-  const who = String(name || "").trim();
+  // A visitor typed the name, and the fact and memo are read later as markdown: one line, no headings.
+  const who = String(name || "").replace(/#/g, "").replace(/\s+/g, " ").trim();
   try {
     if (!contactId || !who) return null;
     return await recordArrival(contactId, {

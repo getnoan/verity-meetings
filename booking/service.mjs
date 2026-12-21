@@ -8,7 +8,8 @@
  * unset, an unreadable NOAN closes it at once.
  *
  * Closed stops new bookings and reschedules. A guest can still open their manage link and cancel:
- * cancelling only frees the host's time.
+ * cancelling only frees the host's time. The paused page names the contact fact's address, or
+ * BOOKING_CONTACT_EMAIL when the kit has not been open since the process started.
  */
 
 import { noanKey } from "../agents/noan.mjs";
@@ -44,7 +45,7 @@ export function createBookingKit({ env = process.env, log = console.log, now = D
   if (!configId) return OFF;
   const enforce = env.BOOKING_KIT_ENFORCE === "1";
   // The kit's NOAN client reads the process's NOAN_API_KEY; this service's key is the agent's own.
-  if (!process.env.NOAN_API_KEY && noanKey()) process.env.NOAN_API_KEY = noanKey();
+  if (noanKey()) process.env.NOAN_API_KEY = noanKey();
   const graceMs = Math.max(0, parseFloat(env.BOOKING_KIT_GRACE_SEC || "0")) * 1000;
   const service = createService({
     env: { ...env, CONFIG_BLOCK_ID: configId }, speaks: false, graceMs, now, log, ...(everyMs ? { everyMs } : {}),
@@ -72,7 +73,7 @@ export function createBookingKit({ env = process.env, log = console.log, now = D
       }
       return { closed: enforce && action !== "cancel" ? s.reason : null };
     },
-    contactLine: () => (enforce ? contactFrom(known["Organization/contact-and-hours"]?.[0]) : null),
+    contactLine: () => (enforce ? contactFrom(known["Organization/contact-and-hours"]?.[0] || env.BOOKING_CONTACT_EMAIL) : null),
     privacyUrl: () => (enforce ? firstHttpsUrl((known["Policy/privacy"] || []).join("\n")) : null),
   };
 }

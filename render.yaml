@@ -30,6 +30,10 @@ services:
         sync: false
       - key: BOOKING_KIT_ENFORCE
         value: "1"
+      - key: BOOKING_KIT_GRACE_SEC
+        value: "120"
+      - key: BOOKING_CONTACT_EMAIL
+        sync: false
       - key: NOAN_AGENT_API_KEY
         sync: false
       - key: SUPABASE_URL

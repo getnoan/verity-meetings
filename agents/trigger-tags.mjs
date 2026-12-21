@@ -19,6 +19,7 @@ export const TRIGGER_TAG_REGISTRY = [
   { tag: "reengage",   worker: "reengage-worker.mjs",                 customerFacing: true },
   { tag: "activation", worker: "activation-worker.mjs",               customerFacing: true },
   { tag: "course offer", worker: "course-worker.mjs (runOfferBeat)",  customerFacing: true },
+  { tag: "journey",    worker: "onboard-worker.mjs (runJourneyBeats)", customerFacing: true, gate: "JOURNEY_ENABLED" },
   // No "trial" entry: no trial worker runs, so a route to it would be a dead one.
   { tag: "support",    worker: "reply-worker.mjs (scanSupportTasks)", customerFacing: false },
   { tag: "Social",     worker: "social-worker.mjs",                   customerFacing: false },

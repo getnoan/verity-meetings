@@ -68,16 +68,35 @@ with no NOAN writes. With the agent's key and the three block ids in the env, it
 
 ## 2. HUMAN — Google calendar credentials (the one genuinely fiddly step)
 
-The service writes events through a Google service account. In Google Cloud Console:
-create a project → enable the Calendar API → create a Service Account → download its
-JSON key. For Google Workspace, grant the SA domain-wide delegation with scopes
-`calendar.events` and `calendar.freebusy` (Admin console → Security → API controls →
-Domain-wide delegation), so it can act as each meeting host.
+The guest's invite is sent by Google, not by this service: each booking creates an event
+on the host's calendar with the guest as an attendee, and Google emails them the invite
+and the video link. For that the service acts as each host through a Google service
+account with **domain-wide delegation**, which needs Google Workspace. A personal Gmail
+account cannot do it.
+
+In Google Cloud Console: create a project → enable the Calendar API → create a Service
+Account → download its JSON key. Then, as a Workspace admin, grant that service
+account's client ID domain-wide delegation with the scopes `calendar.events` and
+`calendar.freebusy` (Admin console → Security → API controls → Domain-wide delegation).
+Every host in `BOOKING_HOSTS` must be a user on that Workspace domain.
 
 Give the JSON to the deploy env as `GOOGLE_SA_JSON` (the whole file, one env var).
 
-VERIFY (agent): deploy first (step 4), book a test slot, see the event on the host's
-calendar. Until then you can deploy in dry-run to check everything else.
+**Without delegation, booking still looks fine and nobody gets an invite.** The guest
+sees the confirmation page, but Google refuses the event, so there is nothing on the
+host's calendar and no invite in the guest's inbox. The service log shows
+`booking <id>: calendar: ...` with Google's error. Set `RESEND_API_KEY` and
+`MAIL_FROM` (step 6) so the guest still gets a confirmation with an .ics and the manage
+link when this happens.
+
+`node booking/try.mjs` and `BOOKING_DRY_RUN=1` use a fake calendar: they never create
+an event or send an invite, by design.
+
+VERIFY (agent): deploy first (step 4), with `BOOKING_DRY_RUN` unset. Book a test slot
+with an email address you can read that is NOT the host's. Check that the event is on the
+host's calendar with that guest as an attendee, that the invite arrives in the guest's
+inbox, and that the log has no `calendar:` line for the booking. Until then you can
+deploy in dry-run to check everything else.
 
 ## 3. Supabase (the booking store)
 
@@ -122,8 +141,9 @@ the page; the meeting types are yours (from the fact, not the samples).
 - Share cards and icons: put a 1200x630 `default.jpg` in `booking/og/` and
   `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` in `booking/icons/`; the
   pages link whichever exist. (Your fork keeps them; they are not part of the export.)
-- `RESEND_API_KEY` + `MAIL_FROM`: confirmation emails when a booker's invite might
-  not reach them.
+- `RESEND_API_KEY` + `MAIL_FROM`: strongly recommended. When Google fails to create the
+  event (step 2), the guest gets our own confirmation with an .ics and the manage link.
+  Without them a failed invite reaches nobody, and only the service log says so.
 - The service is rate-limited by default (bookings 10/hour/IP, manage 30/hour, reads
   300/10min). Keep it that way; it is public.
 
@@ -133,4 +153,4 @@ Calendly on your own domain, with availability and meeting types living in your 
 layer instead of a SaaS dashboard, reschedule/cancel links in every confirmation, and
 bookings landing as tasks in your workspace.
 
-Exported from getnoan/agents @ 7b621c63.
+Exported from getnoan/agents @ 11949d30.

@@ -66,7 +66,7 @@
     "render-web-service": { "meets": ["webhooks", "always-on", "long-lived-connections", "secrets"], "note": "long-lived connections and always-on need a paid always-on plan" },
     "fly": { "meets": ["webhooks", "always-on", "long-lived-connections", "secrets"] }
   },
-  "hosts_note": "Pick the cheapest host that meets every need. The reference repo (reference_repo) ships for GitHub Actions and Render; any other host is allowed and marked untested. Serverless functions and free tiers that sleep don't hold long-lived connections.",
+  "hosts_note": "Pick the cheapest host that meets every need. The reference repos ship for GitHub Actions and Render; any other host is allowed and marked untested. Serverless functions and free tiers that sleep don't hold long-lived connections.",
   "browser": {
     "check": "At set-off, before planning, the coding agent checks it has a browser tool. Without one, turning it on is the first hand-over. A person who would rather not gets click-by-click steps instead.",
     "prefer": "Claude in Chrome: it works in the person's own Chrome, already signed in to the consoles the build needs. A separate browser starts signed out of every one.",
@@ -80,7 +80,7 @@
     { "from": "name", "adds": "the agent's stack, blocks and tag" },
     { "from": "each adapter's credential", "adds": "a setup step ending in a hand-over: the coding agent opens the key's screen itself in the browser, rather than offering to, and fills in all that isn't secret; the person makes the key and saves it with reference/setup.mjs in their own terminal. Before saving a setting at a console, such as a DNS record or a spend limit, the coding agent asks" },
     { "from": "the NOAN adapter", "adds": "the key: a key for a new agent on NOAN's API keys page, which the coding agent opens and fills in with the agent's name, its own stack and the stacks holding its needs, and the scopes its operations need. Every worker also reads members, to find the person to hand work to" },
-    { "from": "repo", "adds": "the repo from the reference worker in reference_repo, its tests passing" },
+    { "from": "repo", "adds": "the repo from the blueprint's reference_repo, or reference_repo here when it names none, its tests passing" },
     { "from": "host", "adds": "host setup, and a payment step if its plan costs money" },
     { "from": "state.store", "adds": "the store and its tables" },
     { "from": "limits.budget_per_day_usd", "adds": "the worst case a day, quoted, and a spend limit at each paid provider that has one: a hand-over at its billing screen, which the person sets" },

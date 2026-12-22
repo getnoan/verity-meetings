@@ -494,10 +494,14 @@ export async function whoAmI() {
 /* 5-min TTL, not cache-forever: a resident process (the voice servers) must
  * see a tag created in the NOAN UI after it booted. */
 let _tagCache = { at: 0, tags: null };
+let _tagRead = null;
 async function allTags() {
   if (_tagCache.tags && Date.now() - _tagCache.at < 5 * 60_000) return _tagCache.tags;
-  _tagCache = { at: Date.now(), tags: await noanGetAll("/tags?per_page=100") };
-  return _tagCache.tags;
+  // Lookups that start together share one read of the tag list.
+  _tagRead ||= noanGetAll("/tags?per_page=100")
+    .then(tags => { _tagCache = { at: Date.now(), tags }; return tags; })
+    .finally(() => { _tagRead = null; });
+  return _tagRead;
 }
 
 /** Find a tag id by (case-insensitive) name, or null. */
@@ -1667,10 +1671,23 @@ export async function createContact(body) {
 
 /** Find the contact with this email, or create it.
  *
- *  Returns `{ contact, created }`. `name` defaults to the address's local part. */
-export async function findOrCreateContactByEmail(email, { name, website, tagIds, allowIncompleteSweep = false } = {}) {
+ *  Returns `{ contact, created }`. `name` defaults to the address's local part.
+ *
+ *  `exactLookupOnly` asks only the `?email=` filter and creates on anything but a hit, leaving
+ *  the server's 409 on a held address to catch what the filter missed. It is for a surface
+ *  with a visitor waiting, where the q= search and the sweep cost more than the request has. */
+export async function findOrCreateContactByEmail(email, { name, website, tagIds, allowIncompleteSweep = false, exactLookupOnly = false } = {}) {
   const needle = String(email ?? "").trim().toLowerCase();
   if (!EMAIL_RX.test(needle)) throw new Error(`findOrCreateContactByEmail: not an email: ${email}`);
+
+  const body = { name: (name || "").trim() || needle.split("@")[0], email: needle };
+  if (website) body.website = website;
+  if (tagIds?.length) body.tagIds = tagIds;
+
+  if (exactLookupOnly) {
+    const hit = (await contactsByEmailFilter(needle))?.[0];
+    return hit ? { contact: hit, created: false } : createContact(body);
+  }
 
   const { contact: found, complete, seen, reportedTotal, unreadable } = await lookupContactByEmail(needle);
   if (found) return { contact: found, created: false };
@@ -1698,10 +1715,6 @@ export async function findOrCreateContactByEmail(email, { name, website, tagIds,
         ? `The ${UNREACHABLE_CONTACT_IDS.length} known one(s) were checked by id; any others are a blind spot.`
         : `No known-unreachable ids are configured (NOAN_UNREACHABLE_CONTACT_IDS), so every such row is a blind spot.`));
   }
-
-  const body = { name: (name || "").trim() || needle.split("@")[0], email: needle };
-  if (website) body.website = website;
-  if (tagIds?.length) body.tagIds = tagIds;
 
   // The server refuses an address it already holds, and createContact turns that 409 into a
   // find. The lookup above still decides first: a wrong answer there is a permanent duplicate

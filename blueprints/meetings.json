@@ -3,6 +3,7 @@
   "version": 1,
   "name": "Meetings agent",
   "summary": "Runs the company's booking pages: shows each host's open times, books, moves and cancels meetings on their calendar, and records each booking against the guest's contact.",
+  "reference_repo": "https://github.com/getnoan/verity-meetings",
   "spec": {
     "purpose": "Let anyone book a meeting with the right person at a time they're free, and record each booking so the team knows who is coming and why.",
     "profile": {

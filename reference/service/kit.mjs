@@ -3,8 +3,7 @@
 // a budget lock that refuses when spend can't be read.
 
 import { readFileSync } from "node:fs";
-import { AUDIENCE_NEEDS } from "../../blueprints/readiness.mjs";
-import { validate } from "../../blueprints/validate.mjs";
+import { RULES, validate } from "../../blueprints/validate.mjs";
 import { blockFact, createTask, memberId, noan, tagId } from "../noan.mjs";
 import { selfCheck } from "../selfcheck.mjs";
 import { kebab, parseSpec } from "../spec.mjs";
@@ -18,7 +17,7 @@ export const REFRESH_MS = 60_000;
 // graceMs keeps the last good reading through a NOAN outage that short; 0 for a customer's copy.
 // speaks: false is for a service that writes no words of its own and holds no conversation,
 // such as booking pages: it has no Playbook and no disclosure line.
-export function createService({ env = process.env, surface, speaks = true, graceMs = 0, everyMs = REFRESH_MS, now = Date.now, today = () => new Date(now()).toISOString().slice(0, 10), log = console.log } = {}) {
+export function createService({ env = process.env, surface, speaks = true, graceMs = 0, everyMs = REFRESH_MS, now = Date.now, log = console.log } = {}) {
   let state = { open: false, reason: "not read yet" };
   let lastGood = null;
   let timer = null;
@@ -36,7 +35,7 @@ export function createService({ env = process.env, surface, speaks = true, grace
     const playbook = speaks ? await blockFact(env.PLAYBOOK_BLOCK_ID) : null;
     if (speaks && !playbook) return { open: false, reason: "the Playbook block has no fact" };
     const tag = env.AGENT_TAG || kebab(spec.name);
-    const { blocking, allFacts } = await selfCheck({ spec, tag, today: today() });
+    const { blocking, allFacts } = await selfCheck({ agentId: me.identity.id });
     if (blocking.length) return { open: false, reason: `not ready: ${blocking.map((n) => `${n.subtype} is ${n.state}`).join(", ")}` };
     const line = speaks ? disclosure(spec, surface) : null;
     if (speaks && spec.profile?.audience !== "internal" && !line) return { open: false, reason: `no disclosure line for ${surface} in the spec` };
@@ -74,7 +73,7 @@ export function createService({ env = process.env, surface, speaks = true, grace
 // The text of each fact the spec needs, its audience's included, by subtype, newest first when there are several. What
 // a service shows from its facts, such as a contact line, comes from here.
 export function grounding(spec, facts) {
-  const wanted = new Set([...(spec.needs || []).map((n) => n.subtype), ...(AUDIENCE_NEEDS[spec.profile?.audience] || [])]);
+  const wanted = new Set([...(spec.needs || []).map((n) => n.subtype), ...(RULES.required_by_audience[spec.profile?.audience] || [])]);
   const out = {};
   for (const f of [...facts].sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")))) {
     if (wanted.has(f.subtype) && f.content) (out[f.subtype] ||= []).push(f.content);

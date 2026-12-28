@@ -308,7 +308,20 @@ export async function listEvents(timeMinISO, timeMaxISO, asUser) {
       name: a.displayName || null,
       self: !!a.self,
     })),
+    declined: (e.attendees || []).some(a => a.self && a.responseStatus === "declined"),
+    free: e.transparency === "transparent",
   }));
+}
+
+/** A listed event that puts the person in a room with others: not a hold, an all-day entry, or one they declined. */
+export function isMeeting(e) {
+  return /T/.test(e.startISO || "") && !e.declined && !e.free && (!!e.hangoutLink || e.attendees.some(a => !a.self));
+}
+
+/** The meeting going on right now, from a list of events, or null. */
+export function meetingNow(events) {
+  const now = Date.now();
+  return events.find(e => isMeeting(e) && Date.parse(e.startISO) <= now && Date.parse(e.endISO) > now) || null;
 }
 
 /** The event covering `now` (or starting within `slackMin` minutes) that has

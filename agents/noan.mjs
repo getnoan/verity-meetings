@@ -252,6 +252,7 @@ export const noanGet   = (p)        => call("GET", p);
 export const noanPost  = (p, b)     => call("POST", p, b);
 export const noanPatch = (p, b)     => call("PATCH", p, b);
 export const noanPut   = (p, b)     => call("PUT", p, b);
+export const noanDelete = (p)       => call("DELETE", p);
 
 const MCP_URL = BASE.replace(/\/v1$/, "/mcp");
 

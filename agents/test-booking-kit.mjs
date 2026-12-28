@@ -38,6 +38,10 @@ const noan = createServer((req, res) => {
   const p = url.pathname.replace(/^\/v1/, "");
   if (down) return reply(503, { code: "Unavailable" });
   if (p === "/me") return reply(200, { identity: { id: "id-booking", role: "bot", name: "Kettlewell Meetings", isEnabled: enabled } });
+  if (p === "/agents/id-booking/needs") {
+    const unmet = required.filter((s) => !facts.some((f) => f.subtype === s)).map((subtype) => ({ subtype, level: "required", state: "missing", gate: "block", blocks: [] }));
+    return reply(200, { needs: { blocked: unmet.length > 0, unmet } });
+  }
   if (p === "/facts") {
     const block = url.searchParams.get("block_id");
     if (block) reads.push(block);

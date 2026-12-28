@@ -33,6 +33,18 @@ const REPLY_TO = process.env.REPLY_TO || "";
 // Suppressed while TEST_RECIPIENT is set — test traffic shouldn't hit the CC inbox.
 const MAIL_CC = process.env.TEST_RECIPIENT ? null : (process.env.MAIL_CC || null);
 
+/** The newest email this address sent us, or null. Resend's inbound feed only shows its latest 100. */
+export async function lastEmailFrom(address) {
+  const { key } = mailEnv({ needFrom: false });
+  const res = await fetch(`${RESEND_URL}/receiving?limit=100`, { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15_000) });
+  if (!res.ok) throw new Error(`Resend ${res.status} reading received mail`);
+  const want = String(address || "").trim().toLowerCase();
+  const sender = (m) => (String(m.from || "").match(/<([^<>]+)>\s*$/)?.[1] || String(m.from || "")).trim().toLowerCase();
+  return ((await res.json()).data || [])
+    .filter(m => want.includes("@") && sender(m) === want)
+    .sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")))[0] || null;
+}
+
 function safeHeader(s = "") {
   return String(s).replace(/[\r\n]+/g, " ").slice(0, 200);
 }

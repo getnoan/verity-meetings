@@ -2,7 +2,7 @@
  * Contact facts: the current value of one detail about a contact, with its history.
  * Every read and write of the /contact-facts routes goes through here.
  */
-import { addContactMemo, fetchContactMemos, noanGet, noanPost } from "./noan.mjs";
+import { addContactMemo, companyName, fetchContactMemos, noanGet, noanPost } from "./noan.mjs";
 
 export const PARTNER_PIPELINE = "NOAN Partner Program";
 export const GRANT_PIPELINE = "NOAN for Startups grant";
@@ -285,7 +285,7 @@ export function relationshipBody({ name, lead, kind, which, history, asOf }) {
 }
 
 /**
- * Records how a contact first came to NOAN, for a contact the caller has just created and
+ * Records how a contact first came to the company, for a contact the caller has just created and
  * so saw arrive. Pass the memo to write with it, or the ids of one already written. A
  * relationship already on the contact is kept. Returns the fact, or null when one was there.
  */
@@ -306,7 +306,7 @@ export async function recordFormArrival(contactId, { name, form, by, today = new
     if (!contactId || !who) return null;
     return await recordArrival(contactId, {
       name: who, kind: "Form", which: form, today,
-      lead: `${who} is a lead who first reached NOAN through ${form}`,
+      lead: `${who} is a lead who first reached ${await companyName()} through ${form}`,
       history: `On ${today} ${who} filled in ${form}`,
       memo: { title: "How they arrived", content: `[${by}] Contact created when ${who} filled in ${form} on ${today}.` },
     });
@@ -388,7 +388,7 @@ export function isTimeZone(tz) {
 }
 
 /** The Person/identity write that merges "Label: detail" lines into the current one, or null when nothing changes. */
-export function identityWrite(name, facts, details, today) {
+export function identityWrite(name, facts, details, today, company) {
   if (!details?.length) return null;
   const prior = facts.find((f) => f.subtype === "Person/identity");
   const current = bulletsUnder(prior?.current?.body, "Details");
@@ -396,7 +396,7 @@ export function identityWrite(name, facts, details, today) {
   if (JSON.stringify(current) === JSON.stringify(bullets)) return null;
   return {
     subtype: "Person/identity", reviewBy: addDays(today, IDENTITY_REVIEW_DAYS),
-    body: bulletBody({ h1: `${name} identity`, lead: leadOf(prior?.current?.body) || `${name} is a NOAN contact`, heading: "Details", bullets, asOf: today }),
+    body: bulletBody({ h1: `${name} identity`, lead: leadOf(prior?.current?.body) || `${name} is a ${company} contact`, heading: "Details", bullets, asOf: today }),
   };
 }
 
@@ -411,7 +411,7 @@ export async function recordStatedTimeZone(contact, { zone, quote, message, sour
   const name = String(contact?.name || "").trim();
   const q = squash(quote);
   if (!name || !contact?.id || !isTimeZone(zone) || q.length < 12 || !squash(message).includes(q)) return null;
-  const write = identityWrite(name, await read(contact.id), [{ label: TIME_ZONE, detail: zone }], today);
+  const write = identityWrite(name, await read(contact.id), [{ label: TIME_ZONE, detail: zone }], today, await companyName());
   if (!write) return null;
   const words = String(quote).replace(/\s+/g, " ").trim().slice(0, 200);
   await record(contact.id, { ...write, memo: `${source} on ${today}: ${name} wrote "${words}". Time zone: ${zone}.` });

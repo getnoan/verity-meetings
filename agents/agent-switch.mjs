@@ -36,6 +36,9 @@ export async function switchedOffNow({ key = noanKey(), read = readMe, waitMs = 
   return lastReading[key] ?? null;
 }
 
+/** All a voice surface says while its agent is switched off. */
+export const SWITCHED_OFF_LINE = "I'm switched off in NOAN. You can switch me back on from the Agents page.";
+
 /** First line of every worker's run: end the run cleanly when the agent is
  *  switched off. Exits 0, so a switched-off schedule is not reported as a
  *  failure; in GitHub Actions the reason shows as a notice on the run. Does
